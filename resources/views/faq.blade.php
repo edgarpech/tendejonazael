@@ -1,17 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-<!-- Google Analytics + Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TF6JZMCQ');</script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Preguntas Frecuentes | Tendejón Azael</title>
+	<x-analytics />
+	<title>Preguntas frecuentes | Tienda en Chabihau, Yucatán</title>
 	<meta name="description" content="Encuentra respuestas a las preguntas más frecuentes sobre Tendejón Azael: horarios, ubicación, productos disponibles, formas de pago y más.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/preguntas-frecuentes') }}">
@@ -30,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<meta name="twitter:description" content="Respuestas a tus dudas sobre horarios, productos, ubicación y más.">
 	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
-	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
+	<x-icons />
 	<script>
 		if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 			document.documentElement.classList.add('dark');
@@ -147,7 +140,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 							<i class="fas fa-chevron-down text-brand-600 dark:text-brand-400 transition-transform duration-200" :class="openFaq === 3 && 'rotate-180'"></i>
 						</button>
 						<div x-show="openFaq === 3" x-collapse x-cloak class="px-6 pb-4">
-							<p class="text-gray-700 dark:text-gray-300">Todo comenzó en <strong>2005</strong> como un pequeño puesto de Coca-Cola, y en <strong>2007</strong> nos formalizamos con el alta formal. Llevamos dos décadas sirviendo a la comunidad de Chabihau y a todos los visitantes que llegan a disfrutar de este hermoso puerto yucateco. Lo que empezó como un modesto puesto se ha convertido en un referente del pueblo.</p>
+							<p class="text-gray-700 dark:text-gray-300">Todo comenzó en <strong>2005</strong> como un pequeño puesto de Coca-Cola, y en <strong>2007</strong> formalizamos el negocio con un alta oficial. Llevamos dos décadas sirviendo a la comunidad de Chabihau y a todos los visitantes que llegan a disfrutar de este hermoso puerto yucateco. Lo que empezó como un modesto puesto se ha convertido en un referente del pueblo.</p>
 						</div>
 					</div>
 				</div>
@@ -283,22 +276,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 	@include('partials.footer')
 
-	<script>
-	function googleTranslateElementInit() {
-		new google.translate.TranslateElement({
-			pageLanguage: 'es',
-			includedLanguages: 'en',
-			autoDisplay: false
-		}, 'google_translate_element_desktop');
-	}
-	</script>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		var s = document.createElement('script');
-		s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-		s.async = true;
-		document.body.appendChild(s);
-	});
-	</script>
+	<x-google-translate />
 </body>
 </html>

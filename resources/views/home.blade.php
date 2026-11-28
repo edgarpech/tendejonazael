@@ -1,16 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-	<!-- Google Analytics + Tag Manager -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
-	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-	})(window,document,'script','dataLayer','GTM-TF6JZMCQ');</script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<x-analytics />
 	<title>Tendejón Azael | Tienda de Abarrotes en Chabihau, Yucatán</title>
 	<meta name="description" content="Tendejón Azael, tu tienda de abarrotes en Chabihau, Yucatán desde 2005. Más de 1000 productos: bebidas, snacks, hielo y más. ¡Visítanos en el puerto!">
 	<meta name="keywords" content="tienda abarrotes Chabihau, Tendejón Azael, tienda Chabihau Yucatán, abarrotes puerto Yucatán, vacaciones Chabihau, Semana Santa Chabihau, tienda playa Yucatán, bebidas Chabihau, snacks playa, hielo Chabihau, abarrotes Yobaín, tienda costa Yucatán, Puerto Chabihau tienda, compras vacaciones Yucatán, abarrotes cerca de la playa, tienda familiar Yucatán, abarrotes Telchac Puerto, tienda playa progreso Yucatán, refrescos playa Yucatán, agua purificada Chabihau, tienda turistas Yucatán, abarrotes económicos Yucatán, donde comprar Chabihau, despensa Chabihau Yucatán">
@@ -43,10 +36,8 @@
 
 	<x-favicons />
 	<link rel="preload" href="{{ asset('vendor/font-awesome/webfonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
-	<link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
-	<link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
-	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
+	<x-icons />
 	<script>
 	if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 		document.documentElement.classList.add('dark');
@@ -64,8 +55,6 @@
 	</style>
 </head>
 <body x-data="homeApp()" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-	<!-- GTM (noscript) - respaldo para usuarios sin JavaScript -->
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TF6JZMCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<script>
 		function toggleDarkMode() {
 			const body = document.body;
@@ -288,13 +277,13 @@
 	<section id="hero" class="flex flex-col min-h-screen min-h-svh pt-16 bg-brand-600 dark:bg-brand-950 text-white transition-colors duration-300">
 		<div class="toldo shrink-0" aria-hidden="true"></div>
 		<div class="flex-1 flex flex-col items-center justify-center gap-[clamp(0.625rem,2.4svh,2.5rem)] w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-[clamp(0.75rem,2.4svh,3rem)] text-center">
-			<p class="inline-flex short:hidden items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs md:text-sm font-medium">
-				<i class="fas fa-map-marker-alt"></i> Tienda de abarrotes en Chabihau, Yucatán
-			</p>
-			<h1 class="text-[length:clamp(1.75rem,min(8vw,8svh),4.5rem)] leading-tight font-bold text-balance">
-				Calidad y confianza en cada compra
+			<h1 class="flex flex-col items-center gap-[clamp(0.625rem,2.4svh,2.5rem)] text-[length:clamp(1.75rem,min(8vw,8svh),4.5rem)] leading-tight font-bold text-balance">
+				<span class="inline-flex short:sr-only items-center gap-2 rounded-full bg-brand-800 px-4 py-1.5 text-xs md:text-sm font-medium">
+					<i class="fas fa-map-marker-alt" aria-hidden="true"></i> Tienda de abarrotes en Chabihau, Yucatán
+				</span>
+				<span>Calidad y confianza en cada compra</span>
 			</h1>
-			<p class="text-[length:clamp(0.9rem,min(4.4vw,3svh),1.6rem)] text-white/90 text-balance">
+			<p class="text-[length:clamp(0.9rem,min(4.4vw,3svh),1.6rem)] text-white text-balance">
 				Tu tendejón familiar desde 2005. Los mejores productos al alcance de tu mano.
 			</p>
 			<div class="flex flex-col sm:flex-row short:flex-row items-center justify-center gap-3 w-full">
@@ -373,7 +362,7 @@
 						 class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
 						<div class="h-28 md:h-36 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center overflow-hidden">
 							<template x-if="product.image">
-								<img :src="product.image" :alt="product.name" 
+								<img :src="product.image" :alt="product.name" loading="lazy" decoding="async" 
 									 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
 							</template>
 							<template x-if="!product.image">
@@ -553,9 +542,18 @@
 					</div>
 				</div>
 
-				<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg overflow-hidden relative h-[250px] md:h-auto">
-					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3715.844260194039!2d-89.115341!3d21.3566374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f543dc1aaa96f11%3A0xdc907f06f3d65fb3!2sTendej%C3%B3n%20Azael!5e0!3m2!1ses-419!2smx!4v1768965529551!5m2!1ses-419!2smx"
-							class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" title="Ubicación de Tendejón Azael en Google Maps"></iframe>
+				{{-- El mapa pesa mucho: se carga cuando la persona se acerca a esta sección. --}}
+				<div x-data="{ showMap: false }"
+					 x-init="if ('IntersectionObserver' in window) { const observer = new IntersectionObserver(entries => { if (entries[0].isIntersecting) { showMap = true; observer.disconnect(); } }, { rootMargin: '200px' }); observer.observe($el); } else { showMap = true; }"
+					 class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg overflow-hidden relative h-[250px] md:h-auto">
+					<a href="https://www.google.com/maps/search/?api=1&query=Tendej%C3%B3n+Azael+Chabihau" target="_blank" rel="noopener noreferrer"
+					   class="absolute inset-0 flex items-center justify-center gap-2 text-sm font-semibold text-brand-700 dark:text-brand-400">
+						<i class="fas fa-map-marker-alt" aria-hidden="true"></i> Ver ubicación en Google Maps
+					</a>
+					<template x-if="showMap">
+						<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3715.844260194039!2d-89.115341!3d21.3566374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f543dc1aaa96f11%3A0xdc907f06f3d65fb3!2sTendej%C3%B3n%20Azael!5e0!3m2!1ses-419!2smx!4v1768965529551!5m2!1ses-419!2smx"
+							class="absolute inset-0 w-full h-full border-0" allowfullscreen="" title="Ubicación de Tendejón Azael en Google Maps"></iframe>
+					</template>
 				</div>
 			</div>
 		</div>
@@ -606,23 +604,7 @@
 	}
 	</script>
 
-	<script>
-	function googleTranslateElementInit() {
-		new google.translate.TranslateElement({
-			pageLanguage: 'es',
-			includedLanguages: 'en',
-			autoDisplay: false
-		}, 'google_translate_element_desktop');
-	}
-	</script>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		var s = document.createElement('script');
-		s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-		s.async = true;
-		document.body.appendChild(s);
-	});
-	</script>
+	<x-google-translate />
 
 	<!-- Datos estructurados para SEO (JSON-LD) -->
 	<!-- Schema WebSite: le indica a Google el nombre del sitio para el breadcrumb -->
@@ -636,25 +618,25 @@
 		"alternateName": ["Tendejon Azael", "tendejonazael.com.mx"],
 		"description": "Tienda de abarrotes en Chabihau, Yucatán",
 		"inLanguage": "es-MX",
-		"publisher": {
-			"@@type": "Organization",
-			"name": "Tendejón Azael",
-			"logo": {
-				"@@type": "ImageObject",
-				"url": "{{ asset('images/brand/icon-512.png') }}"
-			}
-		}
+		"publisher": { "@@id": "{{ url('/') }}" }
 	}
 	</script>
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",
-		"@@type": "LocalBusiness",
+		"@@type": ["GroceryStore", "Organization"],
 		"@@id": "{{ url('/') }}",
 		"name": "Tendejón Azael",
 		"description": "Tienda de abarrotes en Chabihau, Yucatán. Más de 1000 productos, bebidas, snacks, hielo y abarrotes. Desde 2005 al servicio de la comunidad y turistas.",
 		"url": "{{ url('/') }}",
 		"telephone": ["+529911161668", "+529911078633"],
+		"contactPoint": {
+			"@@type": "ContactPoint",
+			"contactType": "customer service",
+			"telephone": "+529911161668",
+			"areaServed": "MX",
+			"availableLanguage": "es"
+		},
 		"image": "{{ asset('images/brand/og-image.jpg') }}",
 		"logo": "{{ asset('images/brand/icon-512.png') }}",
 		"priceRange": "$",
@@ -692,31 +674,6 @@
 	}
 	</script>
 
-	<!-- Banner de consentimiento de cookies -->
-	<div x-data="{ show: !localStorage.getItem('cookieConsent') }" x-show="show" x-cloak
-		 x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-y-full opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
-		 x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-y-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0"
-		 class="fixed bottom-0 left-0 right-0 z-[100] bg-white dark:bg-gray-800 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] border-t border-gray-200 dark:border-gray-700 p-4 md:p-6">
-		<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-			<div class="flex-1">
-				<p class="text-sm text-gray-700 dark:text-gray-300">
-					<i class="fas fa-cookie-bite text-brand-600 dark:text-brand-400 mr-1"></i>
-					Usamos cookies para mejorar tu experiencia y mostrar anuncios relevantes. Al continuar navegando, aceptas nuestro
-					<a href="{{ route('privacy') }}" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Aviso de Privacidad</a>.
-				</p>
-			</div>
-			<div class="flex gap-3 flex-shrink-0">
-				<button @click="localStorage.setItem('cookieConsent', 'rejected'); show = false"
-						class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition cursor-pointer">
-					Rechazar
-				</button>
-				<button @click="localStorage.setItem('cookieConsent', 'accepted'); show = false"
-						class="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-brand-600 to-brand-700 rounded-lg hover:shadow-lg transition cursor-pointer">
-					Aceptar
-				</button>
-			</div>
-		</div>
-	</div>
 
 
 </body>

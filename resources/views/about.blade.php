@@ -1,17 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-<!-- Google Analytics + Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TF6JZMCQ');</script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Sobre Nosotros | Tendejón Azael</title>
+	<x-analytics />
+	<title>Sobre Nosotros | Tienda en Chabihau, Yucatán desde 2005</title>
 	<meta name="description" content="Conoce la historia de Tendejón Azael, tu tienda de abarrotes de confianza en Chabihau, Yucatán, sirviendo a la comunidad desde 2005.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/sobre-nosotros') }}">
@@ -30,7 +23,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<meta name="twitter:description" content="Conoce la historia de Tendejón Azael, tienda de abarrotes en Chabihau desde 2005.">
 	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
-	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
+	<x-icons />
 	<script>
 		if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 			document.documentElement.classList.add('dark');
@@ -47,18 +40,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",
-		"@@type": "LocalBusiness",
+		"@@type": "GroceryStore",
+		"@@id": "{{ url('/') }}",
 		"name": "Tendejón Azael",
 		"description": "Tienda de abarrotes en Chabihau, Yucatán. Desde 2005 ofreciendo productos esenciales a la comunidad y visitantes de la costa norte.",
 		"foundingDate": "2005",
 		"address": {
 			"@@type": "PostalAddress",
-			"streetAddress": "Calle 21 entre 14 y 16",
-			"addressLocality": "Chabihau",
+			"streetAddress": "Calle 21 #88E entre 14 y 16",
+			"addressLocality": "Chabihau, Yobaín",
 			"addressRegion": "Yucatán",
+			"postalCode": "97426",
 			"addressCountry": "MX"
 		},
-		"telephone": "+5219911161668",
+		"telephone": ["+529911161668", "+529911078633"],
 		"url": "{{ url('/') }}",
 		"image": "{{ asset('images/brand/og-image.jpg') }}",
 		"openingHoursSpecification": [
@@ -183,22 +178,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 	@include('partials.footer')
 
-	<script>
-	function googleTranslateElementInit() {
-		new google.translate.TranslateElement({
-			pageLanguage: 'es',
-			includedLanguages: 'en',
-			autoDisplay: false
-		}, 'google_translate_element_desktop');
-	}
-	</script>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		var s = document.createElement('script');
-		s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-		s.async = true;
-		document.body.appendChild(s);
-	});
-	</script>
+	<x-google-translate />
 </body>
 </html>

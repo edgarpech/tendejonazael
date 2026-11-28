@@ -1,17 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-	<!-- Google Analytics + Tag Manager -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-	<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
-	<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-	new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-	j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-	'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-	})(window,document,'script','dataLayer','GTM-TF6JZMCQ');</script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Productos | Tendejón Azael</title>
+	<x-analytics />
+	<title>Productos y precios | Abarrotes en Chabihau, Yucatán</title>
 	<meta name="description" content="Catálogo completo de productos en Tendejón Azael, Chabihau: abarrotes, bebidas, snacks, hielo y todo para tus vacaciones en el puerto.">
 	<meta name="keywords" content="productos abarrotes Chabihau, catálogo tienda Yucatán, bebidas playa Yucatán, snacks vacaciones Chabihau, compras Chabihau, precios abarrotes Yucatán, tienda cerca playa Chabihau, refrescos Chabihau, hielo playa Yucatán, agua purificada Yucatán, despensa vacaciones Yucatán, dulces snacks Chabihau, lácteos Yucatán, limpieza hogar playa, todo para vacaciones Chabihau">
 	<meta name="robots" content="index, follow">
@@ -20,7 +13,7 @@
 	<!-- Meta para redes sociales (Open Graph) -->
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/productos') }}">
-	<meta property="og:title" content="Productos | Tendejón Azael">
+	<meta property="og:title" content="Productos y precios | Abarrotes en Chabihau, Yucatán">
 	<meta property="og:site_name" content="Tendejón Azael">
 	<meta property="og:description" content="Explora nuestro catálogo completo de abarrotes, bebidas, snacks y más en Tendejón Azael, Chabihau.">
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
@@ -28,16 +21,14 @@
 
 	<!-- Meta Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Productos | Tendejón Azael">
+	<meta name="twitter:title" content="Productos y precios | Abarrotes en Chabihau, Yucatán">
 	<meta name="twitter:description" content="Catálogo completo de productos. Abarrotes, bebidas, snacks y más en Chabihau.">
 	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 
 	<x-favicons />
 	<link rel="preload" href="{{ asset('vendor/font-awesome/webfonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
-	<link rel="preconnect" href="https://translate.googleapis.com" crossorigin>
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
-	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
-	<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4900355905448266" crossorigin="anonymous"></script>
+	<x-icons />
 	<script>
 		if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 			document.documentElement.classList.add('dark');
@@ -62,8 +53,6 @@
 	</style>
 </head>
 <body x-data="productCatalog()" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
-	<!-- GTM (noscript) - respaldo para usuarios sin JavaScript -->
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TF6JZMCQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 	<script>
 		function toggleDarkMode() {
 			const body = document.body;
@@ -384,7 +373,7 @@
 									 :class="product.image && 'cursor-pointer'"
 									 @click="product.image ? (viewerImage = product.image, viewerName = product.name) : null">
 									<template x-if="product.image">
-										<img :src="product.image" :alt="product.name" 
+										<img :src="product.image" :alt="product.name" loading="lazy" decoding="async" 
 											 class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
 									</template>
 									<template x-if="!product.image">
@@ -540,7 +529,7 @@
 
 	{{--
 		Versión server-side del catálogo para rastreadores y usuarios sin JavaScript.
-		Renderiza hasta 60 productos reales en HTML plano para que Googlebot, AdSense y
+		Renderiza hasta 60 productos reales en HTML plano para que Googlebot y
 		cualquier bot que no ejecute JS pueda leer el contenido del catálogo.
 	--}}
 	<noscript>
@@ -673,49 +662,8 @@
 	}
 	</script>
 
-	<script>
-	function googleTranslateElementInit() {
-		new google.translate.TranslateElement({
-			pageLanguage: 'es',
-			includedLanguages: 'en',
-			autoDisplay: false
-		}, 'google_translate_element_desktop');
-	}
-	</script>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		var s = document.createElement('script');
-		s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-		s.async = true;
-		document.body.appendChild(s);
-	});
-	</script>
+	<x-google-translate />
 
-	<!-- Banner de consentimiento de cookies -->
-	<div x-data="{ show: !localStorage.getItem('cookieConsent') }" x-show="show" x-cloak
-		 x-transition:enter="transition ease-out duration-300" x-transition:enter-start="translate-y-full opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
-		 x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-y-0 opacity-100" x-transition:leave-end="translate-y-full opacity-0"
-		 class="fixed bottom-0 left-0 right-0 z-[100] bg-white dark:bg-gray-800 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] border-t border-gray-200 dark:border-gray-700 p-4 md:p-6">
-		<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-			<div class="flex-1">
-				<p class="text-sm text-gray-700 dark:text-gray-300">
-					<i class="fas fa-cookie-bite text-brand-600 dark:text-brand-400 mr-1"></i>
-					Usamos cookies para mejorar tu experiencia y mostrar anuncios relevantes. Al continuar navegando, aceptas nuestro
-					<a href="{{ route('privacy') }}" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Aviso de Privacidad</a>.
-				</p>
-			</div>
-			<div class="flex gap-3 flex-shrink-0">
-				<button @click="localStorage.setItem('cookieConsent', 'rejected'); show = false"
-						class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 bg-gray-100 dark:bg-gray-700 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition cursor-pointer">
-					Rechazar
-				</button>
-				<button @click="localStorage.setItem('cookieConsent', 'accepted'); show = false"
-						class="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-brand-600 to-brand-700 rounded-lg hover:shadow-lg transition cursor-pointer">
-					Aceptar
-				</button>
-			</div>
-		</div>
-	</div>
 
 	<!-- Datos estructurados para SEO (JSON-LD) -->
 	<script type="application/ld+json">
@@ -786,7 +734,7 @@
 				]),
 			];
 		})->all(),
-	], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+	], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
 	</script>
 
 </body>

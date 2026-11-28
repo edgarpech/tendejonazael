@@ -1,16 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-<!-- Google Analytics + Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TF6JZMCQ');</script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<x-analytics />
 	<title>{{ $article->title }}</title>
 	<meta name="description" content="{{ \Illuminate\Support\Str::limit($article->excerpt, 155) }}">
 	<meta name="robots" content="index, follow">
@@ -39,7 +32,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@endif
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
-	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
+	<x-icons />
 	<script>
 		if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 			document.documentElement.classList.add('dark');
@@ -54,26 +47,22 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	</style>
 	<!-- Datos estructurados Article -->
 	<script type="application/ld+json">
-	{
-		"@@context": "https://schema.org",
-		"@@type": "Article",
-		"headline": "{{ $article->title }}",
-		"description": "{{ $article->excerpt }}",
-		"datePublished": "{{ $article->published_at->toIso8601String() }}",
-		"dateModified": "{{ $article->updated_at->toIso8601String() }}",
-		"author": {
-			"@@type": "Organization",
-			"name": "Tendejón Azael"
-		},
-		"publisher": {
-			"@@type": "Organization",
-			"name": "Tendejón Azael",
-			"logo": {
-				"@@type": "ImageObject",
-				"url": "{{ asset('images/brand/icon-512.png') }}"
-			}
-		}
-	}
+	{!! json_encode([
+		'@context' => 'https://schema.org',
+		'@type' => 'Article',
+		'headline' => $article->title,
+		'description' => $article->excerpt,
+		'image' => $article->image ? asset($article->image) : asset('images/brand/og-image.jpg'),
+		'mainEntityOfPage' => url('/blog/' . $article->slug),
+		'datePublished' => $article->published_at->toIso8601String(),
+		'dateModified' => $article->updated_at->toIso8601String(),
+		'author' => ['@type' => 'Organization', 'name' => 'Tendejón Azael', 'url' => url('/')],
+		'publisher' => [
+			'@type' => 'Organization',
+			'name' => 'Tendejón Azael',
+			'logo' => ['@type' => 'ImageObject', 'url' => asset('images/brand/icon-512.png')],
+		],
+	], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
 	</script>
 </head>
 <body x-data="{ darkMode: document.documentElement.classList.contains('dark'), scrolled: false, lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es' }" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
@@ -176,22 +165,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	}
 	</script>
 
-	<script>
-	function googleTranslateElementInit() {
-		new google.translate.TranslateElement({
-			pageLanguage: 'es',
-			includedLanguages: 'en',
-			autoDisplay: false
-		}, 'google_translate_element_desktop');
-	}
-	</script>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		var s = document.createElement('script');
-		s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-		s.async = true;
-		document.body.appendChild(s);
-	});
-	</script>
+	<x-google-translate />
 </body>
 </html>

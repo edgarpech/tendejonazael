@@ -12,7 +12,7 @@
         <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 sm:p-10">
             <h2 class="text-xl font-bold text-gray-900 dark:text-white text-center mb-2">Recuperar Contraseña</h2>
             <p class="text-sm text-gray-500 dark:text-gray-400 mb-6 text-center">
-                Ingresa tu correo electrónico y te enviaremos una nueva contraseña.
+                Ingresa tu correo electrónico y te enviaremos un enlace para restablecer tu contraseña.
             </p>
 
             @if(session('status'))
@@ -58,7 +58,7 @@
                         class="w-full flex justify-center items-center gap-2 py-3 px-4 bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white text-sm font-semibold rounded-lg shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 transition-all duration-200 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
                     <svg x-show="loading" class="animate-spin h-4 w-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"></path></svg>
                     <svg x-show="!loading" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                    <span x-text="loading ? 'Enviando...' : 'Enviar Nueva Contraseña'"></span>
+                    <span x-text="loading ? 'Enviando...' : 'Enviar enlace'"></span>
                 </button>
             </form>
 

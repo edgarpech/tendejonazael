@@ -176,8 +176,11 @@ class HomeController extends Controller
     {
         $articles = Article::published()->get();
 
+        // Fecha real del último cambio en el catálogo (para <lastmod>).
+        $productsUpdatedAt = Product::where('is_active', 1)->latest('updated_at')->first()?->updated_at;
+
         return response()
-            ->view('sitemap', compact('articles'))
+            ->view('sitemap', compact('articles', 'productsUpdatedAt'))
             ->header('Content-Type', 'application/xml');
     }
 }

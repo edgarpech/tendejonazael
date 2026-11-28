@@ -10,6 +10,12 @@
         </div>
 
         <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-8 sm:p-10">
+            @if(session('status'))
+                <div class="mb-6 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
+                    <p class="text-sm text-green-800 dark:text-green-200">{{ session('status') }}</p>
+                </div>
+            @endif
+
             @if($errors->any())
                 <div class="mb-6 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4">
                     <div class="flex items-center gap-3">

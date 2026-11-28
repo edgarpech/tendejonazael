@@ -1,24 +1,17 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-<!-- Google Analytics + Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-TF6JZMCQ');</script>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Blog | Tendejón Azael</title>
+	<x-analytics />
+	<title>Chabihau, playa y puerto: guías y consejos | Tendejón Azael</title>
 	<meta name="description" content="Artículos sobre Chabihau, Yucatán: guías de viaje, recomendaciones de productos y recetas para disfrutar la costa norte.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/blog') }}">
 	<x-favicons />
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/blog') }}">
-	<meta property="og:title" content="Blog | Tendejón Azael">
+	<meta property="og:title" content="Chabihau, playa y puerto: guías y consejos | Tendejón Azael">
 	<meta property="og:site_name" content="Tendejón Azael">
 	<meta property="og:description" content="Artículos sobre Chabihau, guías de viaje, recomendaciones y más.">
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
@@ -26,11 +19,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:title" content="Blog | Tendejón Azael">
+	<meta name="twitter:title" content="Chabihau, playa y puerto: guías y consejos | Tendejón Azael">
 	<meta name="twitter:description" content="Artículos sobre Chabihau: guías de viaje, recomendaciones y recetas.">
 	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
-	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
+	<x-icons />
 	<script>
 		if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
 			document.documentElement.classList.add('dark');
@@ -129,7 +122,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 	@include('partials.footer')
 
-	{{-- JSON-LD: Blog + ItemList con artículos para SEO/AdSense --}}
+	{{-- JSON-LD: Blog + ItemList con artículos para SEO --}}
 	<script type="application/ld+json">
 	{!! json_encode([
 		'@context' => 'https://schema.org',
@@ -156,7 +149,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 				'author' => ['@type' => 'Organization', 'name' => 'Tendejón Azael'],
 			]);
 		})->all(),
-	], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+	], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}
 	</script>
 	<script type="application/ld+json">
 	{
@@ -169,22 +162,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	}
 	</script>
 
-	<script>
-	function googleTranslateElementInit() {
-		new google.translate.TranslateElement({
-			pageLanguage: 'es',
-			includedLanguages: 'en',
-			autoDisplay: false
-		}, 'google_translate_element_desktop');
-	}
-	</script>
-	<script>
-	document.addEventListener('DOMContentLoaded', function() {
-		var s = document.createElement('script');
-		s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-		s.async = true;
-		document.body.appendChild(s);
-	});
-	</script>
+	<x-google-translate />
 </body>
 </html>

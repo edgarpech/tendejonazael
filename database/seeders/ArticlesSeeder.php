@@ -401,7 +401,7 @@ class ArticlesSeeder extends Seeder
 <li>Tiendas de artesanías</li>
 </ul>
 
-<h2>San Crisanto — 20 minutos al oriente</h2>
+<h2>San Crisanto — 10 minutos al poniente</h2>
 <p>San Crisanto es conocido por sus atractivos naturales. Ofrece:</p>
 <ul>
 <li>Tours en kayak por los manglares</li>

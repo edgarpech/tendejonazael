@@ -38,6 +38,13 @@
         display: none !important;
     }
 
+    /* Reserva el espacio de los iconos mientras carga su hoja de estilos */
+    .fa, .fas, .far, .fab {
+        display: inline-block;
+        min-width: 1em;
+        height: 1em;
+    }
+
     /* Scrollbar: un solo diseno para todo el sitio */
     :root {
         --scroll-track: var(--color-gray-100);

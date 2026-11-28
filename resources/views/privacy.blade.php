@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6130FGQMRE"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6130FGQMRE');</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<x-analytics />
     <title>Aviso de Privacidad | Tendejón Azael</title>
     <meta name="description" content="Aviso de privacidad y política de cookies de Tendejón Azael, tienda de abarrotes en Chabihau, Yucatán.">
     <meta name="robots" content="index, follow">
@@ -28,7 +26,7 @@
     <meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
     <x-favicons />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    <link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
+    <x-icons />
     <script>
         if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -128,7 +126,7 @@
     <main class="pt-24 pb-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">Aviso de Privacidad</h1>
-            <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">Última actualización: 21 de marzo de 2026</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">Última actualización: 28 de noviembre de 2026</p>
 
             <div class="prose prose-sm md:prose-base dark:prose-invert max-w-none space-y-6">
 
@@ -148,7 +146,7 @@
                     </p>
                     <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
                         <li><strong>Datos de navegación:</strong> dirección IP, tipo de navegador, sistema operativo, páginas visitadas, tiempo de permanencia y fecha/hora de acceso.</li>
-                        <li><strong>Cookies:</strong> pequeños archivos de texto almacenados en tu dispositivo para mejorar la experiencia de navegación y mostrar publicidad relevante.</li>
+                        <li><strong>Cookies:</strong> pequeños archivos de texto almacenados en tu dispositivo para recordar tus preferencias y medir las visitas.</li>
                     </ul>
                 </section>
 
@@ -158,7 +156,6 @@
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Los datos recopilados se utilizan para:</p>
                     <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
                         <li>Analizar el tráfico y comportamiento de navegación para mejorar el sitio web (Google Analytics).</li>
-                        <li>Mostrar anuncios publicitarios relevantes a través de servicios de terceros (Google AdSense).</li>
                         <li>Garantizar el correcto funcionamiento del sitio web.</li>
                     </ul>
                 </section>
@@ -188,11 +185,6 @@
                                     <td class="px-4 py-3">Google Analytics: estadísticas de uso y tráfico del sitio.</td>
                                     <td class="px-4 py-3">Hasta 2 años</td>
                                 </tr>
-                                <tr class="border-t border-gray-200 dark:border-gray-700">
-                                    <td class="px-4 py-3 font-medium">Publicitarias</td>
-                                    <td class="px-4 py-3">Google AdSense: mostrar anuncios relevantes según intereses de navegación.</td>
-                                    <td class="px-4 py-3">Hasta 2 años</td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -208,7 +200,6 @@
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Este sitio utiliza los siguientes servicios de terceros que pueden recopilar información:</p>
                     <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
                         <li><strong>Google Analytics:</strong> para análisis de tráfico web. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-400 hover:underline">Política de privacidad de Google</a>.</li>
-                        <li><strong>Google AdSense:</strong> para la visualización de anuncios publicitarios. Google utiliza cookies para mostrar anuncios basados en visitas previas del usuario a este y otros sitios web.</li>
                         <li><strong>Google Maps:</strong> para mostrar la ubicación de nuestra tienda.</li>
                         <li><strong>Google Translate:</strong> para la traducción del contenido del sitio.</li>
                     </ul>
@@ -243,7 +234,7 @@
                 <section class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-6 border border-brand-200 dark:border-brand-800">
                     <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">8. Consentimiento</h2>
                     <p class="text-gray-700 dark:text-gray-300">
-                        Al navegar en este sitio web, aceptas el uso de cookies y el tratamiento de datos conforme a lo descrito en este aviso de privacidad. Si no estás de acuerdo, te recomendamos no utilizar este sitio o configurar tu navegador para bloquear las cookies.
+                        Al navegar en este sitio web, aceptas el uso de cookies y el tratamiento de datos conforme a lo descrito en este aviso de privacidad. Si eliges «Rechazar» en el aviso de cookies, no se activa Google Analytics. También puedes configurar tu navegador para bloquear las cookies.
                     </p>
                 </section>
 
@@ -253,23 +244,7 @@
 
     @include('partials.footer')
 
-    <script>
-    function googleTranslateElementInit() {
-        new google.translate.TranslateElement({
-            pageLanguage: 'es',
-            includedLanguages: 'en',
-            autoDisplay: false
-        }, 'google_translate_element_desktop');
-    }
-    </script>
-    <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var s = document.createElement('script');
-        s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
-        s.async = true;
-        document.body.appendChild(s);
-    });
-    </script>
+    <x-google-translate />
 
 </body>
 </html>

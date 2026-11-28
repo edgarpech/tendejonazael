@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nueva Contraseña</title>
+    <title>Restablece tu contraseña</title>
 </head>
 <body style="margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f3f4f6;">
     <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f3f4f6; padding: 40px 0;">
@@ -20,17 +20,17 @@
                         <td style="padding: 40px 30px;">
                             <h2 style="color: #1f2937; margin: 0 0 16px; font-size: 20px;">Hola, {{ $user->name }}</h2>
                             <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin: 0 0 24px;">
-                                Hemos recibido una solicitud para restablecer tu contraseña. Tu nueva contraseña temporal es:
+                                Recibimos una solicitud para restablecer tu contraseña. Usa este botón para elegir una nueva:
                             </p>
-                            <div style="background-color: #eef8fd; border: 2px solid #0877b2; border-radius: 8px; padding: 20px; text-align: center; margin: 0 0 24px;">
-                                <p style="margin: 0 0 8px; color: #6b7280; font-size: 13px;">Tu nueva contraseña:</p>
-                                <p style="margin: 0; color: #0877b2; font-size: 24px; font-weight: bold; letter-spacing: 2px;">{{ $password }}</p>
-                            </div>
+                            <p style="text-align: center; margin: 0 0 24px;">
+                                <a href="{{ $url }}" style="display: inline-block; background-color: #0877b2; color: #ffffff; text-decoration: none; font-weight: bold; padding: 14px 28px; border-radius: 8px;">Restablecer contraseña</a>
+                            </p>
                             <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin: 0 0 16px;">
-                                Te recomendamos cambiar esta contraseña una vez que inicies sesión, desde tu perfil de usuario.
+                                El enlace vence en {{ $minutes }} minutos y solo funciona una vez. Si el botón no abre, copia esta dirección en tu navegador:<br>
+                                <span style="word-break: break-all; color: #0877b2;">{{ $url }}</span>
                             </p>
-                            <p style="color: #ef4444; font-size: 13px; line-height: 1.6; margin: 0;">
-                                <strong>Importante:</strong> Si no solicitaste este cambio, contacta al administrador inmediatamente.
+                            <p style="color: #6b7280; font-size: 13px; line-height: 1.6; margin: 0;">
+                                Si no lo solicitaste, ignora este correo. Tu contraseña no cambia.
                             </p>
                         </td>
                     </tr>
