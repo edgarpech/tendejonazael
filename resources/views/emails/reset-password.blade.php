@@ -12,6 +12,8 @@
                 <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                     <tr>
                         <td style="background: linear-gradient(135deg, #0877b2, #076595); padding: 30px; text-align: center;">
+                            {{-- PNG y dirección completa: muchos programas de correo no muestran SVG ni rutas relativas. --}}
+                            <img src="{{ rtrim(config('app.url'), '/') }}/images/brand/icon-192.png" alt="Logo de Tendejón Azael" width="72" height="72" style="display: block; margin: 0 auto 16px; border: 3px solid #ffffff; border-radius: 16px;">
                             <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700;">Tendejón Azael</h1>
                             <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 13px; letter-spacing: 0.5px;">Recuperación de contraseña</p>
                         </td>
