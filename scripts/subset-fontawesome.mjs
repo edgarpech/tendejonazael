@@ -63,7 +63,38 @@ const filtered = iconsBlock.replace(iconRule, (rule) => {
     return '';
 });
 
-const output = prefix + filtered + '\n';
+let output = prefix + filtered + '\n';
+
+// Usa las fuentes recortadas (scripts/subset-fonts.py) solo si incluyen todos los
+// caracteres que hacen falta; si no, se quedan las completas para no perder iconos.
+const manifestPath = path.join(root, 'public/vendor/font-awesome/webfonts/subset/manifest.json');
+if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    const included = new Set(manifest.codepoints);
+    const cssDir = path.join(root, 'resources/css');
+    const sources = [output, ...fs.readdirSync(cssDir).filter((f) => f.endsWith('.css')).map((f) => fs.readFileSync(path.join(cssDir, f), 'utf8'))];
+    const absent = new Set();
+    for (const source of sources) {
+        for (const [, value] of source.matchAll(/content:\s*"((?:\\.|[^"\\])*)"/g)) {
+            for (const [, hex, escaped, plain] of value.matchAll(/\\([0-9a-fA-F]{1,6}) ?|\\(.)|(.)/g)) {
+                const code = hex ? parseInt(hex, 16) : (escaped ?? plain).codePointAt(0);
+                if (!included.has(code)) absent.add(code.toString(16));
+            }
+        }
+    }
+    if (absent.size) {
+        console.warn(`WARNING: hay iconos nuevos (${[...absent].join(', ')}). Se usan las fuentes completas; ejecuta "python scripts/subset-fonts.py".`);
+    } else {
+        for (const [name, file] of Object.entries(manifest.files)) {
+            output = output.replaceAll(
+                `url(../webfonts/${name}.woff2) format("woff2"),url(../webfonts/${name}.ttf) format("truetype")`,
+                `url(../webfonts/subset/${file}) format("woff2")`,
+            );
+        }
+        console.log('Usando las fuentes recortadas.');
+    }
+}
+
 fs.writeFileSync(outCss, output, 'utf8');
 
 const before = fs.statSync(srcCss).size;

@@ -35,7 +35,6 @@
 	<meta name="ICBM" content="21.3566374, -89.115341">
 
 	<x-favicons />
-	<link rel="preload" href="{{ asset('vendor/font-awesome/webfonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 	<x-icons />
 	<script>

@@ -26,7 +26,6 @@
 	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 
 	<x-favicons />
-	<link rel="preload" href="{{ asset('vendor/font-awesome/webfonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 	<x-icons />
 	<script>
