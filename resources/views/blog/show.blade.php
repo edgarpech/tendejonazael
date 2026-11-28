@@ -15,7 +15,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<meta name="description" content="{{ \Illuminate\Support\Str::limit($article->excerpt, 155) }}">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/blog/' . $article->slug) }}">
-	<link rel="icon" type="image/webp" href="{{ asset('images/logos/logo.webp') }}">
+	<x-favicons />
 	<meta property="og:type" content="article">
 	<meta property="og:url" content="{{ url('/blog/' . $article->slug) }}">
 	<meta property="og:title" content="{{ $article->title }} | Tendejón Azael">
@@ -24,7 +24,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	@if($article->image)
 		<meta property="og:image" content="{{ asset($article->image) }}">
 	@else
-		<meta property="og:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+		<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@endif
 	<meta property="og:locale" content="es_MX">
 	<meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}">
@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	@if($article->image)
 		<meta name="twitter:image" content="{{ asset($article->image) }}">
 	@else
-		<meta name="twitter:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+		<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@endif
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
@@ -70,7 +70,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			"name": "Tendejón Azael",
 			"logo": {
 				"@@type": "ImageObject",
-				"url": "{{ asset('images/logos/logo_general.jpg') }}"
+				"url": "{{ asset('images/brand/icon-512.png') }}"
 			}
 		}
 	}
@@ -84,9 +84,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 			<!-- Breadcrumb -->
 			<nav class="mb-6 text-sm text-gray-500 dark:text-gray-400">
-				<a href="/" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">Inicio</a>
+				<a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Inicio</a>
 				<span class="mx-2">/</span>
-				<a href="{{ route('blog') }}" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">Blog</a>
+				<a href="{{ route('blog') }}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Blog</a>
 				<span class="mx-2">/</span>
 				<span class="text-gray-700 dark:text-gray-300">{{ $article->title }}</span>
 			</nav>
@@ -94,7 +94,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<!-- Encabezado del artículo -->
 			<header class="mb-8">
 				<div class="flex items-center gap-3 mb-4">
-					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 capitalize">{{ $article->category }}</span>
+					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 capitalize">{{ $article->category }}</span>
 					<time class="text-sm text-gray-500 dark:text-gray-400" datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->translatedFormat('d \d\e F, Y') }}</time>
 				</div>
 				<h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white leading-tight">{{ $article->title }}</h1>
@@ -108,7 +108,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<div class="prose prose-lg dark:prose-invert max-w-none
 				prose-headings:text-gray-900 dark:prose-headings:text-white
 				prose-p:text-gray-700 dark:prose-p:text-gray-300
-				prose-a:text-cyan-600 dark:prose-a:text-cyan-400
+				prose-a:text-brand-600 dark:prose-a:text-brand-400
 				prose-strong:text-gray-900 dark:prose-strong:text-white
 				prose-ul:text-gray-700 dark:prose-ul:text-gray-300
 				prose-ol:text-gray-700 dark:prose-ol:text-gray-300
@@ -120,7 +120,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<div class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
 				<p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Comparte este artículo:</p>
 				<div class="flex gap-3">
-					<a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url('/blog/' . $article->slug)) }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-blue-600 text-white flex items-center justify-center hover:bg-blue-700 transition" aria-label="Compartir en Facebook">
+					<a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode(url('/blog/' . $article->slug)) }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center hover:bg-brand-700 transition" aria-label="Compartir en Facebook">
 						<i class="fab fa-facebook-f"></i>
 					</a>
 					<a href="https://wa.me/?text={{ urlencode($article->title . ' ' . url('/blog/' . $article->slug)) }}" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-green-500 text-white flex items-center justify-center hover:bg-green-600 transition" aria-label="Compartir en WhatsApp">
@@ -143,14 +143,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 									<img src="{{ asset($rel->image) }}" alt="{{ $rel->title }}" class="w-full h-40 object-cover" loading="lazy">
 								</a>
 							@else
-								<a href="{{ route('blog.show', $rel->slug) }}" class="block w-full h-40 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+								<a href="{{ route('blog.show', $rel->slug) }}" class="block w-full h-40 bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
 									<i class="fas fa-newspaper text-4xl text-white/50"></i>
 								</a>
 							@endif
 							<div class="p-5 flex flex-col flex-1">
-								<span class="text-xs font-semibold text-cyan-600 dark:text-cyan-400 capitalize mb-2">{{ $rel->category }}</span>
+								<span class="text-xs font-semibold text-brand-600 dark:text-brand-400 capitalize mb-2">{{ $rel->category }}</span>
 								<h3 class="text-base font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-									<a href="{{ route('blog.show', $rel->slug) }}" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">{{ $rel->title }}</a>
+									<a href="{{ route('blog.show', $rel->slug) }}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">{{ $rel->title }}</a>
 								</h3>
 								<p class="text-sm text-gray-600 dark:text-gray-400 line-clamp-2 flex-1">{{ $rel->excerpt }}</p>
 							</div>

@@ -25,7 +25,7 @@
 	<meta property="og:url" content="{{ url('/') }}">
 	<meta property="og:title" content="Tendejón Azael | Tienda de Abarrotes en Chabihau, Yucatán">
 	<meta property="og:description" content="Tu tienda de abarrotes de confianza en Chabihau, Yucatán. Más de 1000 productos, bebidas, snacks y todo lo que necesitas para tus vacaciones y Semana Santa en el puerto.">
-	<meta property="og:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="es_MX">
 	<meta property="og:site_name" content="Tendejón Azael">
 
@@ -33,7 +33,7 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Tendejón Azael | Tienda de Abarrotes en Chabihau, Yucatán">
 	<meta name="twitter:description" content="Tu tienda de abarrotes de confianza en Chabihau. Más de 1000 productos para tus vacaciones y Semana Santa.">
-	<meta name="twitter:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 
 	<!-- Geolocalización -->
 	<meta name="geo.region" content="MX-YUC">
@@ -41,7 +41,7 @@
 	<meta name="geo.position" content="21.3566374;-89.115341">
 	<meta name="ICBM" content="21.3566374, -89.115341">
 
-	<link rel="icon" type="image/webp" href="{{ asset('images/logos/logo.webp') }}">
+	<x-favicons />
 	<link rel="preload" href="{{ asset('vendor/font-awesome/webfonts/fa-solid-900.woff2') }}" as="font" type="font/woff2" crossorigin>
 	<link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
 	<link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
@@ -106,18 +106,17 @@
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<nav class="flex justify-between items-center h-16">
 				<a href="/" class="flex items-center">
-					<img src="{{ asset('images/logos/logo_text_dark.webp') }}" alt="Tendejón Azael" class="h-10 md:h-12 w-auto dark:hidden" width="99" height="48">
-					<img src="{{ asset('images/logos/logo_text.webp') }}" alt="Tendejón Azael" class="h-10 md:h-12 w-auto hidden dark:block" width="99" height="48">
+					<x-brand-logo class="h-9 md:h-10 w-auto" />
 				</a>
 
 				<!-- Menú escritorio -->
 				<ul class="hidden lg:flex items-center gap-8">
-					<li><a href="#hero" @click.prevent="scrollToSection('hero')" class="text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium cursor-pointer">Inicio</a></li>
-					<li><a href="#catalogo" @click.prevent="scrollToSection('catalogo')" class="text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium cursor-pointer">Nuestros Productos</a></li>
-					<li><a href="#marcas" @click.prevent="scrollToSection('marcas')" class="text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium cursor-pointer">Marcas</a></li>
-					<li><a href="#contacto" @click.prevent="scrollToSection('contacto')" class="text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium cursor-pointer">Contacto</a></li>
-					<li><a href="{{ route('blog') }}" class="text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium">Blog</a></li>
-					<li><a href="{{ route('about') }}" class="text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium">Sobre Nosotros</a></li>
+					<li><a href="#hero" @click.prevent="scrollToSection('hero')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Inicio</a></li>
+					<li><a href="#catalogo" @click.prevent="scrollToSection('catalogo')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Nuestros Productos</a></li>
+					<li><a href="#marcas" @click.prevent="scrollToSection('marcas')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Marcas</a></li>
+					<li><a href="#contacto" @click.prevent="scrollToSection('contacto')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Contacto</a></li>
+					<li><a href="{{ route('blog') }}" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium">Blog</a></li>
+					<li><a href="{{ route('about') }}" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium">Sobre Nosotros</a></li>
 					
 					<!-- Modo oscuro -->
 					<li>
@@ -146,7 +145,7 @@
 						<div id="google_translate_element_desktop" class="hidden"></div>
 						<button @click="translatePage()" 
 								class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer"
-								:class="lang === 'en' ? 'bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
+								:class="lang === 'en' ? 'bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
 							<svg class="icon-globe" :class="lang === 'en' && 'active'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 								<circle cx="12" cy="12" r="10"/>
 								<path d="M2 12h20"/>
@@ -161,7 +160,7 @@
 				<div class="flex lg:hidden items-center gap-1">
 					<button @click="translatePage()" 
 							class="w-9 h-9 flex items-center justify-center transition cursor-pointer"
-							:class="lang === 'en' ? 'text-cyan-500' : 'text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400'"
+							:class="lang === 'en' ? 'text-brand-500' : 'text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400'"
 							aria-label="Traducir página">
 						<svg class="icon-globe" :class="lang === 'en' && 'active'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 							<circle cx="12" cy="12" r="10"/>
@@ -170,7 +169,7 @@
 						</svg>
 					</button>
 					<button @click="darkMode = toggleDarkMode()" 
-							class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition cursor-pointer"
+							class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition cursor-pointer"
 							aria-label="Cambiar modo oscuro">
 						<svg x-show="!darkMode" class="icon-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -188,7 +187,7 @@
 						</svg>
 					</button>
 					<button @click="mobileMenu = !mobileMenu" 
-							class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors duration-300"
+							class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-300"
 							aria-label="Abrir menú de navegación">
 						<div class="hamburger" :class="mobileMenu && 'open'">
 							<span></span>
@@ -211,7 +210,7 @@
 		 x-transition:leave-start="opacity-100"
 		 x-transition:leave-end="opacity-0"
 		 @click="mobileMenu = false"
-		 class="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40">
+		 class="lg:hidden fixed inset-0 bg-black/50 z-40">
 	</div>
 
 	<!-- Menú móvil (panel lateral derecho) -->
@@ -229,43 +228,43 @@
 				<ul class="space-y-1">
 					<li>
 						<a href="#hero" @click.prevent="mobileMenu = false; scrollToSection('hero')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-cyan-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 cursor-pointer group">
-							<i class="fas fa-home w-5 text-gray-400 group-hover:text-cyan-500"></i>
+						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
+							<i class="fas fa-home w-5 text-gray-400 group-hover:text-brand-500"></i>
 							<span>Inicio</span>
 						</a>
 					</li>
 					<li>
 						<a href="#catalogo" @click.prevent="mobileMenu = false; scrollToSection('catalogo')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-cyan-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 cursor-pointer group">
-							<i class="fas fa-shopping-bag w-5 text-gray-400 group-hover:text-cyan-500"></i>
+						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
+							<i class="fas fa-shopping-bag w-5 text-gray-400 group-hover:text-brand-500"></i>
 							<span>Nuestros Productos</span>
 						</a>
 					</li>
 					<li>
 						<a href="#marcas" @click.prevent="mobileMenu = false; scrollToSection('marcas')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-cyan-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 cursor-pointer group">
-							<i class="fas fa-star w-5 text-gray-400 group-hover:text-cyan-500"></i>
+						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
+							<i class="fas fa-star w-5 text-gray-400 group-hover:text-brand-500"></i>
 							<span>Marcas</span>
 						</a>
 					</li>
 					<li>
 						<a href="#contacto" @click.prevent="mobileMenu = false; scrollToSection('contacto')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-cyan-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 cursor-pointer group">
-							<i class="fas fa-phone w-5 text-gray-400 group-hover:text-cyan-500"></i>
+						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
+							<i class="fas fa-phone w-5 text-gray-400 group-hover:text-brand-500"></i>
 							<span>Contacto</span>
 						</a>
 					</li>
 					<li>
 						<a href="{{ route('blog') }}" @click="mobileMenu = false" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-cyan-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 group">
-							<i class="fas fa-blog w-5 text-gray-400 group-hover:text-cyan-500"></i>
+						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 group">
+							<i class="fas fa-blog w-5 text-gray-400 group-hover:text-brand-500"></i>
 							<span>Blog</span>
 						</a>
 					</li>
 					<li>
 						<a href="{{ route('about') }}" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-cyan-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 group">
-							<i class="fas fa-info-circle w-5 text-gray-400 group-hover:text-cyan-500"></i>
+						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 group">
+							<i class="fas fa-info-circle w-5 text-gray-400 group-hover:text-brand-500"></i>
 							<span>Sobre Nosotros</span>
 						</a>
 					</li>
@@ -279,41 +278,61 @@
 			x-show="scrolled"
 			x-cloak
 			x-transition
-			class="fixed bottom-6 right-6 w-10 h-10 md:w-14 md:h-14 bg-gradient-to-r from-cyan-600 to-blue-700 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-[transform,box-shadow] duration-300 z-40"
+			class="fixed bottom-6 right-6 w-10 h-10 md:w-14 md:h-14 bg-gradient-to-r from-brand-600 to-brand-700 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-[transform,box-shadow] duration-300 z-40"
 			aria-label="Volver arriba">
 		<i class="fas fa-arrow-up text-sm md:text-base"></i>
 	</button>
 
 	<!-- Sección principal / Hero -->
 	<main>
-	<section id="hero" class="pt-16 bg-gradient-to-br from-cyan-600 to-blue-700 text-white min-h-[400px] md:min-h-[600px] flex items-center">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 text-center">
-			<h1 class="text-3xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6">
+	<section id="hero" class="flex flex-col min-h-screen min-h-svh pt-16 bg-brand-600 dark:bg-brand-950 text-white transition-colors duration-300">
+		<div class="toldo shrink-0" aria-hidden="true"></div>
+		<div class="flex-1 flex flex-col items-center justify-center gap-[clamp(0.625rem,2.4svh,2.5rem)] w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-[clamp(0.75rem,2.4svh,3rem)] text-center">
+			<p class="inline-flex short:hidden items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-xs md:text-sm font-medium">
+				<i class="fas fa-map-marker-alt"></i> Tienda de abarrotes en Chabihau, Yucatán
+			</p>
+			<h1 class="text-[length:clamp(1.75rem,min(8vw,8svh),4.5rem)] leading-tight font-bold text-balance">
 				Calidad y confianza en cada compra
 			</h1>
-			<p class="text-base md:text-xl lg:text-2xl mb-6 md:mb-8 text-white/90">
+			<p class="text-[length:clamp(0.9rem,min(4.4vw,3svh),1.6rem)] text-white/90 text-balance">
 				Tu tendejón familiar desde 2005. Los mejores productos al alcance de tu mano.
 			</p>
-			<div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-6 max-w-4xl mx-auto">
-				<div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 md:p-4 text-center hover:bg-white/20 transition">
-					<i class="fas fa-calendar-check text-2xl md:text-3xl mb-2"></i>
+			<div class="flex flex-col sm:flex-row short:flex-row items-center justify-center gap-3 w-full">
+				<a href="{{ route('products') }}" class="w-full sm:w-auto short:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-white text-brand-700 font-bold text-sm md:text-base px-6 py-3 shadow-lg hover:bg-brand-50 transition">
+					<i class="fas fa-box-open"></i> Ver productos
+				</a>
+				<a href="#contacto" @click.prevent="scrollToSection('contacto')" class="w-full sm:w-auto short:w-auto inline-flex items-center justify-center gap-2 rounded-lg border-2 border-white/70 font-bold text-sm md:text-base px-6 py-2.5 hover:bg-white/10 transition">
+					<i class="fas fa-map-marker-alt"></i> Cómo llegar
+				</a>
+			</div>
+			<div class="grid grid-cols-2 md:grid-cols-4 short:grid-cols-4 gap-3 md:gap-6 w-full max-w-4xl">
+				<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl shadow-lg p-[clamp(0.5rem,2svh,1.5rem)] short:p-2 text-center">
+					<span class="inline-flex short:hidden items-center justify-center size-[clamp(2.25rem,6svh,3.5rem)] rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 mb-2">
+						<i class="fas fa-calendar-check text-lg md:text-xl"></i>
+					</span>
 					<p class="text-xs md:text-sm font-semibold">Desde 2005</p>
-					<p class="text-xs text-white/80 hidden md:block">21 años de experiencia</p>
+					<p class="text-xs text-gray-500 dark:text-gray-400 hidden md:block short:hidden">21 años de experiencia</p>
 				</div>
-				<div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 md:p-4 text-center hover:bg-white/20 transition">
-					<i class="fas fa-box-open text-2xl md:text-3xl mb-2"></i>
-					<p class="text-xs md:text-sm font-semibold">+1500 Productos</p>
-					<p class="text-xs text-white/80 hidden md:block">Gran variedad</p>
+				<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl shadow-lg p-[clamp(0.5rem,2svh,1.5rem)] short:p-2 text-center">
+					<span class="inline-flex short:hidden items-center justify-center size-[clamp(2.25rem,6svh,3.5rem)] rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 mb-2">
+						<i class="fas fa-box-open text-lg md:text-xl"></i>
+					</span>
+					<p class="text-xs md:text-sm font-semibold">+1000 Productos</p>
+					<p class="text-xs text-gray-500 dark:text-gray-400 hidden md:block short:hidden">Gran variedad</p>
 				</div>
-				<div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 md:p-4 text-center hover:bg-white/20 transition">
-					<i class="fas fa-tags text-2xl md:text-3xl mb-2"></i>
+				<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl shadow-lg p-[clamp(0.5rem,2svh,1.5rem)] short:p-2 text-center">
+					<span class="inline-flex short:hidden items-center justify-center size-[clamp(2.25rem,6svh,3.5rem)] rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 mb-2">
+						<i class="fas fa-tags text-lg md:text-xl"></i>
+					</span>
 					<p class="text-xs md:text-sm font-semibold">Mejores Precios</p>
-					<p class="text-xs text-white/80 hidden md:block">Siempre competitivos</p>
+					<p class="text-xs text-gray-500 dark:text-gray-400 hidden md:block short:hidden">Siempre competitivos</p>
 				</div>
-				<div class="bg-white/10 backdrop-blur-sm rounded-lg p-3 md:p-4 text-center hover:bg-white/20 transition">
-					<i class="fas fa-heart text-2xl md:text-3xl mb-2"></i>
+				<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl shadow-lg p-[clamp(0.5rem,2svh,1.5rem)] short:p-2 text-center">
+					<span class="inline-flex short:hidden items-center justify-center size-[clamp(2.25rem,6svh,3.5rem)] rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 mb-2">
+						<i class="fas fa-heart text-lg md:text-xl"></i>
+					</span>
 					<p class="text-xs md:text-sm font-semibold">Atención Familiar</p>
-					<p class="text-xs text-white/80 hidden md:block">Servicio personalizado</p>
+					<p class="text-xs text-gray-500 dark:text-gray-400 hidden md:block short:hidden">Servicio personalizado</p>
 				</div>
 			</div>
 		</div>
@@ -328,17 +347,17 @@
 			<div class="bg-white dark:bg-gray-900 rounded-xl md:rounded-2xl shadow-lg p-3 md:p-6 mb-4 md:mb-8">
 				<div class="flex flex-col gap-3 md:gap-4">
 					<input type="text" x-model="search" placeholder="Buscar productos..." 
-						   class="w-full px-3 py-2 md:px-4 md:py-3 text-sm md:text-base border border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-cyan-500 focus:border-transparent">
+						   class="w-full px-3 py-2 md:px-4 md:py-3 text-sm md:text-base border border-gray-300 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent">
 
-					<div class="flex gap-1.5 md:gap-2 overflow-x-auto pb-2 scrollbar-thin" style="-webkit-overflow-scrolling: touch;">
+					<div class="flex gap-1.5 md:gap-2 overflow-x-auto pb-2" style="-webkit-overflow-scrolling: touch;">
 						<button @click="catActiva = 0; search = ''" 
-								:class="catActiva === 0 ? 'bg-cyan-700 text-white shadow-lg' : 'bg-white dark:bg-gray-800 text-cyan-700 dark:text-cyan-400 border border-cyan-700 dark:border-cyan-400'"
+								:class="catActiva === 0 ? 'bg-brand-700 text-white shadow-lg' : 'bg-white dark:bg-gray-800 text-brand-700 dark:text-brand-400 border border-brand-700 dark:border-brand-400'"
 								class="flex-shrink-0 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm rounded-lg font-medium transition-[color,background-color,box-shadow] duration-200 hover:shadow-md cursor-pointer">
 							Todos
 						</button>
 						@foreach($categories as $category)
 						<button @click="catActiva = {{ $category->id_category }}; search = ''" 
-								:class="catActiva === {{ $category->id_category }} ? 'bg-cyan-700 text-white shadow-lg' : 'bg-white dark:bg-gray-800 text-cyan-700 dark:text-cyan-400 border border-cyan-700 dark:border-cyan-400'"
+								:class="catActiva === {{ $category->id_category }} ? 'bg-brand-700 text-white shadow-lg' : 'bg-white dark:bg-gray-800 text-brand-700 dark:text-brand-400 border border-brand-700 dark:border-brand-400'"
 								class="flex-shrink-0 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm rounded-lg font-medium transition-[color,background-color,box-shadow] duration-200 hover:shadow-md cursor-pointer">
 							{{ $category->name }}
 						</button>
@@ -359,12 +378,12 @@
 							</template>
 							<template x-if="!product.image">
 								<div class="w-full h-full flex items-center justify-center">
-									<i class="fas fa-image text-4xl md:text-5xl text-gray-300 dark:text-gray-600"></i>
+									<x-brand-logo layout="isotipo" alt="" class="h-1/2 w-auto opacity-25 grayscale" />
 								</div>
 							</template>
 						</div>
 						<div class="p-2 md:p-3">
-							<span class="hidden md:inline-block px-2 py-0.5 bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 text-xs font-semibold rounded mb-1 truncate max-w-full"
+							<span class="hidden md:inline-block px-2 py-0.5 bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded mb-1 truncate max-w-full"
 								  x-text="product.category"></span>
 							<h3 class="font-bold text-xs md:text-sm text-gray-900 dark:text-white mb-1 line-clamp-2" x-text="product.name"></h3>
 							<p class="hidden md:block text-gray-600 dark:text-gray-400 text-xs mb-1 line-clamp-2" x-text="product.description"></p>
@@ -372,7 +391,7 @@
 								<p class="hidden md:block text-gray-500 dark:text-gray-500 text-xs mb-2" x-text="product.weight"></p>
 							</template>
 							<div class="mt-auto pt-1 md:pt-2 border-t border-gray-200 dark:border-gray-700">
-								<span class="text-sm md:text-lg font-bold text-cyan-700 dark:text-cyan-400" x-text="'$' + parseFloat(product.price || 0).toFixed(2) + ' MXN'"></span>
+								<span class="text-sm md:text-lg font-bold text-brand-700 dark:text-brand-400" x-text="'$' + parseFloat(product.price || 0).toFixed(2) + ' MXN'"></span>
 							</div>
 						</div>
 					</div>
@@ -380,7 +399,7 @@
 			</div>
 
 			<div class="text-center mt-6 md:mt-12">
-				<a href="{{ route('products') }}" class="inline-block bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold text-sm md:text-base py-3 px-6 md:py-4 md:px-10 rounded-lg shadow-lg hover:shadow-2xl transition-[transform,box-shadow] hover:scale-105 cursor-pointer">
+				<a href="{{ route('products') }}" class="inline-block bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-bold text-sm md:text-base py-3 px-6 md:py-4 md:px-10 rounded-lg shadow-lg hover:shadow-2xl transition-[transform,box-shadow] hover:scale-105 cursor-pointer">
 					<i class="fas fa-box-open mr-1 md:mr-2"></i> Ver Todos los Productos <i class="fas fa-arrow-right ml-1 md:ml-2"></i>
 				</a>
 			</div>
@@ -451,7 +470,7 @@
 	@endif
 
 	<!-- Sección para incentivar reseñas en Google -->
-	<section class="py-10 md:py-16 bg-gradient-to-r from-cyan-600 to-blue-700 text-white">
+	<section class="py-10 md:py-16 bg-gradient-to-r from-brand-600 to-brand-700 text-white">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 			<h2 class="text-xl md:text-3xl font-bold mb-3 md:mb-4 text-center">Lo que dicen nuestros clientes</h2>
 			<p class="text-base md:text-lg mb-8 md:mb-10 text-white/90 text-center">
@@ -499,7 +518,7 @@
 			<div class="grid md:grid-cols-2 gap-4 md:gap-8">
 				<div class="space-y-3 md:space-y-6">
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">
-						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-cyan-600 to-blue-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
+						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
 							<i class="fas fa-map-marker-alt"></i>
 						</div>
 						<div>
@@ -508,13 +527,13 @@
 								<span class="block font-semibold text-gray-800 dark:text-gray-200">Calle 21 #88E entre 14 y 16</span>
 								<span class="block">Calle principal rumbo a Santa Clara</span>
 								<span class="block">Chabihau, Yobaín, Yucatán</span>
-								<span class="block text-cyan-700 dark:text-cyan-400 font-medium">C.P. 97426</span>
+								<span class="block text-brand-700 dark:text-brand-400 font-medium">C.P. 97426</span>
 							</p>
 						</div>
 					</div>
 
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">
-						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-cyan-600 to-blue-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
+						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
 							<i class="fas fa-phone-alt"></i>
 						</div>
 						<div>
@@ -524,7 +543,7 @@
 					</div>
 
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">
-						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-cyan-600 to-blue-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
+						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
 							<i class="fas fa-clock"></i>
 						</div>
 						<div>
@@ -534,9 +553,9 @@
 					</div>
 				</div>
 
-				<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg overflow-hidden h-[250px] md:h-[400px]">
+				<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg overflow-hidden relative h-[250px] md:h-auto">
 					<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3715.844260194039!2d-89.115341!3d21.3566374!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f543dc1aaa96f11%3A0xdc907f06f3d65fb3!2sTendej%C3%B3n%20Azael!5e0!3m2!1ses-419!2smx!4v1768965529551!5m2!1ses-419!2smx"
-							class="w-full h-full border-0" allowfullscreen="" loading="lazy" title="Ubicación de Tendejón Azael en Google Maps"></iframe>
+							class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy" title="Ubicación de Tendejón Azael en Google Maps"></iframe>
 				</div>
 			</div>
 		</div>
@@ -556,7 +575,7 @@
 			catActiva: 0,
 			search: '',
 			lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es',
-			darkMode: localStorage.getItem('darkMode') === 'true',
+			darkMode: document.documentElement.classList.contains('dark'),
 			allProducts: @json($productsJson),
 			get displayProducts() {
 				let filtered = this.allProducts;
@@ -614,7 +633,7 @@
 		"@@id": "{{ url('/') }}/#website",
 		"url": "{{ url('/') }}/",
 		"name": "Tendejón Azael",
-		"alternateName": "Tendejon Azael Chabihau",
+		"alternateName": ["Tendejon Azael", "tendejonazael.com.mx"],
 		"description": "Tienda de abarrotes en Chabihau, Yucatán",
 		"inLanguage": "es-MX",
 		"publisher": {
@@ -622,7 +641,7 @@
 			"name": "Tendejón Azael",
 			"logo": {
 				"@@type": "ImageObject",
-				"url": "{{ asset('images/logos/logo.webp') }}"
+				"url": "{{ asset('images/brand/icon-512.png') }}"
 			}
 		}
 	}
@@ -633,11 +652,11 @@
 		"@@type": "LocalBusiness",
 		"@@id": "{{ url('/') }}",
 		"name": "Tendejón Azael",
-		"description": "Tienda de abarrotes en Chabihau, Yucatán. Más de 1500 productos, bebidas, snacks, hielo y abarrotes. Desde 2005 al servicio de la comunidad y turistas.",
+		"description": "Tienda de abarrotes en Chabihau, Yucatán. Más de 1000 productos, bebidas, snacks, hielo y abarrotes. Desde 2005 al servicio de la comunidad y turistas.",
 		"url": "{{ url('/') }}",
 		"telephone": ["+529911161668", "+529911078633"],
-		"image": "{{ asset('images/logos/logo_general.jpg') }}",
-		"logo": "{{ asset('images/logos/logo.webp') }}",
+		"image": "{{ asset('images/brand/og-image.jpg') }}",
+		"logo": "{{ asset('images/brand/icon-512.png') }}",
 		"priceRange": "$",
 		"currenciesAccepted": "MXN",
 		"paymentAccepted": "Cash, Credit Card",
@@ -681,9 +700,9 @@
 		<div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
 			<div class="flex-1">
 				<p class="text-sm text-gray-700 dark:text-gray-300">
-					<i class="fas fa-cookie-bite text-cyan-600 dark:text-cyan-400 mr-1"></i>
+					<i class="fas fa-cookie-bite text-brand-600 dark:text-brand-400 mr-1"></i>
 					Usamos cookies para mejorar tu experiencia y mostrar anuncios relevantes. Al continuar navegando, aceptas nuestro
-					<a href="{{ route('privacy') }}" class="text-cyan-600 dark:text-cyan-400 hover:underline font-medium">Aviso de Privacidad</a>.
+					<a href="{{ route('privacy') }}" class="text-brand-600 dark:text-brand-400 hover:underline font-medium">Aviso de Privacidad</a>.
 				</p>
 			</div>
 			<div class="flex gap-3 flex-shrink-0">
@@ -692,7 +711,7 @@
 					Rechazar
 				</button>
 				<button @click="localStorage.setItem('cookieConsent', 'accepted'); show = false"
-						class="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-cyan-600 to-blue-700 rounded-lg hover:shadow-lg transition cursor-pointer">
+						class="px-4 py-2 text-sm font-medium text-white bg-gradient-to-r from-brand-600 to-brand-700 rounded-lg hover:shadow-lg transition cursor-pointer">
 					Aceptar
 				</button>
 			</div>

@@ -11,7 +11,7 @@
             <td align="center">
                 <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
                     <tr>
-                        <td style="background: linear-gradient(135deg, #0891b2, #1d4ed8); padding: 30px; text-align: center;">
+                        <td style="background: linear-gradient(135deg, #0877b2, #076595); padding: 30px; text-align: center;">
                             <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 700;">Tendejón Azael</h1>
                             <p style="color: rgba(255,255,255,0.85); margin: 8px 0 0; font-size: 13px; letter-spacing: 0.5px;">Recuperación de contraseña</p>
                         </td>
@@ -22,9 +22,9 @@
                             <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin: 0 0 24px;">
                                 Hemos recibido una solicitud para restablecer tu contraseña. Tu nueva contraseña temporal es:
                             </p>
-                            <div style="background-color: #f0f9ff; border: 2px solid #0891b2; border-radius: 8px; padding: 20px; text-align: center; margin: 0 0 24px;">
+                            <div style="background-color: #eef8fd; border: 2px solid #0877b2; border-radius: 8px; padding: 20px; text-align: center; margin: 0 0 24px;">
                                 <p style="margin: 0 0 8px; color: #6b7280; font-size: 13px;">Tu nueva contraseña:</p>
-                                <p style="margin: 0; color: #0891b2; font-size: 24px; font-weight: bold; letter-spacing: 2px;">{{ $password }}</p>
+                                <p style="margin: 0; color: #0877b2; font-size: 24px; font-weight: bold; letter-spacing: 2px;">{{ $password }}</p>
                             </div>
                             <p style="color: #4b5563; font-size: 15px; line-height: 1.6; margin: 0 0 16px;">
                                 Te recomendamos cambiar esta contraseña una vez que inicies sesión, desde tu perfil de usuario.

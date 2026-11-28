@@ -15,20 +15,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<meta name="description" content="Conoce la historia de Tendejón Azael, tu tienda de abarrotes de confianza en Chabihau, Yucatán, sirviendo a la comunidad desde 2005.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/sobre-nosotros') }}">
-	<link rel="icon" type="image/webp" href="{{ asset('images/logos/logo.webp') }}">
+	<x-favicons />
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/sobre-nosotros') }}">
 	<meta property="og:title" content="Sobre Nosotros | Tendejón Azael">
 	<meta property="og:site_name" content="Tendejón Azael">
 	<meta property="og:description" content="Conoce la historia de Tendejón Azael, tienda de abarrotes en Chabihau desde 2005.">
-	<meta property="og:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="es_MX">
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Sobre Nosotros | Tendejón Azael">
 	<meta name="twitter:description" content="Conoce la historia de Tendejón Azael, tienda de abarrotes en Chabihau desde 2005.">
-	<meta name="twitter:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
 	<script>
@@ -60,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		},
 		"telephone": "+5219911161668",
 		"url": "{{ url('/') }}",
-		"image": "{{ asset('images/logos/logo_general.jpg') }}",
+		"image": "{{ asset('images/brand/og-image.jpg') }}",
 		"openingHoursSpecification": [
 			{
 				"@@type": "OpeningHoursSpecification",
@@ -89,11 +89,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 			<section class="mb-12">
 				<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 md:p-10">
 					<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
-						<i class="fas fa-store text-cyan-600 dark:text-cyan-400"></i> Nuestra Historia
+						<i class="fas fa-store text-brand-600 dark:text-brand-400"></i> Nuestra Historia
 					</h2>
 					<div class="prose dark:prose-invert max-w-none text-gray-700 dark:text-gray-300 space-y-4">
 						<p>
-							Tendejón Azael nació en <strong>2005</strong> como un pequeño puesto de Coca-Cola en el corazón de Chabihau, un tranquilo puerto pesquero en la costa norte de Yucatán. En <strong>2007</strong> formalizamos el negocio con el alta ante Hacienda. Lo que comenzó como un modesto puesto de refrescos se ha convertido en un punto de referencia para los habitantes del pueblo y los miles de visitantes que llegan cada temporada vacacional.
+							Tendejón Azael nació en <strong>2005</strong> como un pequeño puesto de Coca-Cola en el corazón de Chabihau, un tranquilo puerto pesquero en la costa norte de Yucatán. En <strong>2007</strong> formalizamos el negocio con un alta oficial. Lo que comenzó como un modesto puesto de refrescos se ha convertido en un punto de referencia para los habitantes del pueblo y los miles de visitantes que llegan cada temporada vacacional.
 						</p>
 						<p>
 							El nombre "Tendejón" refleja nuestras raíces yucatecas — así es como en la península llamamos a las tiendas de la esquina, esas donde encuentras de todo, desde lo básico para la despensa hasta ese antojito que no puede faltar. <strong>Azael</strong>, el nombre de uno de los hijos de la familia fundadora, le da ese toque personal que nos caracteriza.
@@ -110,7 +110,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
 						<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-3">
-							<i class="fas fa-bullseye text-cyan-600 dark:text-cyan-400"></i> Nuestra Misión
+							<i class="fas fa-bullseye text-brand-600 dark:text-brand-400"></i> Nuestra Misión
 						</h2>
 						<p class="text-gray-700 dark:text-gray-300">
 							Ser la tienda de confianza de Chabihau, ofreciendo productos de calidad a precios accesibles, con un servicio cálido y cercano que haga sentir a cada cliente como en casa. Queremos que tanto los vecinos como los visitantes tengan la tranquilidad de encontrar todo lo que necesitan a la vuelta de la esquina.
@@ -118,7 +118,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 					</div>
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
 						<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-3 flex items-center gap-3">
-							<i class="fas fa-eye text-cyan-600 dark:text-cyan-400"></i> Nuestra Visión
+							<i class="fas fa-eye text-brand-600 dark:text-brand-400"></i> Nuestra Visión
 						</h2>
 						<p class="text-gray-700 dark:text-gray-300">
 							Convertirnos en el mejor punto de abastecimiento de la costa norte de Yucatán, incorporando tecnología para mejorar la experiencia de compra sin perder la esencia de tienda de barrio que nos define. Buscamos crecer de manera sustentable, apoyando siempre a nuestra comunidad.
@@ -132,29 +132,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 				<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">¿Por qué elegirnos?</h2>
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 text-center">
-						<div class="w-14 h-14 bg-cyan-100 dark:bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-4">
-							<i class="fas fa-clock text-2xl text-cyan-600 dark:text-cyan-400"></i>
+						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
+							<i class="fas fa-clock text-2xl text-brand-600 dark:text-brand-400"></i>
 						</div>
 						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Horario Amplio</h3>
 						<p class="text-sm text-gray-600 dark:text-gray-400">Abiertos todos los días de 7:00 AM a 9:00 PM. Horario extendido en temporada vacacional.</p>
 					</div>
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 text-center">
-						<div class="w-14 h-14 bg-cyan-100 dark:bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-4">
-							<i class="fas fa-map-marker-alt text-2xl text-cyan-600 dark:text-cyan-400"></i>
+						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
+							<i class="fas fa-map-marker-alt text-2xl text-brand-600 dark:text-brand-400"></i>
 						</div>
 						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Ubicación Céntrica</h3>
 						<p class="text-sm text-gray-600 dark:text-gray-400">En el centro de Chabihau, a pocos pasos de la playa. Fácil de encontrar para vecinos y visitantes.</p>
 					</div>
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 text-center">
-						<div class="w-14 h-14 bg-cyan-100 dark:bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-4">
-							<i class="fas fa-boxes-stacked text-2xl text-cyan-600 dark:text-cyan-400"></i>
+						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
+							<i class="fas fa-boxes-stacked text-2xl text-brand-600 dark:text-brand-400"></i>
 						</div>
 						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Variedad</h3>
 						<p class="text-sm text-gray-600 dark:text-gray-400">Más de 500 productos: abarrotes, bebidas, snacks, hielo, limpieza, higiene y más.</p>
 					</div>
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 text-center">
-						<div class="w-14 h-14 bg-cyan-100 dark:bg-cyan-900 rounded-full flex items-center justify-center mx-auto mb-4">
-							<i class="fas fa-heart text-2xl text-cyan-600 dark:text-cyan-400"></i>
+						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
+							<i class="fas fa-heart text-2xl text-brand-600 dark:text-brand-400"></i>
 						</div>
 						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Trato Familiar</h3>
 						<p class="text-sm text-gray-600 dark:text-gray-400">Somos una familia que atiende con calidez. Aquí te conocemos por tu nombre y te ayudamos con gusto.</p>
@@ -164,11 +164,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 			<!-- Comunidad -->
 			<section class="mb-12">
-				<div class="bg-gradient-to-r from-cyan-600 to-blue-700 rounded-2xl shadow-lg p-8 md:p-10 text-white">
+				<div class="bg-gradient-to-r from-brand-600 to-brand-700 rounded-2xl shadow-lg p-8 md:p-10 text-white">
 					<h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
 						<i class="fas fa-users"></i> Compromiso con Chabihau
 					</h2>
-					<div class="space-y-4 text-cyan-50">
+					<div class="space-y-4 text-brand-50">
 						<p>
 							Para nosotros, Chabihau no es solo donde está nuestra tienda — es nuestro hogar. Por eso nos importa el bienestar de la comunidad. Colaboramos con las iniciativas locales, apoyamos las festividades del pueblo y procuramos ofrecer empleo a jóvenes de la zona.
 						</p>

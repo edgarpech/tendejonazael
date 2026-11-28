@@ -30,7 +30,7 @@
                 <div><span class="font-medium">Último acceso:</span> {{ $user->last_login_at ? $user->last_login_at->timezone('America/Merida')->format('d/m/Y, h:i a') : 'N/A' }}</div>
             </div>
             <div class="flex justify-end">
-                <button type="button" id="btnSaveProfile" class="btn-save px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">Guardar Cambios</button>
+                <button type="button" id="btnSaveProfile" class="btn-save px-4 py-2 text-sm font-medium text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition">Guardar Cambios</button>
             </div>
         </div>
     </div>

@@ -15,20 +15,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 	<meta name="description" content="Artículos sobre Chabihau, Yucatán: guías de viaje, recomendaciones de productos y recetas para disfrutar la costa norte.">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/blog') }}">
-	<link rel="icon" type="image/webp" href="{{ asset('images/logos/logo.webp') }}">
+	<x-favicons />
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/blog') }}">
 	<meta property="og:title" content="Blog | Tendejón Azael">
 	<meta property="og:site_name" content="Tendejón Azael">
 	<meta property="og:description" content="Artículos sobre Chabihau, guías de viaje, recomendaciones y más.">
-	<meta property="og:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="es_MX">
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Blog | Tendejón Azael">
 	<meta name="twitter:description" content="Artículos sobre Chabihau: guías de viaje, recomendaciones y recetas.">
-	<meta name="twitter:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 	<link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
 	<script>
@@ -71,20 +71,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 									<img src="{{ asset($article->image) }}" alt="{{ $article->title }}" class="w-full h-48 object-cover" loading="lazy">
 								</a>
 							@else
-								<a href="{{ route('blog.show', $article->slug) }}" class="block w-full h-48 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+								<a href="{{ route('blog.show', $article->slug) }}" class="block w-full h-48 bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
 									<i class="fas fa-newspaper text-5xl text-white/50"></i>
 								</a>
 							@endif
 							<div class="p-6 flex flex-col flex-1">
 								<div class="flex items-center gap-2 mb-3">
-									<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300 capitalize">{{ $article->category }}</span>
+									<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 capitalize">{{ $article->category }}</span>
 									<time class="text-xs text-gray-500 dark:text-gray-400" datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->translatedFormat('d M Y') }}</time>
 								</div>
 								<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-									<a href="{{ route('blog.show', $article->slug) }}" class="hover:text-cyan-600 dark:hover:text-cyan-400 transition">{{ $article->title }}</a>
+									<a href="{{ route('blog.show', $article->slug) }}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">{{ $article->title }}</a>
 								</h2>
 								<p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 flex-1">{{ $article->excerpt }}</p>
-								<a href="{{ route('blog.show', $article->slug) }}" class="inline-flex items-center text-sm font-semibold text-cyan-600 dark:text-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-300 transition mt-auto">
+								<a href="{{ route('blog.show', $article->slug) }}" class="inline-flex items-center text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition mt-auto">
 									Leer más <i class="fas fa-arrow-right ml-2 text-xs"></i>
 								</a>
 							</div>
@@ -97,20 +97,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 			{{-- Sección afiliados: Hoteles cerca de Chabihau (Awin / Booking.com) --}}
 			<div class="mt-16 mb-4">
-				<div class="rounded-2xl overflow-hidden border border-cyan-100 dark:border-cyan-900 bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-gray-800 dark:to-gray-900 shadow-lg">
+				<div class="rounded-2xl overflow-hidden border border-brand-100 dark:border-brand-900 bg-gradient-to-br from-brand-50 to-brand-50 dark:from-gray-800 dark:to-gray-900 shadow-lg">
 					<div class="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
-						<div class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
+						<div class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-lg">
 							<i class="fas fa-umbrella-beach text-white text-2xl md:text-3xl"></i>
 						</div>
 						<div class="flex-1 text-center md:text-left">
-							<p class="text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400 mb-1">¿Vienes a Chabihau?</p>
+							<p class="text-xs font-semibold uppercase tracking-widest text-brand-600 dark:text-brand-400 mb-1">¿Vienes a Chabihau?</p>
 							<h3 class="text-xl md:text-2xl font-bold text-gray-900 dark:text-white mb-2">Encuentra tu hospedaje ideal en la costa norte</h3>
 							<p class="text-gray-600 dark:text-gray-400 text-sm md:text-base">Casas de playa, cabañas y hoteles cerca de Chabihau, Telchac Puerto y la Riviera Maya. Reserva con la mejor tarifa garantizada.</p>
 						</div>
 						<div class="flex-shrink-0">
 							<a href="https://www.booking.com/searchresults.es.html?aid=2879491&ss=Chabihau%2C+Yucat%C3%A1n%2C+M%C3%A9xico&lang=es"
 							   target="_blank" rel="noopener sponsored"
-							   class="inline-flex items-center gap-2 bg-gradient-to-r from-cyan-600 to-blue-700 hover:from-cyan-700 hover:to-blue-800 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-[transform,box-shadow] hover:scale-105 whitespace-nowrap text-sm md:text-base">
+							   class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-bold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transition-[transform,box-shadow] hover:scale-105 whitespace-nowrap text-sm md:text-base">
 								<i class="fas fa-search"></i>
 								Ver hospedajes
 							</a>
@@ -142,7 +142,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 		'publisher' => [
 			'@type' => 'Organization',
 			'name' => 'Tendejón Azael',
-			'logo' => ['@type' => 'ImageObject', 'url' => asset('images/logos/logo_general.jpg')],
+			'logo' => ['@type' => 'ImageObject', 'url' => asset('images/brand/icon-512.png')],
 		],
 		'blogPost' => $articles->map(function ($a) {
 			return array_filter([

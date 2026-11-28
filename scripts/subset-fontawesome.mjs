@@ -37,26 +37,27 @@ console.log(`Found ${used.size} unique icon tokens in views.`);
 
 const css = fs.readFileSync(srcCss, 'utf8');
 
-// Find the cut point: where individual icon rules start.
-// Pattern: ".fa-NAME:before{content:\"\\fXXX\"}" (these are the bulky rules)
-// We'll keep everything before the first such rule, then only keep matching ones.
-const firstIconMatch = css.match(/\.fa-[a-z0-9-]+:before\{content:"\\[a-f0-9]+"\}/i);
-if (!firstIconMatch) {
+// An icon rule can group several selectors: ".fa-a:before,.fa-b:before{content:\"\\fXXX\"}".
+// The whole selector list must be matched; otherwise dropped names stay behind and
+// attach to the next rule, showing the wrong icon.
+const iconRule = /(?:\.fa-[a-z0-9-]+:before,)*\.fa-[a-z0-9-]+:before\{content:"(?:\\.|[^"\\])*"\}/gi;
+
+// Find the cut point: keep everything before the first icon rule, then only matching ones.
+const cutIndex = css.search(new RegExp(iconRule.source, 'i'));
+if (cutIndex === -1) {
     console.error('Could not detect icon block start.');
     process.exit(1);
 }
-const cutIndex = firstIconMatch.index;
 const prefix = css.slice(0, cutIndex);
 const iconsBlock = css.slice(cutIndex);
 
-// Match all icon-rule selectors (handles grouped selectors like ".fa-a,.fa-b:before{content:..}")
-const ruleRegex = /(\.fa-[a-z0-9-]+(?:[:,][^{]*)?)\{content:"\\[a-f0-9]+"\}/gi;
 let kept = 0;
 let dropped = 0;
-const filtered = iconsBlock.replace(/\.fa-([a-z0-9-]+):before\{content:"\\([a-f0-9]+)"\}/gi, (full, name) => {
-    if (used.has(name)) {
+const filtered = iconsBlock.replace(iconRule, (rule) => {
+    const names = [...rule.slice(0, rule.indexOf('{')).matchAll(/\.fa-([a-z0-9-]+):before/gi)].map((m) => m[1]);
+    if (names.some((name) => used.has(name))) {
         kept++;
-        return full;
+        return rule;
     }
     dropped++;
     return '';

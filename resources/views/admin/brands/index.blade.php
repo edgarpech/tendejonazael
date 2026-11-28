@@ -10,7 +10,7 @@
             <p class="admin-subtitle text-sm text-gray-500 dark:text-gray-400">Gestión de marcas de productos</p>
         </div>
         @can('brands.create')
-        <button onclick="openForm()" class="btn-add inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition">
+        <button onclick="openForm()" class="btn-add inline-flex items-center gap-2 px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
             Nueva Marca
         </button>
@@ -60,11 +60,11 @@
                                 Eliminar logo
                             </button>
                         </div>
-                        <input type="file" id="logoFile" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900 dark:file:text-blue-300">
+                        <input type="file" id="logoFile" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900 dark:file:text-brand-300">
                     </div>
                     <div class="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
                         <button type="button" onclick="closeModal()" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">Cancelar</button>
-                        <button type="button" onclick="saveForm()" class="btn-save px-4 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">Guardar</button>
+                        <button type="button" onclick="saveForm()" class="btn-save px-4 py-2 text-sm font-medium text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition">Guardar</button>
                     </div>
                 </form>
             </div>
@@ -92,7 +92,7 @@ $(function() {
             {
                 data: 'logo_url', title: 'Logo', width: '50px', orderable: false, searchable: false, responsivePriority: 10001,
                 render: function(v) {
-                    var src = v ? '/storage/' + v : '/images/logos/logo.webp';
+                    var src = v ? '/storage/' + v : '/images/brand/avatar.svg';
                     return '<img src="' + src + '" class="dt-thumb" style="object-fit:contain" alt="">';
                 }
             },
@@ -109,7 +109,7 @@ $(function() {
             {
                 data: 'show_in_home', title: 'Home', className: 'dt-center', width: '80px',
                 render: function(v) {
-                    var cls = v ? 'bg-blue-100 text-blue-700 dark:bg-blue-800/40 dark:text-blue-300' : 'bg-gray-100 text-gray-500 dark:bg-gray-700/40 dark:text-gray-400';
+                    var cls = v ? 'bg-brand-100 text-brand-700 dark:bg-brand-800/40 dark:text-brand-300' : 'bg-gray-100 text-gray-500 dark:bg-gray-700/40 dark:text-gray-400';
                     return '<span class="px-2 py-1 text-xs rounded-full font-medium ' + cls + '">' + (v ? 'Sí' : 'No') + '</span>';
                 }
             },
@@ -117,7 +117,7 @@ $(function() {
                 data: 'id_brand', title: 'Acciones', className: 'dt-center', width: '90px', orderable: false, searchable: false,
                 render: function(id) {
                     var html = '<div class="flex items-center justify-center gap-1">';
-                    if (canEdit) html += '<button onclick="openForm(' + id + ')" class="p-1.5 text-blue-500 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-800/30 rounded" title="Editar"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>';
+                    if (canEdit) html += '<button onclick="openForm(' + id + ')" class="p-1.5 text-brand-500 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-800/30 rounded" title="Editar"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>';
                     if (canDelete) html += '<button onclick="deleteItem(' + id + ')" class="p-1.5 text-red-500 hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-800/30 rounded" title="Eliminar"><svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>';
                     html += '</div>';
                     return html;

@@ -9,7 +9,7 @@
             <h1 class="admin-title text-2xl font-bold text-gray-900 dark:text-white">Foto Rápida</h1>
             <p class="admin-subtitle text-sm text-gray-500 dark:text-gray-400">Escanea el código de barras y sube la imagen del producto en segundos.</p>
         </div>
-        <a href="{{ route('admin.products.index') }}" class="text-sm text-blue-600 dark:text-blue-400 hover:underline whitespace-nowrap">← Productos</a>
+        <a href="{{ route('admin.products.index') }}" class="text-sm text-brand-600 dark:text-brand-400 hover:underline whitespace-nowrap">← Productos</a>
     </div>
 
     {{-- Buscador / Escáner --}}
@@ -27,12 +27,12 @@
                 </button>
             </div>
             <button id="btnLookup" type="button"
-                    class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                    class="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                 Buscar
             </button>
             <button id="btnScan" type="button"
-                    class="px-4 py-2 bg-cyan-600 text-white text-sm font-medium rounded-lg hover:bg-cyan-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                    class="px-4 py-2 bg-brand-600 text-white text-sm font-medium rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h2v16H4V4zm3 0h1v16H7V4zm2 0h2v16H9V4zm3 0h1v16h-1V4zm2 0h2v16h-2V4zm3 0h1v16h-1V4zm2 0h2v16h-2V4z"/>
                 </svg>
@@ -66,18 +66,18 @@
                 <h2 id="pName" class="text-lg font-semibold text-gray-900 dark:text-white truncate"></h2>
                 <p class="text-sm text-gray-500 dark:text-gray-400">SKU: <span id="pSku" class="font-mono"></span></p>
                 <p class="text-sm text-gray-500 dark:text-gray-400"><span id="pCategory"></span><span id="pBrandWrap"> · <span id="pBrand"></span></span></p>
-                <p class="text-base font-bold text-cyan-700 dark:text-cyan-400 mt-1">$<span id="pPrice"></span> MXN</p>
+                <p class="text-base font-bold text-brand-700 dark:text-brand-400 mt-1">$<span id="pPrice"></span> MXN</p>
             </div>
         </div>
 
         <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2">
             <button type="button" onclick="document.getElementById('cameraInput').click()"
-                    class="px-4 py-3 bg-cyan-600 text-white text-sm font-semibold rounded-lg hover:bg-cyan-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                    class="px-4 py-3 bg-brand-600 text-white text-sm font-semibold rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                 Tomar Foto
             </button>
             <button type="button" onclick="document.getElementById('fileInput').click()"
-                    class="px-4 py-3 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 transition flex items-center justify-center gap-2 cursor-pointer">
+                    class="px-4 py-3 bg-brand-600 text-white text-sm font-semibold rounded-lg hover:bg-brand-700 transition flex items-center justify-center gap-2 cursor-pointer">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                 Elegir de la galería
             </button>
@@ -127,7 +127,7 @@
                 <video id="scannerVideo" class="w-full h-full object-cover" muted playsinline autoplay></video>
                 {{-- Overlay guide --}}
                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div class="border-2 border-cyan-400/80 rounded-lg" style="width:75%;height:35%;box-shadow:0 0 0 9999px rgba(0,0,0,0.35);"></div>
+                    <div class="border-2 border-brand-400/80 rounded-lg" style="width:75%;height:35%;box-shadow:0 0 0 9999px rgba(0,0,0,0.35);"></div>
                 </div>
             </div>
             <div class="px-4 py-3 flex items-center justify-between gap-2">

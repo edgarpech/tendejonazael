@@ -14,7 +14,7 @@
     <meta property="og:url" content="{{ url('/aviso-de-privacidad') }}">
     <meta property="og:title" content="Aviso de Privacidad | Tendejón Azael">
     <meta property="og:description" content="Aviso de privacidad y política de cookies de Tendejón Azael, tienda de abarrotes en Chabihau, Yucatán.">
-    <meta property="og:image" content="{{ asset('images/logos/logo_general.jpg') }}">
+    <meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Tendejón Azael - Chabihau, Yucatán">
@@ -25,8 +25,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Aviso de Privacidad | Tendejón Azael">
     <meta name="twitter:description" content="Aviso de privacidad y política de cookies de Tendejón Azael, Chabihau.">
-    <meta name="twitter:image" content="{{ asset('images/logos/logo_general.jpg') }}">
-    <link rel="icon" type="image/webp" href="{{ asset('images/logos/logo.webp') }}">
+    <meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
+    <x-favicons />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <link rel="stylesheet" href="{{ asset('vendor/font-awesome/css/subset.min.css') }}" />
     <script>
@@ -49,12 +49,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="flex justify-between items-center h-16">
                 <a href="/" class="flex items-center">
-                    <img x-show="!darkMode" src="{{ asset('images/logos/logo_text_dark.webp') }}" alt="Tendejón Azael" class="h-10 md:h-12 w-auto" width="99" height="48">
-                    <img x-show="darkMode" x-cloak src="{{ asset('images/logos/logo_text.webp') }}" alt="Tendejón Azael" class="h-10 md:h-12 w-auto" width="99" height="48">
+                    <x-brand-logo class="h-9 md:h-10 w-auto" />
                 </a>
                 <!-- Controles desktop -->
                 <div class="hidden md:flex items-center gap-3">
-                    <a href="/" class="text-sm text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition font-medium">
+                    <a href="/" class="text-sm text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium">
                         <i class="fas fa-arrow-left mr-1"></i> Volver al inicio
                     </a>
                     <button @click="darkMode = document.documentElement.classList.toggle('dark'); localStorage.setItem('darkMode', darkMode)"
@@ -78,7 +77,7 @@
                     <div id="google_translate_element_desktop" class="hidden"></div>
                     <button @click="if (lang === 'es') { document.cookie = 'googtrans=/es/en; path=/'; lang = 'en'; } else { document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC'; document.cookie = 'googtrans=; path=/; domain=.' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC'; lang = 'es'; } location.reload();"
                             class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer"
-                            :class="lang === 'en' ? 'bg-cyan-100 dark:bg-cyan-900 text-cyan-700 dark:text-cyan-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
+                            :class="lang === 'en' ? 'bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
                         <svg class="icon-globe" :class="lang === 'en' && 'active'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
                             <path d="M2 12h20"/>
@@ -89,12 +88,12 @@
                 </div>
                 <!-- Controles móvil -->
                 <div class="flex md:hidden items-center gap-1">
-                    <a href="/" class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition" aria-label="Volver al inicio">
+                    <a href="/" class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition" aria-label="Volver al inicio">
                         <i class="fas fa-arrow-left"></i>
                     </a>
                     <button @click="if (lang === 'es') { document.cookie = 'googtrans=/es/en; path=/'; lang = 'en'; } else { document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC'; document.cookie = 'googtrans=; path=/; domain=.' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC'; lang = 'es'; } location.reload();"
                             class="w-9 h-9 flex items-center justify-center transition cursor-pointer"
-                            :class="lang === 'en' ? 'text-cyan-500' : 'text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400'"
+                            :class="lang === 'en' ? 'text-brand-500' : 'text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400'"
                             aria-label="Traducir página">
                         <svg class="icon-globe" :class="lang === 'en' && 'active'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <circle cx="12" cy="12" r="10"/>
@@ -103,7 +102,7 @@
                         </svg>
                     </button>
                     <button @click="darkMode = document.documentElement.classList.toggle('dark'); localStorage.setItem('darkMode', darkMode)"
-                            class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-cyan-600 dark:hover:text-cyan-400 transition cursor-pointer"
+                            class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition cursor-pointer"
                             aria-label="Cambiar modo oscuro">
                         <svg x-show="!darkMode" class="icon-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
@@ -208,7 +207,7 @@
                     <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">5. Servicios de terceros</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Este sitio utiliza los siguientes servicios de terceros que pueden recopilar información:</p>
                     <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
-                        <li><strong>Google Analytics:</strong> para análisis de tráfico web. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-cyan-600 dark:text-cyan-400 hover:underline">Política de privacidad de Google</a>.</li>
+                        <li><strong>Google Analytics:</strong> para análisis de tráfico web. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-400 hover:underline">Política de privacidad de Google</a>.</li>
                         <li><strong>Google AdSense:</strong> para la visualización de anuncios publicitarios. Google utiliza cookies para mostrar anuncios basados en visitas previas del usuario a este y otros sitios web.</li>
                         <li><strong>Google Maps:</strong> para mostrar la ubicación de nuestra tienda.</li>
                         <li><strong>Google Translate:</strong> para la traducción del contenido del sitio.</li>
@@ -228,7 +227,7 @@
                         <li><strong>Oponerte</strong> al tratamiento de tus datos para fines específicos.</li>
                     </ul>
                     <p class="text-gray-700 dark:text-gray-300 mt-3">
-                        Para ejercer estos derechos, puedes contactarnos a través de nuestro WhatsApp: <a href="https://wa.me/+5219911161668" target="_blank" class="text-cyan-600 dark:text-cyan-400 hover:underline">+52 1 991 116 1668</a>.
+                        Para ejercer estos derechos, puedes contactarnos a través de nuestro WhatsApp: <a href="https://wa.me/+5219911161668" target="_blank" class="text-brand-600 dark:text-brand-400 hover:underline">+52 1 991 116 1668</a>.
                     </p>
                 </section>
 
@@ -241,7 +240,7 @@
                 </section>
 
                 <!-- Consentimiento -->
-                <section class="bg-cyan-50 dark:bg-cyan-900/20 rounded-xl p-6 border border-cyan-200 dark:border-cyan-800">
+                <section class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-6 border border-brand-200 dark:border-brand-800">
                     <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">8. Consentimiento</h2>
                     <p class="text-gray-700 dark:text-gray-300">
                         Al navegar en este sitio web, aceptas el uso de cookies y el tratamiento de datos conforme a lo descrito en este aviso de privacidad. Si no estás de acuerdo, te recomendamos no utilizar este sitio o configurar tu navegador para bloquear las cookies.

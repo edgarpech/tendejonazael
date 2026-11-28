@@ -8,7 +8,7 @@
         <div>
             <h1 class="admin-title text-2xl font-bold text-gray-900 dark:text-white">{{ isset($article) ? 'Editar Artículo' : 'Nuevo Artículo' }}</h1>
             <p class="admin-subtitle text-sm text-gray-500 dark:text-gray-400">
-                <a href="{{ route('admin.articles.index') }}" class="hover:text-blue-600 dark:hover:text-blue-400 transition">← Volver a artículos</a>
+                <a href="{{ route('admin.articles.index') }}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">← Volver a artículos</a>
             </p>
         </div>
         @if(isset($article))
@@ -86,7 +86,7 @@
                         </button>
                     </div>
                 @endif
-                <input type="file" name="image" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-900 dark:file:text-blue-300">
+                <input type="file" name="image" accept="image/*" class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 dark:file:bg-brand-900 dark:file:text-brand-300">
                 @error('image')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
@@ -119,7 +119,7 @@
                     </div>
                     <div class="flex gap-3">
                         <a href="{{ route('admin.articles.index') }}" class="px-4 py-2 text-sm font-medium text-gray-700 dark:text-gray-300 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700 transition">Cancelar</a>
-                        <button type="submit" class="btn-save px-6 py-2 text-sm font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition">
+                        <button type="submit" class="btn-save px-6 py-2 text-sm font-medium text-white bg-brand-600 rounded-lg hover:bg-brand-700 transition">
                             {{ isset($article) ? 'Actualizar' : 'Crear Artículo' }}
                         </button>
                     </div>
@@ -190,9 +190,9 @@ $(function() {
             plugins: 'lists link image table code wordcount fullscreen preview autoresize',
             toolbar: 'undo redo | blocks | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent | link image table | code fullscreen',
             block_formats: 'Párrafo=p; Encabezado 2=h2; Encabezado 3=h3; Encabezado 4=h4; Cita=blockquote',
-            content_style: isDark
-                ? 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #d1d5db; background-color: #1f2937; } a { color: #22d3ee; } h2, h3, h4 { color: #f3f4f6; }'
-                : 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #374151; } a { color: #0891b2; }',
+            content_style: '::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { border-radius: 9999px; background: ' + (isDark ? '#076595' : '#35a8e6') + '; } ::-webkit-scrollbar-track { background: ' + (isDark ? '#1f2937' : '#f3f4f6') + '; } ' + (isDark
+                ? 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #d1d5db; background-color: #1f2937; } a { color: #35a8e6; } h2, h3, h4 { color: #f3f4f6; }'
+                : 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #374151; } a { color: #0877b2; }'),
             skin: isDark ? 'oxide-dark' : 'oxide',
             content_css: isDark ? 'dark' : 'default',
             branding: false,

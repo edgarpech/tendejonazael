@@ -26,7 +26,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     <meta name="googlebot" content="noindex, nofollow">
 
     <title>@yield('title', config('app.name', 'Tendejón Azael'))</title>
-    <link rel="icon" type="image/webp" href="{{ asset('images/logos/logo.webp') }}">
+    <x-favicons />
 
     {{-- DataTables vendor CSS loads first--}}
     <link rel="stylesheet" href="{{ asset('vendor/datatables/css/dataTables.dataTables.min.css') }}">
@@ -101,7 +101,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 text: text,
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonColor: '#3b82f6',
+                confirmButtonColor: '#0877b2',
                 cancelButtonColor: '#6b7280',
                 confirmButtonText: 'Sí, continuar',
                 cancelButtonText: 'Cancelar',

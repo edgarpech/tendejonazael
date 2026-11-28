@@ -21,7 +21,7 @@
 .dt-container .dt-search input { padding: 7px 14px; border-radius: 0.5rem; font-size: 0.875rem; min-width: 200px; }
 .dt-container .dt-length select { padding: 4px 6px; border-radius: 0.375rem; font-size: 0.8rem; }
 .dt-container .dt-paging .dt-paging-button { padding: 4px 10px; border-radius: 0.375rem; font-size: 0.8rem; margin: 0 1px; }
-.dt-container .dt-paging .dt-paging-button.current { background: #3b82f6; color: #fff; border-color: #3b82f6; }
+.dt-container .dt-paging .dt-paging-button.current { background: #0877b2; color: #fff; border-color: #0877b2; }
 .dt-container .dt-paging .dt-paging-button:hover:not(.current):not(.disabled) { background: #f3f4f6; }
 .dt-container .dt-info { font-size: 0.75rem; color: #6b7280; }
 .dt-container .dt-layout-row { align-items: center; gap: 0.5rem; }

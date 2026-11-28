@@ -14,34 +14,49 @@
 
 @theme {
     --font-sans: 'Inter var', ui-sans-serif, system-ui, sans-serif;
-    --color-primary-600: #2563eb;
-    --color-primary-700: #1d4ed8;
+
+    /* Azul de la marca (500 = color del toldo del logo) */
+    --color-brand-50: #eef8fd;
+    --color-brand-100: #d7eefa;
+    --color-brand-200: #b0def5;
+    --color-brand-300: #75c6ee;
+    --color-brand-400: #35a8e6;
+    --color-brand-500: #0a85c4;
+    --color-brand-600: #0877b2;
+    --color-brand-700: #076595;
+    --color-brand-800: #0a5378;
+    --color-brand-900: #0e4563;
+    --color-brand-950: #092c42;
 }
 
 @variant dark (&:where(.dark, .dark *));
+/* Pantallas bajas (celular en horizontal) */
+@custom-variant short (@media (max-height: 500px));
 
 @layer base {
-    :root {
-        --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    }
-    
     [x-cloak] {
         display: none !important;
     }
 
-    /* Global scrollbar */
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
-    .dark ::-webkit-scrollbar-thumb { background-color: #475569; }
-    .dark ::-webkit-scrollbar-thumb:hover { background-color: #64748b; }
-
-    /* Thin scrollbar variant */
-    .scrollbar-thin::-webkit-scrollbar { height: 4px; }
-    .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
-    .scrollbar-thin::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 9999px; }
-    .dark .scrollbar-thin::-webkit-scrollbar-thumb { background-color: #475569; }
+    /* Scrollbar: un solo diseno para todo el sitio */
+    :root {
+        --scroll-track: var(--color-gray-100);
+        --scroll-thumb: var(--color-brand-400);
+        --scroll-thumb-hover: var(--color-brand-600);
+    }
+    .dark {
+        --scroll-track: var(--color-gray-800);
+        --scroll-thumb: var(--color-brand-700);
+        --scroll-thumb-hover: var(--color-brand-500);
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scroll-track); }
+    ::-webkit-scrollbar-thumb { background-color: var(--scroll-thumb); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-thumb-hover); }
+    /* Firefox no admite ::-webkit-scrollbar */
+    @supports not selector(::-webkit-scrollbar) {
+        * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
+    }
 
     /* Cursor pointer for interactive elements */
     button, [type="button"], [type="submit"], [type="reset"], select, summary,
@@ -53,10 +68,31 @@
 
 @layer components {
     .btn-primary {
-        @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-all;
+        @apply bg-brand-600 hover:bg-brand-700 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition-all;
     }
     .card {
         @apply bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6;
+    }
+
+    /* Toldo de tienda: franjas con borde ondulado */
+    .toldo {
+        --franja: 2.5rem;
+        height: 2.25rem;
+        background: repeating-linear-gradient(90deg,
+            var(--color-white) 0 var(--franja),
+            var(--color-brand-200) var(--franja) calc(var(--franja) * 2));
+        mask:
+            linear-gradient(#000 0 0) top / 100% calc(100% - var(--franja) / 2 + 1px) no-repeat,
+            radial-gradient(circle at 50% 0, #000 calc(var(--franja) / 2 - 0.5px), transparent calc(var(--franja) / 2))
+                bottom left / var(--franja) calc(var(--franja) / 2) repeat-x;
+    }
+    .dark .toldo {
+        background: repeating-linear-gradient(90deg,
+            var(--color-brand-500) 0 var(--franja),
+            var(--color-brand-800) var(--franja) calc(var(--franja) * 2));
+    }
+    @media (min-width: 48rem) {
+        .toldo { --franja: 4rem; height: 3.5rem; }
     }
 
     /* Animated hamburger icon */
