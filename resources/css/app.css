@@ -43,6 +43,7 @@
         display: inline-block;
         min-width: 1em;
         height: 1em;
+        text-align: center;
     }
 
     /* Scrollbar: un solo diseno para todo el sitio */
