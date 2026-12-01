@@ -17,6 +17,16 @@ use Illuminate\Support\Str;
 class HomeController extends Controller
 {
     /**
+     * Slug de la guía para visitantes. Se enlaza solo cuando está publicada.
+     */
+    private const GUIDE_SLUG = 'playa-y-puerto-de-chabihau-guia';
+
+    private function publishedGuide(): ?Article
+    {
+        return Article::published()->where('slug', self::GUIDE_SLUG)->first();
+    }
+
+    /**
      * Muestra la página de inicio con productos, categorías y marcas.
      *
      * @return \Illuminate\View\View
@@ -61,7 +71,9 @@ class HomeController extends Controller
             ->take(6)
             ->get();
 
-        return view('home', compact('featuredProducts', 'categories', 'brands', 'homeBrands', 'productsJson', 'reviews'));
+        $guide = $this->publishedGuide();
+
+        return view('home', compact('featuredProducts', 'categories', 'brands', 'homeBrands', 'productsJson', 'reviews', 'guide'));
     }
 
     /**
@@ -123,7 +135,7 @@ class HomeController extends Controller
      */
     public function faq()
     {
-        return view('faq');
+        return view('faq', ['guide' => $this->publishedGuide()]);
     }
 
     /**

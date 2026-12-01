@@ -55,7 +55,7 @@
 				"name": "¿Dónde se encuentra la tienda?",
 				"acceptedAnswer": {
 					"@@type": "Answer",
-					"text": "Nos ubicamos en la Calle 21 entre 14 y 16 en Chabihau, municipio de Yobaín, Yucatán. Estamos a 2 cuadras del centro del pueblo, a pocos minutos caminando de la playa."
+					"text": "Nos ubicamos en la Calle 21 entre 14 y 16 en Chabihau, municipio de Yobaín, Yucatán. Estamos en la calle principal, a dos calles del centro rumbo a Santa Clara y a pocos minutos caminando de la playa."
 				}
 			},
 			{
@@ -130,7 +130,7 @@
 							<i class="fas fa-chevron-down text-brand-600 dark:text-brand-400 transition-transform duration-200" :class="openFaq === 2 && 'rotate-180'"></i>
 						</button>
 						<div x-show="openFaq === 2" x-collapse x-cloak class="px-6 pb-4">
-							<p class="text-gray-700 dark:text-gray-300">Nos ubicamos en la <strong>Calle 21 entre 14 y 16</strong> en Chabihau, municipio de Yobaín, Yucatán. Estamos a 2 cuadras del centro del pueblo, a pocos minutos caminando de la playa. Si vienes por la carretera desde Yobaín, la tienda es fácil de encontrar, a mano derecha a dos cuadras — cualquier vecino te puede indicar dónde estamos.</p>
+							<p class="text-gray-700 dark:text-gray-300">Nos ubicamos en la <strong>Calle 21 entre 14 y 16</strong> en Chabihau, municipio de Yobaín, Yucatán. Estamos en la calle principal, a dos calles del centro rumbo a Santa Clara y a pocos minutos caminando de la playa. Si vienes por la carretera desde Yobaín, la tienda es fácil de encontrar, a mano derecha a dos cuadras — cualquier vecino te puede indicar dónde estamos.</p>
 						</div>
 					</div>
 					<!-- FAQ 3 -->
@@ -237,7 +237,10 @@
 							<i class="fas fa-chevron-down text-brand-600 dark:text-brand-400 transition-transform duration-200" :class="openFaq === 10 && 'rotate-180'"></i>
 						</button>
 						<div x-show="openFaq === 10" x-collapse x-cloak class="px-6 pb-4">
-							<p class="text-gray-700 dark:text-gray-300">Chabihau se encuentra a aproximadamente <strong>1 hora y 20 minutos</strong> de Mérida. La ruta más común es tomar la carretera Mérida-Motul y luego seguir las señalizaciones hacia Yobaín y Chabihau. El camino está bien pavimentado. Si usas GPS, busca "Chabihau, Yucatán" y te llevará directamente. Una vez en el pueblo, nuestra tienda está en la calle principal a dos calles del centro rumbo a Santa Clara, en la <strong>Calle 21 entre 14 y 16</strong>.</p>
+							<p class="text-gray-700 dark:text-gray-300">En carro, Chabihau está a aproximadamente <strong>1 hora</strong> de Mérida. Recomendamos ir por <strong>Motul, Telchac Pueblo, Telchac Puerto y San Crisanto</strong>, o tomar rumbo a <strong>Cansahcab</strong> y seguir por Yobaín. También hay <strong>autobús</strong> desde la terminal de Autobuses del Noreste (Calle 67 núm. 529, Centro de Mérida). Si usas GPS, busca "Chabihau, Yucatán". Una vez en el pueblo, nuestra tienda está en la calle principal a dos calles del centro rumbo a Santa Clara, en la <strong>Calle 21 entre 14 y 16</strong>.</p>
+							@if($guide)
+							<p class="mt-2"><a href="{{ route('blog.show', $guide->slug) }}" class="text-brand-600 dark:text-brand-400 hover:underline">Consulta horarios de autobús y más en la guía de playa y puerto</a></p>
+							@endif
 						</div>
 					</div>
 					<!-- FAQ 11 -->
@@ -247,7 +250,7 @@
 							<i class="fas fa-chevron-down text-brand-600 dark:text-brand-400 transition-transform duration-200" :class="openFaq === 11 && 'rotate-180'"></i>
 						</button>
 						<div x-show="openFaq === 11" x-collapse x-cloak class="px-6 pb-4">
-							<p class="text-gray-700 dark:text-gray-300">Chabihau es un destino ideal para quienes buscan <strong>tranquilidad y naturaleza</strong>. Puedes disfrutar de sus playas de arena blanca, la ría y los manglares donde se avistan flamencos rosados y otras aves. Es perfecto para paseos en kayak, observación de aves, pesca, o simplemente relajarte en una hamaca frente al mar. También puedes visitar los pueblos cercanos como Santa Clara, Dzilam de Bravo y Telchac Puerto.</p>
+							<p class="text-gray-700 dark:text-gray-300">Chabihau es un destino ideal para quienes buscan <strong>tranquilidad y naturaleza</strong>. Puedes pasear en <strong>lancha o kayak</strong> por los manglares, <strong>pescar</strong> desde el puente, ver <strong>flamencos</strong> en la ciénaga (sobre todo entre septiembre y octubre y en Semana Santa) y pasar el día en las palapas <strong>Sol, Mar y Arena</strong>. El mar cambia según la temporada: en invierno suele haber oleaje fuerte y sargazo, y en las vacaciones de marzo y abril suele estar en mejor momento. También puedes visitar pueblos cercanos como Santa Clara, San Crisanto, Telchac Puerto y Dzilam de Bravo.</p>
 						</div>
 					</div>
 					<!-- FAQ 12 -->
@@ -258,6 +261,16 @@
 						</button>
 						<div x-show="openFaq === 12" x-collapse x-cloak class="px-6 pb-4">
 							<p class="text-gray-700 dark:text-gray-300">En Chabihau <strong>no hay cajeros automáticos ni sucursales bancarias</strong>. El cajero más cercano se encuentra en Yobaín (Bienestar, a 15 minutos) o en Motul (BBVA, Banamex, a 30 minutos). Por eso, te recomendamos traer efectivo suficiente o utilizar nuestros métodos de pago electrónico. En Tendejón Azael aceptamos tarjeta (con 5% de comisión) para tu comodidad.</p>
+						</div>
+					</div>
+					<!-- FAQ 13 -->
+					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+						<button @click="openFaq = openFaq === 13 ? null : 13" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
+							<span class="font-semibold text-gray-900 dark:text-white">¿Hay gasolinera en Chabihau?</span>
+							<i class="fas fa-chevron-down text-brand-600 dark:text-brand-400 transition-transform duration-200" :class="openFaq === 13 && 'rotate-180'"></i>
+						</button>
+						<div x-show="openFaq === 13" x-collapse x-cloak class="px-6 pb-4">
+							<p class="text-gray-700 dark:text-gray-300"><strong>No hay gasolinera en Chabihau.</strong> Las más cercanas están en Telchac Puerto, Telchac Pueblo, Dzidzantún y a las afueras de Cansahcab, sobre el periférico. Si vienes en carro o moto, carga antes de llegar.</p>
 						</div>
 					</div>
 				</div>

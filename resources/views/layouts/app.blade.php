@@ -144,6 +144,8 @@
         });
     </script>
 
+    <x-shrink-images />
+
     @stack('scripts')
 </body>
 </html>

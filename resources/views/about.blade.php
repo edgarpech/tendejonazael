@@ -137,15 +137,15 @@
 						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
 							<i class="fas fa-map-marker-alt text-2xl text-brand-600 dark:text-brand-400"></i>
 						</div>
-						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Ubicación Céntrica</h3>
-						<p class="text-sm text-gray-600 dark:text-gray-400">En el centro de Chabihau, a pocos pasos de la playa. Fácil de encontrar para vecinos y visitantes.</p>
+						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Fácil de Encontrar</h3>
+						<p class="text-sm text-gray-600 dark:text-gray-400">En la calle principal de Chabihau, a dos calles del centro rumbo a Santa Clara y a pocos minutos de la playa.</p>
 					</div>
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 text-center">
 						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">
 							<i class="fas fa-boxes-stacked text-2xl text-brand-600 dark:text-brand-400"></i>
 						</div>
 						<h3 class="font-bold text-gray-900 dark:text-white mb-2">Variedad</h3>
-						<p class="text-sm text-gray-600 dark:text-gray-400">Más de 500 productos: abarrotes, bebidas, snacks, hielo, limpieza, higiene y más.</p>
+						<p class="text-sm text-gray-600 dark:text-gray-400">Más de 1000 productos: abarrotes, bebidas, snacks, hielo, limpieza, higiene y más.</p>
 					</div>
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 text-center">
 						<div class="w-14 h-14 bg-brand-100 dark:bg-brand-900 rounded-full flex items-center justify-center mx-auto mb-4">

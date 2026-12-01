@@ -38,6 +38,14 @@ class Article extends Model
 	}
 
 	/**
+	 * Indica si el artículo ya se ve en el blog (mismas reglas que scopePublished).
+	 */
+	public function isVisible(): bool
+	{
+		return $this->is_published && $this->published_at !== null && $this->published_at->lte(now());
+	}
+
+	/**
 	 * Hook: cuando el slug cambia, guarda el slug anterior como redirect 301
 	 * para no romper URLs ya indexadas en buscadores.
 	 */

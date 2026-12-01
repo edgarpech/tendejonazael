@@ -55,7 +55,7 @@ class ArticlesSeeder extends Seeder
 <li><strong>Trae señal:</strong> Verifica con tu compañía telefónica la cobertura en la zona antes de viajar.</li>
 </ul>
 
-<p>En <strong>Tendejón Azael</strong> encontrarás todo esto y más. Estamos en la <strong>Calle 21 entre 14 y 16</strong> en el centro de Chabihau, abiertos de 7:00 AM a 9:00 PM (en temporada vacacional extendemos hasta las 10:00 u 11:00 PM). ¡Te esperamos!</p>',
+<p>En <strong>Tendejón Azael</strong> encontrarás todo esto y más. Estamos en la <strong>Calle 21 entre 14 y 16</strong> a dos calles del centro rumbo a Santa Clara, abiertos de 7:00 AM a 9:00 PM (en temporada vacacional extendemos hasta las 10:00 u 11:00 PM). ¡Te esperamos!</p>',
 			],
 			[
 				'title' => 'Los mejores snacks para un día de playa en Yucatán',

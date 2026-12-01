@@ -46,6 +46,11 @@ trait OptimizesImages
             return $file->store($folder, 'public');
         }
 
+        // Las fotos de celular guardan el giro aparte (EXIF); sin esto saldrían de lado.
+        if ($mime === 'image/jpeg') {
+            $source = $this->applyExifOrientation($source, $file->getPathname());
+        }
+
         $origWidth = imagesx($source);
         $origHeight = imagesy($source);
 
@@ -84,5 +89,40 @@ trait OptimizesImages
         @unlink($tempPath);
 
         return $filename;
+    }
+
+    /**
+     * Gira la imagen según la orientación EXIF de la foto original.
+     *
+     * @param \GdImage $image Imagen ya cargada.
+     * @param string $path Ruta del archivo original.
+     * @return \GdImage
+     */
+    private function applyExifOrientation(\GdImage $image, string $path): \GdImage
+    {
+        if (! function_exists('exif_read_data')) {
+            return $image;
+        }
+
+        $exif = @exif_read_data($path);
+        $angle = match ($exif['Orientation'] ?? 1) {
+            3 => 180,
+            6 => -90,
+            8 => 90,
+            default => 0,
+        };
+
+        if ($angle === 0) {
+            return $image;
+        }
+
+        $rotated = imagerotate($image, $angle, 0);
+        if ($rotated === false) {
+            return $image;
+        }
+
+        imagedestroy($image);
+
+        return $rotated;
     }
 }

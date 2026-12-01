@@ -299,7 +299,7 @@
 						<i class="fas fa-calendar-check text-lg md:text-xl"></i>
 					</span>
 					<p class="text-xs md:text-sm font-semibold">Desde 2005</p>
-					<p class="text-xs text-gray-500 dark:text-gray-400 hidden md:block short:hidden">21 años de experiencia</p>
+					<p class="text-xs text-gray-500 dark:text-gray-400 hidden md:block short:hidden">{{ now()->year - 2005 }} años de experiencia</p>
 				</div>
 				<div class="bg-white dark:bg-gray-800 text-gray-900 dark:text-white rounded-xl shadow-lg p-[clamp(0.5rem,2svh,1.5rem)] short:p-2 text-center">
 					<span class="inline-flex short:hidden items-center justify-center size-[clamp(2.25rem,6svh,3.5rem)] rounded-full bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 mb-2">
@@ -503,6 +503,12 @@
 	<section id="contacto" class="py-10 md:py-20 bg-gray-100 dark:bg-gray-800 transition-colors duration-300">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<h2 class="text-2xl md:text-4xl font-bold text-center mb-6 md:mb-12 text-gray-900 dark:text-white">Contacto</h2>
+			@if($guide)
+			<p class="text-center text-sm md:text-base text-gray-600 dark:text-gray-400 -mt-3 md:-mt-8 mb-6 md:mb-8">
+				¿Vienes de visita?
+				<a href="{{ route('blog.show', $guide->slug) }}" class="font-semibold text-brand-700 dark:text-brand-400 hover:underline">Lee nuestra guía de la playa y el puerto de Chabihau</a>
+			</p>
+			@endif
 			<div class="grid md:grid-cols-2 gap-4 md:gap-8">
 				<div class="space-y-3 md:space-y-6">
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">

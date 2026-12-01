@@ -58,7 +58,7 @@ class ProductController extends Controller
             'cost_price' => 'nullable|numeric|min:0',
             'price' => 'required|numeric|min:0',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|max:4096',
+            'image' => 'nullable|image|max:10240',
             'is_active' => 'boolean',
         ]);
 
@@ -100,7 +100,7 @@ class ProductController extends Controller
             'cost_price' => 'nullable|numeric|min:0',
             'price' => 'required|numeric|min:0',
             'description' => 'nullable|string',
-            'image' => 'nullable|image|max:4096',
+            'image' => 'nullable|image|max:10240',
             'is_active' => 'boolean',
         ]);
 
