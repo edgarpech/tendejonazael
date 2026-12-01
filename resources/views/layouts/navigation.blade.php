@@ -3,8 +3,7 @@
         <div class="flex justify-between h-16">
             <div class="flex flex-1 min-w-0">
                 <a href="{{ route('dashboard') }}" class="flex items-center flex-shrink-0">
-                    <x-brand-logo layout="isotipo" class="h-8 w-auto" />
-                    <span class="ml-2 text-lg font-bold text-gray-900 dark:text-white hidden sm:block">Tendejón <span class="text-brand-600 dark:text-brand-400">AZAEL</span></span>
+                    <x-brand-logo layout="texto" compact />
                 </a>
 
                 <div class="hidden lg:ml-6 lg:flex lg:items-center lg:space-x-0.5 lg:overflow-x-auto">

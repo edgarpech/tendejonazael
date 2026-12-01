@@ -3,7 +3,7 @@
 	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 		<nav class="flex justify-between items-center h-16">
 			<a href="/" class="flex items-center">
-				<x-brand-logo class="h-9 md:h-10 w-auto" />
+				<x-brand-logo layout="texto" />
 			</a>
 			<!-- Controles desktop -->
 			<div class="hidden md:flex items-center gap-3">
