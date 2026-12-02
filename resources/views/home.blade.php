@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+<html lang="es" class="scroll-smooth" data-server-i18n>
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,6 +35,8 @@
 	<meta name="ICBM" content="21.3566374, -89.115341">
 
 	<x-favicons />
+
+	<x-i18n />
 	@vite(['resources/css/app.css', 'resources/js/app.js'])
 	<x-icons />
 	<script>
@@ -43,233 +45,18 @@
 	}
 	</script>
 	<style>
-		.goog-te-banner-frame, .skiptranslate { display: none !important; }
-		body { top: 0 !important; }
-		.goog-te-gadget .goog-te-combo { display: none !important; }
-		.goog-te-gadget { font-size: 0 !important; }
-		.goog-te-gadget span { display: none; }
-
 		.splide__slide { display: flex; align-items: center; justify-content: center; }
-
 	</style>
 </head>
-<body x-data="homeApp()" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+<body x-data="homeApp()" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
 	<script>
-		function toggleDarkMode() {
-			const body = document.body;
-			const html = document.documentElement;
-			const isDark = html.classList.toggle('dark');
-			localStorage.setItem('darkMode', isDark);
-			if (window.Alpine) {
-				Alpine.store('darkMode', isDark);
-			}
-			return isDark;
-		}
-	
 		function scrollToSection(sectionId) {
-			const element = document.getElementById(sectionId);
-			if (element) {
-				const headerOffset = 64;
-				const elementPosition = element.getBoundingClientRect().top;
-				const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-			
-				window.scrollTo({
-					top: offsetPosition,
-					behavior: 'smooth'
-				});
-			}
+			var element = document.getElementById(sectionId);
+			if (element) element.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		}
-
-		document.addEventListener('DOMContentLoaded', function() {
-			var target = sessionStorage.getItem('scrollTo');
-			if (target) {
-				sessionStorage.removeItem('scrollTo');
-				setTimeout(function() { scrollToSection(target); }, 300);
-			}
-		});
 	</script>
 
-	<!-- Encabezado y navegación principal -->
-	<header :class="scrolled ? 'bg-white dark:bg-gray-800 shadow-lg' : 'bg-white/95 dark:bg-gray-800/95'" class="fixed w-full top-0 z-[60] transition-all duration-300">
-		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<nav class="flex justify-between items-center h-16">
-				<a href="/" class="flex items-center">
-					<x-brand-logo layout="texto" />
-				</a>
-
-				<!-- Menú escritorio -->
-				<ul class="hidden lg:flex items-center gap-8">
-					<li><a href="#hero" @click.prevent="scrollToSection('hero')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Inicio</a></li>
-					<li><a href="#catalogo" @click.prevent="scrollToSection('catalogo')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Nuestros Productos</a></li>
-					<li><a href="#marcas" @click.prevent="scrollToSection('marcas')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Marcas</a></li>
-					<li><a href="#contacto" @click.prevent="scrollToSection('contacto')" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium cursor-pointer">Contacto</a></li>
-					<li><a href="{{ route('blog') }}" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium">Blog</a></li>
-					<li><a href="{{ route('about') }}" class="text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium">Sobre Nosotros</a></li>
-					
-					<!-- Modo oscuro -->
-					<li>
-						<button @click="darkMode = toggleDarkMode()" 
-								class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition cursor-pointer"
-								aria-label="Cambiar modo oscuro">
-							<svg x-show="!darkMode" class="icon-theme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-							</svg>
-							<svg x-show="darkMode" x-cloak class="icon-theme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<circle cx="12" cy="12" r="5"/>
-								<line x1="12" y1="1" x2="12" y2="3"/>
-								<line x1="12" y1="21" x2="12" y2="23"/>
-								<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-								<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-								<line x1="1" y1="12" x2="3" y2="12"/>
-								<line x1="21" y1="12" x2="23" y2="12"/>
-								<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-								<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-							</svg>
-						</button>
-					</li>
-
-					<!-- Traducción ES/EN -->
-					<li>
-						<div id="google_translate_element_desktop" class="hidden"></div>
-						<button @click="translatePage()" 
-								class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer"
-								:class="lang === 'en' ? 'bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
-							<svg class="icon-globe" :class="lang === 'en' && 'active'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-								<circle cx="12" cy="12" r="10"/>
-								<path d="M2 12h20"/>
-								<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-							</svg>
-							<span x-text="lang === 'en' ? 'EN' : 'ES'"></span>
-						</button>
-					</li>
-				</ul>
-
-				<!-- Controles móvil -->
-				<div class="flex lg:hidden items-center gap-1">
-					<button @click="translatePage()" 
-							class="w-9 h-9 flex items-center justify-center transition cursor-pointer"
-							:class="lang === 'en' ? 'text-brand-500' : 'text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400'"
-							aria-label="Traducir página">
-						<svg class="icon-globe" :class="lang === 'en' && 'active'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-							<circle cx="12" cy="12" r="10"/>
-							<path d="M2 12h20"/>
-							<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-						</svg>
-					</button>
-					<button @click="darkMode = toggleDarkMode()" 
-							class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition cursor-pointer"
-							aria-label="Cambiar modo oscuro">
-						<svg x-show="!darkMode" class="icon-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-							<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-						</svg>
-						<svg x-show="darkMode" x-cloak class="icon-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-							<circle cx="12" cy="12" r="5"/>
-							<line x1="12" y1="1" x2="12" y2="3"/>
-							<line x1="12" y1="21" x2="12" y2="23"/>
-							<line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-							<line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-							<line x1="1" y1="12" x2="3" y2="12"/>
-							<line x1="21" y1="12" x2="23" y2="12"/>
-							<line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-							<line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-						</svg>
-					</button>
-					<button @click="mobileMenu = !mobileMenu" 
-							class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors duration-300"
-							aria-label="Abrir menú de navegación">
-						<div class="hamburger" :class="mobileMenu && 'open'">
-							<span></span>
-							<span></span>
-							<span></span>
-						</div>
-					</button>
-				</div>
-			</nav>
-		</div>
-	</header>
-
-	<!-- Fondo oscuro al abrir menú móvil -->
-	<div x-show="mobileMenu" 
-		 x-cloak
-		 x-transition:enter="transition ease-out duration-200"
-		 x-transition:enter-start="opacity-0"
-		 x-transition:enter-end="opacity-100"
-		 x-transition:leave="transition ease-in duration-150"
-		 x-transition:leave-start="opacity-100"
-		 x-transition:leave-end="opacity-0"
-		 @click="mobileMenu = false"
-		 class="lg:hidden fixed inset-0 bg-black/50 z-40">
-	</div>
-
-	<!-- Menú móvil (panel lateral derecho) -->
-	<div x-show="mobileMenu" 
-		 x-cloak
-		 x-transition:enter="transition ease-out duration-200"
-		 x-transition:enter-start="transform translate-x-full"
-		 x-transition:enter-end="transform translate-x-0"
-		 x-transition:leave="transition ease-in duration-150"
-		 x-transition:leave-start="transform translate-x-0"
-		 x-transition:leave-end="transform translate-x-full"
-		 class="lg:hidden fixed right-0 top-16 w-72 bg-white dark:bg-gray-800 shadow-2xl z-50 overflow-y-auto" style="height: calc(100vh - 4rem);">
-		<div class="p-6">
-			<nav>
-				<ul class="space-y-1">
-					<li>
-						<a href="#hero" @click.prevent="mobileMenu = false; scrollToSection('hero')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
-							<i class="fas fa-home w-5 text-gray-400 group-hover:text-brand-500"></i>
-							<span>Inicio</span>
-						</a>
-					</li>
-					<li>
-						<a href="#catalogo" @click.prevent="mobileMenu = false; scrollToSection('catalogo')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
-							<i class="fas fa-shopping-bag w-5 text-gray-400 group-hover:text-brand-500"></i>
-							<span>Nuestros Productos</span>
-						</a>
-					</li>
-					<li>
-						<a href="#marcas" @click.prevent="mobileMenu = false; scrollToSection('marcas')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
-							<i class="fas fa-star w-5 text-gray-400 group-hover:text-brand-500"></i>
-							<span>Marcas</span>
-						</a>
-					</li>
-					<li>
-						<a href="#contacto" @click.prevent="mobileMenu = false; scrollToSection('contacto')" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer group">
-							<i class="fas fa-phone w-5 text-gray-400 group-hover:text-brand-500"></i>
-							<span>Contacto</span>
-						</a>
-					</li>
-					<li>
-						<a href="{{ route('blog') }}" @click="mobileMenu = false" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 group">
-							<i class="fas fa-blog w-5 text-gray-400 group-hover:text-brand-500"></i>
-							<span>Blog</span>
-						</a>
-					</li>
-					<li>
-						<a href="{{ route('about') }}" 
-						   class="flex items-center gap-3 py-3 px-4 hover:bg-brand-50 dark:hover:bg-gray-700 rounded-lg transition-colors font-medium text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 group">
-							<i class="fas fa-info-circle w-5 text-gray-400 group-hover:text-brand-500"></i>
-							<span>Sobre Nosotros</span>
-						</a>
-					</li>
-				</ul>
-			</nav>
-		</div>
-	</div>
-
-	<!-- Botón volver arriba -->
-	<button @click="window.scrollTo({ top: 0, behavior: 'smooth' })" 
-			x-show="scrolled"
-			x-cloak
-			x-transition
-			class="fixed bottom-6 right-6 w-10 h-10 md:w-14 md:h-14 bg-gradient-to-r from-brand-600 to-brand-700 text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-[transform,box-shadow] duration-300 z-40"
-			aria-label="Volver arriba">
-		<i class="fas fa-arrow-up text-sm md:text-base"></i>
-	</button>
+	@include('partials.site-header')
 
 	<!-- Sección principal / Hero -->
 	<main>
@@ -347,7 +134,7 @@
 						<button @click="catActiva = {{ $category->id_category }}; search = ''" 
 								:class="catActiva === {{ $category->id_category }} ? 'bg-brand-700 text-white shadow-lg' : 'bg-white dark:bg-gray-800 text-brand-700 dark:text-brand-400 border border-brand-700 dark:border-brand-400'"
 								class="flex-shrink-0 px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm rounded-lg font-medium transition-[color,background-color,box-shadow] duration-200 hover:shadow-md cursor-pointer">
-							{{ $category->name }}
+							{{ $category->tr('name') }}
 						</button>
 						@endforeach
 					</div>
@@ -371,7 +158,7 @@
 							</template>
 						</div>
 						<div class="p-2 md:p-3">
-							<span class="hidden md:inline-block px-2 py-0.5 bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 text-xs font-semibold rounded mb-1 truncate max-w-full"
+							<span class="hidden md:inline-block px-2 py-0.5 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-200 text-xs font-semibold rounded mb-1 truncate max-w-full"
 								  x-text="product.category"></span>
 							<h3 class="font-bold text-xs md:text-sm text-gray-900 dark:text-white mb-1 line-clamp-2" x-text="product.name"></h3>
 							<p class="hidden md:block text-gray-600 dark:text-gray-400 text-xs mb-1 line-clamp-2" x-text="product.description"></p>
@@ -457,44 +244,47 @@
 	</section>
 	@endif
 
-	<!-- Sección para incentivar reseñas en Google -->
-	<section class="py-10 md:py-16 bg-gradient-to-r from-brand-600 to-brand-700 text-white">
+	<!-- Reseñas de clientes e invitación a dejar una en Google -->
+	<section class="py-10 md:py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-			<h2 class="text-xl md:text-3xl font-bold mb-3 md:mb-4 text-center">Lo que dicen nuestros clientes</h2>
-			<p class="text-base md:text-lg mb-8 md:mb-10 text-white/90 text-center">
+			<h2 class="text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4 text-gray-900 dark:text-white">Lo que dicen nuestros clientes</h2>
+			<p class="text-sm md:text-lg mb-8 md:mb-12 text-gray-600 dark:text-gray-400 text-center">
 				Tu opinión nos ayuda a mejorar. ¡Déjanos una reseña en Google!
 			</p>
 
 			@if($reviews->isNotEmpty())
-				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-10 md:mb-12">
 					@foreach($reviews as $review)
-						<div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-							<div class="flex items-center gap-1 mb-3">
-								@for($i = 1; $i <= 5; $i++)
-									<i class="fas fa-star text-sm {{ $i <= $review->rating ? 'text-yellow-400' : 'text-white/30' }}"></i>
-								@endfor
-							</div>
-							<p class="text-white/90 text-sm leading-relaxed mb-4">{{ \Illuminate\Support\Str::limit($review->comment, 180) }}</p>
-							<div class="flex items-center justify-between">
-								<span class="font-semibold text-sm">{{ $review->author_name }}</span>
-								<div class="flex items-center gap-1 text-white/60 text-xs">
-									<i class="fab fa-google"></i>
-									<span>{{ $review->reviewed_at->diffForHumans() }}</span>
+						<figure class="flex flex-col bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow">
+							<div class="flex items-center justify-between mb-4">
+								<div class="flex items-center gap-1" aria-label="{{ $review->rating }} de 5 estrellas">
+									@for($i = 1; $i <= 5; $i++)
+										<i class="fas fa-star text-sm {{ $i <= $review->rating ? 'text-brand-500' : 'text-gray-300 dark:text-gray-600' }}"></i>
+									@endfor
 								</div>
+								<i class="fas fa-quote-right text-xl text-brand-200 dark:text-brand-800" aria-hidden="true"></i>
 							</div>
-						</div>
+							<blockquote class="flex-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300 mb-5">{{ \Illuminate\Support\Str::limit($review->tr('comment'), 180) }}</blockquote>
+							<figcaption class="flex items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+								<span class="font-semibold text-sm text-gray-900 dark:text-white">{{ $review->author_name }}</span>
+								<span class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+									<i class="fab fa-google"></i>
+									{{ $review->reviewed_at->locale('es')->diffForHumans() }}
+								</span>
+							</figcaption>
+						</figure>
 					@endforeach
 				</div>
 			@endif
 
-			<div class="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-8">
+			<div class="flex flex-col sm:flex-row items-center justify-center gap-6 md:gap-10 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-2xl p-6 md:p-8">
+				<div class="bg-white rounded-xl p-2 shadow-md border border-gray-200 dark:border-gray-700">
+					<img src="{{ asset('images/opinionqr.png') }}" alt="QR Reseña Google" class="w-28 h-28 md:w-32 md:h-32 object-contain" loading="lazy" width="144" height="144">
+				</div>
 				<a href="https://g.page/r/CbNf1vMGf5DcEBM/review" target="_blank" rel="noopener noreferrer"
-				   class="inline-flex items-center gap-2 bg-white text-gray-900 font-bold text-sm md:text-base py-3 px-6 md:py-4 md:px-8 rounded-xl shadow-lg hover:shadow-2xl hover:scale-105 transition-[transform,box-shadow]">
+				   class="inline-flex items-center gap-2 bg-gradient-to-r from-brand-600 to-brand-700 hover:from-brand-700 hover:to-brand-800 text-white font-bold text-sm md:text-base py-3 px-6 md:py-4 md:px-8 rounded-xl shadow-lg hover:shadow-xl transition">
 					<i class="fab fa-google text-lg md:text-xl"></i> Dejar Reseña en Google
 				</a>
-				<div class="bg-white rounded-xl p-2 shadow-lg">
-					<img src="{{ asset('images/opinionqr.png') }}" alt="QR Reseña Google" class="w-28 h-28 md:w-36 md:h-36 object-contain" loading="lazy" width="144" height="144">
-				</div>
 			</div>
 		</div>
 	</section>
@@ -512,7 +302,7 @@
 			<div class="grid md:grid-cols-2 gap-4 md:gap-8">
 				<div class="space-y-3 md:space-y-6">
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">
-						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
+						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-accent-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
 							<i class="fas fa-map-marker-alt"></i>
 						</div>
 						<div>
@@ -527,7 +317,7 @@
 					</div>
 
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">
-						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
+						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-accent-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
 							<i class="fas fa-phone-alt"></i>
 						</div>
 						<div>
@@ -537,7 +327,7 @@
 					</div>
 
 					<div class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-lg p-3 md:p-6 flex gap-3 md:gap-4 hover:shadow-xl transition">
-						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-brand-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
+						<div class="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 bg-gradient-to-br from-brand-600 to-accent-700 rounded-lg flex items-center justify-center text-white text-base md:text-xl">
 							<i class="fas fa-clock"></i>
 						</div>
 						<div>
@@ -569,16 +359,12 @@
 	<!-- Pie de página -->
 	@include('partials.footer')
 
-	<!-- Lógica Alpine.js: maneja menú, filtros, traducción y modo oscuro -->
+	<!-- Lógica Alpine.js: maneja los filtros del catálogo -->
 	<script>
 	function homeApp() {
 		return {
-			mobileMenu: false,
-			scrolled: false,
 			catActiva: 0,
 			search: '',
-			lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es',
-			darkMode: document.documentElement.classList.contains('dark'),
 			allProducts: @json($productsJson),
 			get displayProducts() {
 				let filtered = this.allProducts;
@@ -593,23 +379,11 @@
 				}
 
 				return filtered.slice(0, 5);
-			},
-			translatePage() {
-				if (this.lang === 'es') {
-					document.cookie = 'googtrans=/es/en; path=/';
-					this.lang = 'en';
-				} else {
-					document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC';
-					document.cookie = 'googtrans=; path=/; domain=.' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC';
-					this.lang = 'es';
-				}
-				location.reload();
 			}
 		};
 	}
 	</script>
 
-	<x-google-translate />
 
 	<!-- Datos estructurados para SEO (JSON-LD) -->
 	<!-- Schema WebSite: le indica a Google el nombre del sitio para el breadcrumb -->

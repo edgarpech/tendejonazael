@@ -9,6 +9,7 @@
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/sobre-nosotros') }}">
 	<x-favicons />
+	<x-i18n />
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/sobre-nosotros') }}">
 	<meta property="og:title" content="Sobre Nosotros | Tendejón Azael">
@@ -30,11 +31,6 @@
 		}
 	</script>
 	<style>
-		.goog-te-banner-frame, .skiptranslate { display: none !important; }
-		body { top: 0 !important; }
-		.goog-te-gadget .goog-te-combo { display: none !important; }
-		.goog-te-gadget { font-size: 0 !important; }
-		.goog-te-gadget span { display: none; }
 	</style>
 	<!-- Datos estructurados LocalBusiness -->
 	<script type="application/ld+json">
@@ -67,9 +63,9 @@
 	}
 	</script>
 </head>
-<body x-data="{ darkMode: document.documentElement.classList.contains('dark'), scrolled: false, lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es' }" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+<body x-data="{ darkMode: document.documentElement.classList.contains('dark') }" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
 
-	@include('partials.header-secondary')
+	@include('partials.site-header')
 
 	<main class="pt-24 pb-12">
 		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -159,7 +155,7 @@
 
 			<!-- Comunidad -->
 			<section class="mb-12">
-				<div class="bg-gradient-to-r from-brand-600 to-brand-700 rounded-2xl shadow-lg p-8 md:p-10 text-white">
+				<div class="bg-gradient-to-r from-brand-600 to-accent-700 rounded-2xl shadow-lg p-8 md:p-10 text-white">
 					<h2 class="text-2xl font-bold mb-4 flex items-center gap-3">
 						<i class="fas fa-users"></i> Compromiso con Chabihau
 					</h2>
@@ -178,6 +174,5 @@
 
 	@include('partials.footer')
 
-	<x-google-translate />
 </body>
 </html>

@@ -17,38 +17,38 @@
 
 /* SweetAlert2 dark mode */
 html.dark .swal2-popup {
-    background: #1f2937;
-    color: #e5e7eb;
+    background: #1c3048;
+    color: #d8e3ec;
 }
 html.dark .swal2-title {
-    color: #f3f4f6;
+    color: #eaf1f7;
 }
 html.dark .swal2-html-container {
-    color: #d1d5db;
+    color: #b8c9d8;
 }
 html.dark .swal2-input,
 html.dark .swal2-textarea,
 html.dark .swal2-select {
-    background: #374151;
-    color: #e5e7eb;
-    border-color: #4b5563;
+    background: #31445a;
+    color: #d8e3ec;
+    border-color: #475c70;
 }
 html.dark .swal2-validation-message {
-    background: #374151;
+    background: #31445a;
     color: #f87171;
 }
 html.dark .swal2-close {
-    color: #9ca3af;
+    color: #8aa1b5;
 }
 html.dark .swal2-close:hover {
-    color: #f3f4f6;
+    color: #eaf1f7;
 }
 /* Dark toast */
 html.dark .swal2-popup.swal2-toast {
-    background: #1f2937;
+    background: #1c3048;
 }
 html.dark .swal2-popup.swal2-toast .swal2-title {
-    color: #e5e7eb;
+    color: #d8e3ec;
 }
 html.dark .swal2-timer-progress-bar {
     background: rgba(99, 102, 241, 0.4);

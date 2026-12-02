@@ -15,18 +15,44 @@
 @theme {
     --font-sans: 'Inter var', ui-sans-serif, system-ui, sans-serif;
 
-    /* Azul de la marca (500 = color del toldo del logo) */
+    /* Azul de la marca: 500 = azul del logo (#35a8e6). Del 600 en adelante contrasta con texto blanco. */
     --color-brand-50: #eef8fd;
     --color-brand-100: #d7eefa;
     --color-brand-200: #b0def5;
-    --color-brand-300: #75c6ee;
-    --color-brand-400: #35a8e6;
-    --color-brand-500: #0a85c4;
+    --color-brand-300: #8ccdf3;
+    --color-brand-400: #5bbaee;
+    --color-brand-500: #35a8e6;
     --color-brand-600: #0877b2;
     --color-brand-700: #076595;
     --color-brand-800: #0a5378;
     --color-brand-900: #0e4563;
     --color-brand-950: #092c42;
+
+    /* Aqua: único color de apoyo, vecino del azul del logo (etiquetas, degradados, detalles) */
+    --color-accent-50: #effcfb;
+    --color-accent-100: #d0f7f4;
+    --color-accent-200: #a3ede8;
+    --color-accent-300: #6bdcd8;
+    --color-accent-400: #38c6c6;
+    --color-accent-500: #19aab0;
+    --color-accent-600: #0f8a94;
+    --color-accent-700: #0e6e78;
+    --color-accent-800: #0f585f;
+    --color-accent-900: #10484e;
+    --color-accent-950: #072b30;
+
+    /* Neutros: grises con matiz azul marino, para que luzcan con el azul del logo en claro y oscuro */
+    --color-gray-50: #f5f9fc;
+    --color-gray-100: #eaf1f7;
+    --color-gray-200: #d8e3ec;
+    --color-gray-300: #b8c9d8;
+    --color-gray-400: #8aa1b5;
+    --color-gray-500: #62798f;
+    --color-gray-600: #475c70;
+    --color-gray-700: #31445a;
+    --color-gray-800: #1c3048;
+    --color-gray-900: #11233a;
+    --color-gray-950: #0a1727;
 }
 
 @variant dark (&:where(.dark, .dark *));
@@ -34,8 +60,23 @@
 @custom-variant short (@media (max-height: 500px));
 
 @layer base {
-    [x-cloak] {
-        display: none !important;
+    /* Tema oscuro suave: solo se apagan los tonos oscuros (fondos y azules profundos). Texto e imágenes no se tocan. */
+    .dark {
+        color-scheme: dark;
+        --color-gray-700: #172637;
+        --color-gray-800: #0f1b2a;
+        --color-gray-900: #08111c;
+        --color-gray-950: #050b13;
+        --color-brand-600: #1a638b;
+        --color-brand-700: #145376;
+        --color-brand-800: #0d3d58;
+        --color-brand-900: #092b3f;
+        --color-brand-950: #061d2c;
+    }
+
+    /* Los enlaces a secciones (#contacto, #marcas) quedan debajo del encabezado fijo */
+    html {
+        scroll-padding-top: 4rem;
     }
 
     /* Reserva el espacio de los iconos mientras carga su hoja de estilos */

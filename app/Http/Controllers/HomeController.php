@@ -56,10 +56,10 @@ class HomeController extends Controller
         $productsJson = $featuredProducts->map(function ($p) {
             return [
                 'id' => $p->id_product,
-                'name' => $p->name,
-                'description' => Str::limit($p->description, 80),
+                'name' => $p->tr('name'),
+                'description' => Str::limit($p->tr('description'), 80),
                 'image' => $p->main_image_url ? asset('storage/' . $p->main_image_url) : null,
-                'category' => $p->category?->name ?? 'Sin categoría',
+                'category' => $p->category?->tr('name') ?? 'Sin categoría',
                 'category_id' => $p->category_id ?? 0,
                 'price' => (float) $p->price,
                 'weight' => $p->weight,
@@ -91,10 +91,10 @@ class HomeController extends Controller
         $productsJson = $products->map(function ($p) {
             return [
                 'id' => $p->id_product,
-                'name' => $p->name,
-                'description' => $p->description ?? '',
+                'name' => $p->tr('name'),
+                'description' => $p->tr('description'),
                 'image' => $p->main_image_url ? asset('storage/' . $p->main_image_url) : '',
-                'category' => $p->category?->name ?? 'Sin categoría',
+                'category' => $p->category?->tr('name') ?? 'Sin categoría',
                 'category_id' => $p->category_id ?? 0,
                 'brand' => $p->brand ? $p->brand->name : '',
                 'price' => (float) $p->price,
@@ -147,7 +147,7 @@ class HomeController extends Controller
     {
         $articles = Article::published()->orderByDesc('published_at')->get();
 
-        return view('blog.index', compact('articles'));
+        return response()->view('blog.index', compact('articles'))->header('Vary', 'Cookie');
     }
 
     /**
@@ -176,7 +176,7 @@ class HomeController extends Controller
             ->limit(3)
             ->get();
 
-        return view('blog.show', compact('article', 'related'));
+        return response()->view('blog.show', compact('article', 'related'))->header('Vary', 'Cookie');
     }
 
     /**

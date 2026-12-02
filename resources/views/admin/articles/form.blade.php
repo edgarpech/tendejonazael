@@ -102,6 +102,35 @@
                 @enderror
             </div>
 
+            {{-- Versión en inglés (opcional) --}}
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 space-y-4">
+                <div>
+                    <h2 class="text-base font-semibold text-gray-900 dark:text-white">Versión en inglés <span class="font-normal text-gray-400">(opcional)</span></h2>
+                    <p class="text-xs text-gray-400 mt-1">Se muestra cuando la persona elige EN en el sitio. Si dejas un campo vacío, ese campo se muestra en español.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Title</label>
+                    <input type="text" name="title_en" class="fi" value="{{ old('title_en', $article->title_en ?? '') }}" placeholder="Article title in English">
+                    @error('title_en')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Excerpt <span class="font-normal text-gray-400">(max. 300)</span></label>
+                    <textarea name="excerpt_en" class="fi" rows="2" maxlength="300" placeholder="Short description in English">{{ old('excerpt_en', $article->excerpt_en ?? '') }}</textarea>
+                    @error('excerpt_en')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Content</label>
+                    <textarea name="content_en" id="editorEn">{{ old('content_en', $article->content_en ?? '') }}</textarea>
+                    @error('content_en')
+                        <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             {{-- Publicación y acciones --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -133,20 +162,20 @@
 
 @push('styles')
 <style>
-    .tox-tinymce { border-radius: 0.5rem !important; border-color: #d1d5db !important; }
-    .dark .tox-tinymce { border-color: #4b5563 !important; }
-    .dark .tox .tox-edit-area__iframe { background-color: #1f2937 !important; }
+    .tox-tinymce { border-radius: 0.5rem !important; border-color: #b8c9d8 !important; }
+    .dark .tox-tinymce { border-color: #475c70 !important; }
+    .dark .tox .tox-edit-area__iframe { background-color: #1c3048 !important; }
     .dark .tox .tox-toolbar__primary,
     .dark .tox .tox-toolbar__overflow,
     .dark .tox .tox-toolbar,
-    .dark .tox .tox-menubar { background-color: #374151 !important; }
+    .dark .tox .tox-menubar { background-color: #31445a !important; }
     .dark .tox .tox-tbtn,
-    .dark .tox .tox-mbtn { color: #d1d5db !important; }
+    .dark .tox .tox-mbtn { color: #b8c9d8 !important; }
     .dark .tox .tox-tbtn:hover,
-    .dark .tox .tox-mbtn:hover { background-color: #4b5563 !important; }
-    .dark .tox .tox-statusbar { background-color: #374151 !important; color: #9ca3af !important; }
-    .dark .tox .tox-statusbar__text-container { color: #9ca3af !important; }
-    .dark .tox .tox-statusbar a { color: #9ca3af !important; }
+    .dark .tox .tox-mbtn:hover { background-color: #475c70 !important; }
+    .dark .tox .tox-statusbar { background-color: #31445a !important; color: #8aa1b5 !important; }
+    .dark .tox .tox-statusbar__text-container { color: #8aa1b5 !important; }
+    .dark .tox .tox-statusbar a { color: #8aa1b5 !important; }
 </style>
 @endpush
 
@@ -181,7 +210,7 @@ $(function() {
     function initTinyMCE() {
         var isDark = document.documentElement.classList.contains('dark');
         tinymce.init({
-            selector: '#editor',
+            selector: '#editor, #editorEn',
             base_url: 'https://cdn.jsdelivr.net/npm/tinymce@7',
             suffix: '.min',
             language: 'es_MX',
@@ -191,9 +220,9 @@ $(function() {
             plugins: 'lists link image table code wordcount fullscreen preview autoresize',
             toolbar: 'undo redo | blocks | bold italic underline strikethrough | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent | link image table | code fullscreen',
             block_formats: 'Párrafo=p; Encabezado 2=h2; Encabezado 3=h3; Encabezado 4=h4; Cita=blockquote',
-            content_style: '::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { border-radius: 9999px; background: ' + (isDark ? '#076595' : '#35a8e6') + '; } ::-webkit-scrollbar-track { background: ' + (isDark ? '#1f2937' : '#f3f4f6') + '; } ' + (isDark
-                ? 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #d1d5db; background-color: #1f2937; } a { color: #35a8e6; } h2, h3, h4 { color: #f3f4f6; }'
-                : 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #374151; } a { color: #0877b2; }'),
+            content_style: '::-webkit-scrollbar { width: 8px; height: 8px; } ::-webkit-scrollbar-thumb { border-radius: 9999px; background: ' + (isDark ? '#076595' : '#35a8e6') + '; } ::-webkit-scrollbar-track { background: ' + (isDark ? '#1c3048' : '#eaf1f7') + '; } ' + (isDark
+                ? 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #b8c9d8; background-color: #1c3048; } a { color: #35a8e6; } h2, h3, h4 { color: #eaf1f7; }'
+                : 'body { font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.75; color: #31445a; } a { color: #0877b2; }'),
             skin: isDark ? 'oxide-dark' : 'oxide',
             content_css: isDark ? 'dark' : 'default',
             branding: false,
@@ -222,7 +251,7 @@ $(function() {
         mutations.forEach(function(m) {
             if (m.attributeName === 'class') {
                 tinymce.triggerSave();
-                tinymce.remove('#editor');
+                tinymce.remove('#editor, #editorEn');
                 initTinyMCE();
             }
         });

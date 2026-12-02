@@ -79,7 +79,7 @@
 
         function showToast(message, type) {
             var icon = type === 'success' ? 'success' : type === 'error' ? 'error' : 'info';
-            Swal.fire({ toast: true, position: 'bottom-end', icon: icon, title: message, showConfirmButton: false, timer: 3500, timerProgressBar: true, customClass: { popup: 'swal-toast-sm' }, background: isDark() ? '#1f2937' : '#fff', color: isDark() ? '#e5e7eb' : '#545454' });
+            Swal.fire({ toast: true, position: 'bottom-end', icon: icon, title: message, showConfirmButton: false, timer: 3500, timerProgressBar: true, customClass: { popup: 'swal-toast-sm' }, background: isDark() ? '#1c3048' : '#fff', color: isDark() ? '#d8e3ec' : '#545454' });
         }
 
         function confirmAction(text) {
@@ -89,12 +89,12 @@
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#0877b2',
-                cancelButtonColor: '#6b7280',
+                cancelButtonColor: '#62798f',
                 confirmButtonText: 'Sí, continuar',
                 cancelButtonText: 'Cancelar',
                 width: 360,
-                background: isDark() ? '#1f2937' : '#fff',
-                color: isDark() ? '#e5e7eb' : '#545454'
+                background: isDark() ? '#1c3048' : '#fff',
+                color: isDark() ? '#d8e3ec' : '#545454'
             });
         }
 

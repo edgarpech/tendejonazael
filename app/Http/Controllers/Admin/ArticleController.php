@@ -35,6 +35,9 @@ class ArticleController extends Controller
             'title' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|alpha_dash|unique:articles,slug',
             'excerpt' => 'required|string|max:300',
+            'title_en' => 'nullable|string|max:255',
+            'excerpt_en' => 'nullable|string|max:300',
+            'content_en' => 'nullable|string',
             'content' => 'required|string',
             'image' => 'nullable|image|max:10240',
             'category' => 'required|string|max:50',
@@ -48,6 +51,9 @@ class ArticleController extends Controller
         $validated['is_published'] = $request->boolean('is_published');
         $validated['published_at'] = $validated['is_published'] ? ($request->input('published_at') ?? now()) : null;
         $validated['content'] = clean($validated['content']);
+        if (! empty($validated['content_en'])) {
+            $validated['content_en'] = clean($validated['content_en']);
+        }
 
         if ($request->hasFile('image')) {
             $validated['image'] = 'storage/' . $this->storeOptimizedImage($request->file('image'), 'articles', 1200, 630, 85);
@@ -69,6 +75,9 @@ class ArticleController extends Controller
             'title' => 'required|string|max:255',
             'slug' => 'nullable|string|max:255|alpha_dash|unique:articles,slug,' . $article->id_article . ',id_article',
             'excerpt' => 'required|string|max:300',
+            'title_en' => 'nullable|string|max:255',
+            'excerpt_en' => 'nullable|string|max:300',
+            'content_en' => 'nullable|string',
             'content' => 'required|string',
             'image' => 'nullable|image|max:10240',
             'category' => 'required|string|max:50',
@@ -85,6 +94,9 @@ class ArticleController extends Controller
         }
         $validated['is_published'] = $request->boolean('is_published');
         $validated['content'] = clean($validated['content']);
+        if (! empty($validated['content_en'])) {
+            $validated['content_en'] = clean($validated['content_en']);
+        }
 
         if ($validated['is_published']) {
             $validated['published_at'] = $request->input('published_at') ?? $article->published_at ?? now();

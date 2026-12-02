@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishVersion;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -11,13 +12,21 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Article extends Model
 {
+	use HasEnglishVersion;
+
+	/** Campos con versión en inglés (columna {campo}_en). */
+	protected array $translatable = ['title', 'excerpt', 'content'];
+
 	protected $primaryKey = 'id_article';
 
 	protected $fillable = [
 		'title',
+		'title_en',
 		'slug',
 		'excerpt',
+		'excerpt_en',
 		'content',
+		'content_en',
 		'image',
 		'category',
 		'is_published',

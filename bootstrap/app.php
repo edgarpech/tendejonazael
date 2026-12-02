@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // "lang" la escribe el navegador (selector ES/EN) y el servidor la lee para el blog.
+        $middleware->encryptCookies(except: ['lang']);
         $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
         $middleware->append(\App\Http\Middleware\RemoveIndexPhp::class);
         $middleware->alias([

@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth">
+@php $en = \App\Models\Article::wantsEnglish(); @endphp
+<html lang="{{ $en ? 'en' : 'es' }}" class="scroll-smooth" data-server-i18n>
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<x-analytics />
 	<title>Chabihau, playa y puerto: guías y consejos | Tendejón Azael</title>
-	<meta name="description" content="Artículos sobre Chabihau, Yucatán: guías de viaje, recomendaciones de productos y recetas para disfrutar la costa norte.">
+	<meta name="description" content="{{ $en ? 'Articles about Chabihau, Yucatán: travel guides, product recommendations and recipes to enjoy the north coast.' : 'Artículos sobre Chabihau, Yucatán: guías de viaje, recomendaciones de productos y recetas para disfrutar la costa norte.' }}">
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/blog') }}">
 	<x-favicons />
+	<x-i18n />
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/blog') }}">
 	<meta property="og:title" content="Chabihau, playa y puerto: guías y consejos | Tendejón Azael">
 	<meta property="og:site_name" content="Tendejón Azael">
 	<meta property="og:description" content="Artículos sobre Chabihau, guías de viaje, recomendaciones y más.">
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
-	<meta property="og:locale" content="es_MX">
+	<meta property="og:locale" content="{{ $en ? 'en_US' : 'es_MX' }}">
 
 	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
@@ -30,16 +32,11 @@
 		}
 	</script>
 	<style>
-		.goog-te-banner-frame, .skiptranslate { display: none !important; }
-		body { top: 0 !important; }
-		.goog-te-gadget .goog-te-combo { display: none !important; }
-		.goog-te-gadget { font-size: 0 !important; }
-		.goog-te-gadget span { display: none; }
 	</style>
 </head>
-<body x-data="{ darkMode: document.documentElement.classList.contains('dark'), scrolled: false, lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es' }" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+<body x-data="{ darkMode: document.documentElement.classList.contains('dark') }" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
 
-	@include('partials.header-secondary')
+	@include('partials.site-header')
 
 	<main class="pt-24 pb-12">
 		<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -61,22 +58,22 @@
 						<article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
 							@if($article->image)
 								<a href="{{ route('blog.show', $article->slug) }}">
-									<img src="{{ asset($article->image) }}" alt="{{ $article->title }}" class="w-full h-48 object-cover" loading="lazy">
+									<img src="{{ asset($article->image) }}" alt="{{ $article->tr('title') }}" class="w-full h-48 object-cover" loading="lazy">
 								</a>
 							@else
-								<a href="{{ route('blog.show', $article->slug) }}" class="block w-full h-48 bg-gradient-to-br from-brand-500 to-brand-600 flex items-center justify-center">
+								<a href="{{ route('blog.show', $article->slug) }}" class="block w-full h-48 bg-gradient-to-br from-brand-500 to-accent-600 flex items-center justify-center">
 									<i class="fas fa-newspaper text-5xl text-white/50"></i>
 								</a>
 							@endif
 							<div class="p-6 flex flex-col flex-1">
 								<div class="flex items-center gap-2 mb-3">
-									<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300 capitalize">{{ $article->category }}</span>
-									<time class="text-xs text-gray-500 dark:text-gray-400" datetime="{{ $article->published_at->toDateString() }}">{{ $article->published_at->translatedFormat('d M Y') }}</time>
+									<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-200 capitalize">{{ $article->category }}</span>
+									<time class="text-xs text-gray-500 dark:text-gray-400" datetime="{{ $article->published_at->toDateString() }}">{{ $en ? $article->published_at->locale('en')->translatedFormat('M j, Y') : $article->published_at->locale('es')->translatedFormat('d M Y') }}</time>
 								</div>
 								<h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-									<a href="{{ route('blog.show', $article->slug) }}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">{{ $article->title }}</a>
+									<a href="{{ route('blog.show', $article->slug) }}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">{{ $article->tr('title') }}</a>
 								</h2>
-								<p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 flex-1">{{ $article->excerpt }}</p>
+								<p class="text-sm text-gray-600 dark:text-gray-400 mb-4 line-clamp-3 flex-1">{{ $article->tr('excerpt') }}</p>
 								<a href="{{ route('blog.show', $article->slug) }}" class="inline-flex items-center text-sm font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-700 dark:hover:text-brand-300 transition mt-auto">
 									Leer más <i class="fas fa-arrow-right ml-2 text-xs"></i>
 								</a>
@@ -92,7 +89,7 @@
 			<div class="mt-16 mb-4">
 				<div class="rounded-2xl overflow-hidden border border-brand-100 dark:border-brand-900 bg-gradient-to-br from-brand-50 to-brand-50 dark:from-gray-800 dark:to-gray-900 shadow-lg">
 					<div class="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
-						<div class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-brand-500 to-brand-600 rounded-2xl flex items-center justify-center shadow-lg">
+						<div class="flex-shrink-0 w-16 h-16 md:w-20 md:h-20 bg-gradient-to-br from-brand-500 to-accent-600 rounded-2xl flex items-center justify-center shadow-lg">
 							<i class="fas fa-umbrella-beach text-white text-2xl md:text-3xl"></i>
 						</div>
 						<div class="flex-1 text-center md:text-left">
@@ -162,6 +159,5 @@
 	}
 	</script>
 
-	<x-google-translate />
 </body>
 </html>

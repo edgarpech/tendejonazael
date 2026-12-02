@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasEnglishVersion;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -27,7 +28,10 @@ use Illuminate\Support\Str;
  */
 class Category extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, HasEnglishVersion;
+
+    /** Campos con versión en inglés (columna {campo}_en). */
+    protected array $translatable = ['name'];
 
     protected $primaryKey = 'id_category';
 

@@ -8,13 +8,9 @@
 			<div>
 				<h3 class="text-base md:text-xl font-bold mb-2 md:mb-4">Enlaces Rápidos</h3>
 				<ul class="space-y-1 md:space-y-2 text-sm md:text-base">
-					@if(request()->routeIs('home'))
-						<li><a href="#hero" class="text-gray-400 hover:text-brand-400 transition">Inicio</a></li>
-					@else
-						<li><a href="/" class="text-gray-400 hover:text-brand-400 transition">Inicio</a></li>
-						<li><a href="{{ route('products') }}" class="text-gray-400 hover:text-brand-400 transition">Productos</a></li>
-						<li><a href="/#contacto" class="text-gray-400 hover:text-brand-400 transition">Contacto</a></li>
-					@endif
+					<li><a href="{{ request()->routeIs('home') ? '#hero' : url('/') }}" class="text-gray-400 hover:text-brand-400 transition">Inicio</a></li>
+					<li><a href="{{ route('products') }}" class="text-gray-400 hover:text-brand-400 transition">Productos</a></li>
+					<li><a href="{{ request()->routeIs('home') ? '' : url('/') }}#contacto" class="text-gray-400 hover:text-brand-400 transition">Contacto</a></li>
 					<li><a href="{{ route('blog') }}" class="text-gray-400 hover:text-brand-400 transition">Blog</a></li>
 					<li><a href="{{ route('about') }}" class="text-gray-400 hover:text-brand-400 transition">Sobre Nosotros</a></li>
 					<li><a href="{{ route('faq') }}" class="text-gray-400 hover:text-brand-400 transition">Preguntas Frecuentes</a></li>

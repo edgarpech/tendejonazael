@@ -9,6 +9,7 @@
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/preguntas-frecuentes') }}">
 	<x-favicons />
+	<x-i18n />
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/preguntas-frecuentes') }}">
 	<meta property="og:title" content="Preguntas Frecuentes | Tendejón Azael">
@@ -30,11 +31,6 @@
 		}
 	</script>
 	<style>
-		.goog-te-banner-frame, .skiptranslate { display: none !important; }
-		body { top: 0 !important; }
-		.goog-te-gadget .goog-te-combo { display: none !important; }
-		.goog-te-gadget { font-size: 0 !important; }
-		.goog-te-gadget span { display: none; }
 	</style>
 	<!-- Datos estructurados FAQPage -->
 	<script type="application/ld+json">
@@ -94,9 +90,9 @@
 	}
 	</script>
 </head>
-<body x-data="{ darkMode: document.documentElement.classList.contains('dark'), scrolled: false, lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es', openFaq: null }" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+<body x-data="{ darkMode: document.documentElement.classList.contains('dark'), openFaq: null }" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
 
-	@include('partials.header-secondary')
+	@include('partials.site-header')
 
 	<main class="pt-24 pb-12">
 		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -277,7 +273,7 @@
 			</section>
 
 			<!-- CTA de contacto -->
-			<div class="bg-gradient-to-r from-brand-600 to-brand-700 rounded-2xl shadow-lg p-8 text-center text-white">
+			<div class="bg-gradient-to-r from-brand-600 to-accent-700 rounded-2xl shadow-lg p-8 text-center text-white">
 				<h2 class="text-xl font-bold mb-3">¿Tienes otra pregunta?</h2>
 				<p class="text-brand-50 mb-5">Escríbenos por WhatsApp y con gusto te ayudamos.</p>
 				<a href="https://wa.me/+5219911161668" target="_blank" class="inline-flex items-center gap-2 bg-white text-brand-700 font-bold px-6 py-3 rounded-xl hover:bg-brand-50 transition shadow-lg">
@@ -289,6 +285,5 @@
 
 	@include('partials.footer')
 
-	<x-google-translate />
 </body>
 </html>

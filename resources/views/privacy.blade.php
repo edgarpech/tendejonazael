@@ -25,6 +25,7 @@
     <meta name="twitter:description" content="Aviso de privacidad y política de cookies de Tendejón Azael, Chabihau.">
     <meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
     <x-favicons />
+    <x-i18n />
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <x-icons />
     <script>
@@ -33,94 +34,11 @@
         }
     </script>
     <style>
-        .goog-te-banner-frame, .skiptranslate { display: none !important; }
-        body { top: 0 !important; }
-        .goog-te-gadget .goog-te-combo { display: none !important; }
-        .goog-te-gadget { font-size: 0 !important; }
-        .goog-te-gadget span { display: none; }
     </style>
 </head>
-<body x-data="{ darkMode: document.documentElement.classList.contains('dark'), scrolled: false, lang: document.cookie.match(/googtrans=\/es\/en/) ? 'en' : 'es' }" @scroll.window="scrolled = window.pageYOffset > 50" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+<body x-data="{ darkMode: document.documentElement.classList.contains('dark') }" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
 
-    <!-- Header -->
-    <header :class="scrolled ? 'bg-white dark:bg-gray-800 shadow-lg' : 'bg-white/95 dark:bg-gray-800/95'" class="fixed w-full top-0 z-[60] transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="flex justify-between items-center h-16">
-                <a href="/" class="flex items-center">
-                    <x-brand-logo layout="texto" />
-                </a>
-                <!-- Controles desktop -->
-                <div class="hidden md:flex items-center gap-3">
-                    <a href="/" class="text-sm text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition font-medium">
-                        <i class="fas fa-arrow-left mr-1"></i> Volver al inicio
-                    </a>
-                    <button @click="darkMode = document.documentElement.classList.toggle('dark'); localStorage.setItem('darkMode', darkMode)"
-                            class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition cursor-pointer"
-                            aria-label="Cambiar modo oscuro">
-                        <svg x-show="!darkMode" class="icon-theme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                        </svg>
-                        <svg x-show="darkMode" x-cloak class="icon-theme" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"/>
-                            <line x1="12" y1="1" x2="12" y2="3"/>
-                            <line x1="12" y1="21" x2="12" y2="23"/>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                            <line x1="1" y1="12" x2="3" y2="12"/>
-                            <line x1="21" y1="12" x2="23" y2="12"/>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                        </svg>
-                    </button>
-                    <div id="google_translate_element_desktop" class="hidden"></div>
-                    <button @click="if (lang === 'es') { document.cookie = 'googtrans=/es/en; path=/'; lang = 'en'; } else { document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC'; document.cookie = 'googtrans=; path=/; domain=.' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC'; lang = 'es'; } location.reload();"
-                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer"
-                            :class="lang === 'en' ? 'bg-brand-100 dark:bg-brand-900 text-brand-700 dark:text-brand-300' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700'">
-                        <svg class="icon-globe" :class="lang === 'en' && 'active'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M2 12h20"/>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                        </svg>
-                        <span x-text="lang === 'en' ? 'EN' : 'ES'"></span>
-                    </button>
-                </div>
-                <!-- Controles móvil -->
-                <div class="flex md:hidden items-center gap-1">
-                    <a href="/" class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition" aria-label="Volver al inicio">
-                        <i class="fas fa-arrow-left"></i>
-                    </a>
-                    <button @click="if (lang === 'es') { document.cookie = 'googtrans=/es/en; path=/'; lang = 'en'; } else { document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC'; document.cookie = 'googtrans=; path=/; domain=.' + location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 UTC'; lang = 'es'; } location.reload();"
-                            class="w-9 h-9 flex items-center justify-center transition cursor-pointer"
-                            :class="lang === 'en' ? 'text-brand-500' : 'text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400'"
-                            aria-label="Traducir página">
-                        <svg class="icon-globe" :class="lang === 'en' && 'active'" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"/>
-                            <path d="M2 12h20"/>
-                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-                        </svg>
-                    </button>
-                    <button @click="darkMode = document.documentElement.classList.toggle('dark'); localStorage.setItem('darkMode', darkMode)"
-                            class="w-9 h-9 flex items-center justify-center text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 transition cursor-pointer"
-                            aria-label="Cambiar modo oscuro">
-                        <svg x-show="!darkMode" class="icon-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                        </svg>
-                        <svg x-show="darkMode" x-cloak class="icon-theme" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"/>
-                            <line x1="12" y1="1" x2="12" y2="3"/>
-                            <line x1="12" y1="21" x2="12" y2="23"/>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                            <line x1="1" y1="12" x2="3" y2="12"/>
-                            <line x1="21" y1="12" x2="23" y2="12"/>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-                        </svg>
-                    </button>
-                </div>
-            </nav>
-        </div>
-    </header>
+    @include('partials.site-header')
 
     <!-- Content -->
     <main class="pt-24 pb-12">
@@ -128,11 +46,11 @@
             <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">Aviso de Privacidad</h1>
             <p class="text-xs text-gray-500 dark:text-gray-400 mb-6">Última actualización: 28 de noviembre de 2026</p>
 
-            <div class="prose prose-sm md:prose-base dark:prose-invert max-w-none space-y-6">
+            <div class="space-y-8 text-sm md:text-base leading-relaxed">
 
                 <!-- Responsable -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">1. Responsable de los datos</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">1. Responsable de los datos</h2>
                     <p class="text-gray-700 dark:text-gray-300">
                         <strong>Tendejón Azael</strong>, con domicilio en Chabihau, Yobaín, Yucatán, México, es responsable del tratamiento de los datos personales que pudieran recopilarse a través de este sitio web.
                     </p>
@@ -140,7 +58,7 @@
 
                 <!-- Datos que se recopilan -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">2. Datos que recopilamos</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">2. Datos que recopilamos</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">
                         Este sitio web es de carácter <strong>informativo</strong> y no requiere registro ni recopila datos personales directamente. Sin embargo, de forma automática podemos recibir:
                     </p>
@@ -152,7 +70,7 @@
 
                 <!-- Finalidad -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">3. Finalidad del tratamiento</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">3. Finalidad del tratamiento</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Los datos recopilados se utilizan para:</p>
                     <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
                         <li>Analizar el tráfico y comportamiento de navegación para mejorar el sitio web (Google Analytics).</li>
@@ -162,28 +80,28 @@
 
                 <!-- Cookies -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">4. Política de Cookies</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">4. Política de Cookies</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Este sitio utiliza los siguientes tipos de cookies:</p>
 
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-sm text-left border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-700">
+                        <table class="w-full min-w-[34rem] text-sm text-left">
                             <thead class="bg-gray-100 dark:bg-gray-800">
                                 <tr>
-                                    <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">Tipo</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">Finalidad</th>
-                                    <th class="px-4 py-3 font-semibold text-gray-900 dark:text-white">Duración</th>
+                                    <th class="px-5 py-4 font-semibold text-gray-900 dark:text-white">Tipo</th>
+                                    <th class="px-5 py-4 font-semibold text-gray-900 dark:text-white">Finalidad</th>
+                                    <th class="px-5 py-4 font-semibold text-gray-900 dark:text-white">Duración</th>
                                 </tr>
                             </thead>
                             <tbody class="text-gray-700 dark:text-gray-300">
                                 <tr class="border-t border-gray-200 dark:border-gray-700">
-                                    <td class="px-4 py-3 font-medium">Esenciales</td>
-                                    <td class="px-4 py-3">Funcionamiento básico del sitio (modo oscuro, preferencias de idioma).</td>
-                                    <td class="px-4 py-3">Sesión / Persistentes</td>
+                                    <td class="px-5 py-4 font-medium">Esenciales</td>
+                                    <td class="px-5 py-4">Funcionamiento básico del sitio (modo oscuro, preferencias de idioma).</td>
+                                    <td class="px-5 py-4">Sesión / Persistentes</td>
                                 </tr>
                                 <tr class="border-t border-gray-200 dark:border-gray-700">
-                                    <td class="px-4 py-3 font-medium">Analíticas</td>
-                                    <td class="px-4 py-3">Google Analytics: estadísticas de uso y tráfico del sitio.</td>
-                                    <td class="px-4 py-3">Hasta 2 años</td>
+                                    <td class="px-5 py-4 font-medium">Analíticas</td>
+                                    <td class="px-5 py-4">Google Analytics: estadísticas de uso y tráfico del sitio.</td>
+                                    <td class="px-5 py-4">Hasta 2 años</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -196,18 +114,17 @@
 
                 <!-- Terceros -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">5. Servicios de terceros</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">5. Servicios de terceros</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Este sitio utiliza los siguientes servicios de terceros que pueden recopilar información:</p>
                     <ul class="list-disc pl-6 space-y-2 text-gray-700 dark:text-gray-300">
                         <li><strong>Google Analytics:</strong> para análisis de tráfico web. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-brand-600 dark:text-brand-400 hover:underline">Política de privacidad de Google</a>.</li>
                         <li><strong>Google Maps:</strong> para mostrar la ubicación de nuestra tienda.</li>
-                        <li><strong>Google Translate:</strong> para la traducción del contenido del sitio.</li>
                     </ul>
                 </section>
 
                 <!-- Derechos ARCO -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">6. Derechos ARCO</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">6. Derechos ARCO</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">
                         De acuerdo con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), tienes derecho a:
                     </p>
@@ -224,15 +141,15 @@
 
                 <!-- Cambios -->
                 <section>
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">7. Cambios al aviso de privacidad</h2>
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">7. Cambios al aviso de privacidad</h2>
                     <p class="text-gray-700 dark:text-gray-300">
                         Nos reservamos el derecho de modificar este aviso de privacidad en cualquier momento. Cualquier cambio será publicado en esta misma página con la fecha de actualización correspondiente.
                     </p>
                 </section>
 
                 <!-- Consentimiento -->
-                <section class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-6 border border-brand-200 dark:border-brand-800">
-                    <h2 class="text-lg font-bold text-gray-900 dark:text-white mb-2">8. Consentimiento</h2>
+                <section class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-6 md:p-8 border border-brand-200 dark:border-brand-800">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">8. Consentimiento</h2>
                     <p class="text-gray-700 dark:text-gray-300">
                         Al navegar en este sitio web, aceptas el uso de cookies y el tratamiento de datos conforme a lo descrito en este aviso de privacidad. Si eliges «Rechazar» en el aviso de cookies, no se activa Google Analytics. También puedes configurar tu navegador para bloquear las cookies.
                     </p>
@@ -244,7 +161,6 @@
 
     @include('partials.footer')
 
-    <x-google-translate />
 
 </body>
 </html>

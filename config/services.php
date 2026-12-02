@@ -18,6 +18,13 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    // Traducción automática del contenido a inglés (php artisan content:translate).
+    'minimax' => [
+        'key' => env('MINIMAX_API_KEY'),
+        'base_url' => env('MINIMAX_BASE_URL', 'https://api.minimax.io/v1'),
+        'model' => env('MINIMAX_MODEL', 'MiniMax-M3'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],
