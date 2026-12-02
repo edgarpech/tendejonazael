@@ -34,9 +34,10 @@
 					@foreach($navItems as $item)
 						<li>
 							<a href="{{ $item['href'] }}"
+							   @if($active === $item['key']) aria-current="page" @endif
 							   :aria-current="active === '{{ $item['key'] }}' ? 'page' : null"
-							   :class="active === '{{ $item['key'] }}' ? 'text-brand-700 dark:text-brand-400 font-semibold after:scale-x-100' : 'text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium after:scale-x-0 hover:after:scale-x-50'"
-							   class="relative py-1 transition after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:rounded after:bg-brand-500 after:origin-center after:transition-transform after:duration-200">{{ $item['label'] }}</a>
+							   :class="active === '{{ $item['key'] }}' ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-gray-700 dark:text-gray-300 hover:text-brand-600 dark:hover:text-brand-400 font-medium hover:after:scale-x-50'"
+							   class="relative py-1 transition after:scale-x-0 aria-[current=page]:after:scale-x-100 {{ $active === $item['key'] ? 'text-brand-700 dark:text-brand-400 font-semibold' : 'text-gray-700 dark:text-gray-300 font-medium' }} after:content-[''] after:absolute after:left-0 after:-bottom-0.5 after:h-0.5 after:w-full after:rounded after:bg-brand-500 after:origin-center after:transition-transform after:duration-200">{{ $item['label'] }}</a>
 						</li>
 					@endforeach
 

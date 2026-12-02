@@ -15,6 +15,11 @@
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
     <meta name="googlebot" content="noindex, nofollow">
 
+    {{-- Aplica el modo oscuro antes del primer pintado para evitar el destello blanco/negro. --}}
+    <script>
+        if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark');
+    </script>
+
     <title>@yield('title', config('app.name', 'Tendejón Azael'))</title>
     <x-favicons />
 
@@ -36,7 +41,7 @@
 
     @stack('styles')
 </head>
-<body class="font-sans antialiased" x-cloak>
+<body class="font-sans antialiased">
     <div class="min-h-screen bg-gray-50 dark:bg-gray-900">
         @auth
             @include('layouts.navigation')
