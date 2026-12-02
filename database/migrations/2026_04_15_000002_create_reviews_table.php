@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('author_name', 100);
             $table->tinyInteger('rating')->unsigned()->default(5);
             $table->text('comment');
+            $table->text('comment_en')->nullable();
             $table->string('source', 50)->default('google');
             $table->boolean('is_visible')->default(true);
             $table->timestamp('reviewed_at')->nullable();

@@ -11,9 +11,12 @@ return new class extends Migration
 		Schema::create('articles', function (Blueprint $table) {
 			$table->id('id_article');
 			$table->string('title');
+			$table->string('title_en')->nullable();
 			$table->string('slug')->unique();
 			$table->string('excerpt', 300);
+			$table->string('excerpt_en', 300)->nullable();
 			$table->longText('content');
+			$table->longText('content_en')->nullable();
 			$table->string('image')->nullable();
 			$table->string('category', 50)->default('general');
 			$table->boolean('is_published')->default(true);

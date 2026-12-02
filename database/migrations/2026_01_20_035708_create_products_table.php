@@ -15,9 +15,11 @@ return new class extends Migration
             $table->unsignedInteger('brand_id')->nullable();
             $table->foreign('brand_id')->references('id_brand')->on('brands')->onDelete('set null');
             $table->string('name', 200);
+            $table->string('name_en', 200)->nullable();
             $table->string('slug', 250)->unique();
             $table->string('sku', 100)->unique()->nullable();
             $table->text('description')->nullable();
+            $table->text('description_en')->nullable();
             $table->decimal('cost_price', 10, 2)->nullable();
             $table->decimal('price', 10, 2)->nullable();
             $table->string('weight', 50)->nullable();
