@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasEnglishVersion;
+use App\Models\Concerns\HasThumbnail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -38,7 +39,9 @@ use Illuminate\Support\Str;
  */
 class Product extends Model
 {
-    use HasFactory, SoftDeletes, HasEnglishVersion;
+    use HasFactory, SoftDeletes, HasEnglishVersion, HasThumbnail;
+
+    protected string $thumbnailField = 'main_image_url';
 
     /** Campos con versión en inglés (columna {campo}_en). */
     protected array $translatable = ['name', 'description'];

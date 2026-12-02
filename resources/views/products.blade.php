@@ -187,7 +187,7 @@
 									 :class="product.image && 'cursor-pointer'"
 									 @click="product.image ? (viewerImage = product.image, viewerName = product.name) : null">
 									<template x-if="product.image">
-										<img :src="product.image" :alt="product.name" loading="lazy" decoding="async" 
+										<img :src="product.thumb" :alt="product.name" loading="lazy" decoding="async" 
 											 class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
 									</template>
 									<template x-if="!product.image">

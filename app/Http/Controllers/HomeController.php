@@ -7,6 +7,7 @@ use App\Models\Category;
 use App\Models\Brand;
 use App\Models\Article;
 use App\Models\Review;
+use App\Support\Thumbnail;
 use Illuminate\Support\Str;
 
 /**
@@ -59,6 +60,7 @@ class HomeController extends Controller
                 'name' => $p->tr('name'),
                 'description' => Str::limit($p->tr('description'), 80),
                 'image' => $p->main_image_url ? asset('storage/' . $p->main_image_url) : null,
+                'thumb' => Thumbnail::url($p->main_image_url),
                 'category' => $p->category?->tr('name') ?? 'Sin categoría',
                 'category_id' => $p->category_id ?? 0,
                 'price' => (float) $p->price,
@@ -94,6 +96,7 @@ class HomeController extends Controller
                 'name' => $p->tr('name'),
                 'description' => $p->tr('description'),
                 'image' => $p->main_image_url ? asset('storage/' . $p->main_image_url) : '',
+                'thumb' => Thumbnail::url($p->main_image_url),
                 'category' => $p->category?->tr('name') ?? 'Sin categoría',
                 'category_id' => $p->category_id ?? 0,
                 'brand' => $p->brand ? $p->brand->name : '',

@@ -533,6 +533,7 @@ class EleventaSync extends Command
                     // Delete image file from disk if present
                     if (!empty($prod->main_image_url)) {
                         Storage::disk('public')->delete($prod->main_image_url);
+                        \App\Support\Thumbnail::delete($prod->main_image_url);
                     }
                 }
                 // Soft-delete instead of hard delete

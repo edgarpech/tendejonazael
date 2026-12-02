@@ -148,7 +148,7 @@
 						 class="bg-white dark:bg-gray-900 rounded-lg md:rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden group">
 						<div class="h-28 md:h-36 bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800 flex items-center justify-center overflow-hidden">
 							<template x-if="product.image">
-								<img :src="product.image" :alt="product.name" loading="lazy" decoding="async" 
+								<img :src="product.thumb" :alt="product.name" loading="lazy" decoding="async" 
 									 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
 							</template>
 							<template x-if="!product.image">
@@ -191,7 +191,7 @@
 			<div class="flex justify-center">
 				<div class="bg-gray-50 dark:bg-gray-800 rounded-xl shadow-md p-6 flex items-center justify-center min-w-[160px] h-[100px]">
 					@if($homeBrands->first()->logo_url)
-					<img src="{{ asset('storage/' . $homeBrands->first()->logo_url) }}" alt="{{ $homeBrands->first()->name }}" class="max-h-16 w-auto object-contain" loading="lazy" width="132" height="64">
+					<img src="{{ \App\Support\Thumbnail::url($homeBrands->first()->logo_url) }}" alt="{{ $homeBrands->first()->name }}" class="max-h-16 w-auto object-contain" loading="lazy" width="132" height="64">
 					@else
 					<span class="text-base font-bold text-gray-700 dark:text-gray-300">{{ $homeBrands->first()->name }}</span>
 					@endif
@@ -205,7 +205,7 @@
 						<div class="splide__slide">
 							<div class="bg-gray-50 dark:bg-gray-800 rounded-lg md:rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 p-4 md:p-6 flex items-center justify-center w-[120px] md:w-[180px] h-[80px] md:h-[110px]">
 								@if($brand->logo_url)
-								<img src="{{ asset('storage/' . $brand->logo_url) }}" alt="{{ $brand->name }}" class="max-h-10 md:max-h-16 w-auto object-contain" loading="lazy" width="132" height="64">
+								<img src="{{ \App\Support\Thumbnail::url($brand->logo_url) }}" alt="{{ $brand->name }}" class="max-h-10 md:max-h-16 w-auto object-contain" loading="lazy" width="132" height="64">
 								@else
 								<span class="text-xs md:text-base font-bold text-gray-700 dark:text-gray-300 whitespace-nowrap text-center">{{ $brand->name }}</span>
 								@endif
@@ -257,7 +257,7 @@
 					@foreach($reviews as $review)
 						<figure class="flex flex-col bg-gray-50 dark:bg-gray-800 rounded-2xl p-6 border border-gray-200 dark:border-gray-700 shadow-sm hover:shadow-lg transition-shadow">
 							<div class="flex items-center justify-between mb-4">
-								<div class="flex items-center gap-1" aria-label="{{ $review->rating }} de 5 estrellas">
+								<div class="flex items-center gap-1" role="img" aria-label="{{ $review->rating }} de 5 estrellas">
 									@for($i = 1; $i <= 5; $i++)
 										<i class="fas fa-star text-sm {{ $i <= $review->rating ? 'text-brand-500' : 'text-gray-300 dark:text-gray-600' }}"></i>
 									@endfor
@@ -267,7 +267,7 @@
 							<blockquote class="flex-1 text-sm leading-relaxed text-gray-700 dark:text-gray-300 mb-5">{{ \Illuminate\Support\Str::limit($review->tr('comment'), 180) }}</blockquote>
 							<figcaption class="flex items-center justify-between gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
 								<span class="font-semibold text-sm text-gray-900 dark:text-white">{{ $review->author_name }}</span>
-								<span class="flex items-center gap-1.5 text-xs text-gray-500 dark:text-gray-400">
+								<span class="flex items-center gap-1.5 text-xs text-gray-600 dark:text-gray-400">
 									<i class="fab fa-google"></i>
 									{{ $review->reviewed_at->locale('es')->diffForHumans() }}
 								</span>

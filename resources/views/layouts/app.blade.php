@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="{{ asset('vendor/datatables/css/dataTables.dataTables.min.css') }}">
     <link rel="stylesheet" href="{{ asset('vendor/datatables/css/responsive.dataTables.min.css') }}">
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @vite(['resources/css/app.css', 'resources/css/panel.css', 'resources/js/app.js'])
 
     <link href="{{ asset('vendor/fonts/inter/inter.css') }}" rel="stylesheet">
 

@@ -163,7 +163,7 @@
         <div class="divide-y divide-gray-200 dark:divide-gray-700">
             @foreach($recent_products as $product)
             <div class="flex items-center gap-4 px-6 py-4 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition">
-                <img src="{{ $product->main_image_url ? asset('storage/' . $product->main_image_url) : asset('images/brand/avatar.svg') }}" alt="{{ $product->name }}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
+                <img src="{{ $product->main_image_url ? \App\Support\Thumbnail::url($product->main_image_url) : asset('images/brand/avatar.svg') }}" alt="{{ $product->name }}" class="w-12 h-12 rounded-lg object-cover flex-shrink-0">
                 <div class="flex-1 min-w-0">
                     <p class="font-semibold text-gray-900 dark:text-white truncate">{{ $product->name }}</p>
                     <p class="text-sm text-gray-500 dark:text-gray-400">{{ $product->category?->name ?? 'Sin categoría' }} · {{ $product->brand?->name ?? 'Sin marca' }}</p>

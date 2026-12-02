@@ -1,9 +1,5 @@
 @import 'tailwindcss';
 @import '@splidejs/splide/css/core';
-@import './datatables.css';
-@import './sweetalert.css';
-@import './forms.css';
-@import './admin.css';
 
 @plugin '@tailwindcss/typography';
 

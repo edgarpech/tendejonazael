@@ -1,0 +1,5 @@
+/* Estilos solo del panel (se cargan desde layouts/app.blade.php) */
+@import './datatables.css';
+@import './sweetalert.css';
+@import './forms.css';
+@import './admin.css';
