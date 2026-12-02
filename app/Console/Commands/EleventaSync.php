@@ -27,7 +27,7 @@ class EleventaSync extends Command
     private string $fbUser;
     private string $fbPassword;
 
-    private array $skipDeptIds = [2]; // "Productos Comunes"
+    private array $skipDeptIds = [2, 5]; // "Productos Comunes"
     private array $skipDeptNames = ['Eliminado', 'Sin Departamento'];
 
     private PDO $firebird;
