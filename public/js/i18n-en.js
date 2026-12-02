@@ -325,7 +325,7 @@
 	// Textos con partes variables (números, categorías, marcas).
 	var PATTERNS = [
 		[/^Categoría: (.+)$/, function (m) { return 'Category: ' + lookup(m[1]); }],
-		[/^hace (un|una|d+) (año|años|mes|meses|semana|semanas|día|días|hora|horas|minuto|minutos)$/, function (m) {
+		[/^hace (un|una|\d+) (año|años|mes|meses|semana|semanas|día|días|hora|horas|minuto|minutos)$/, function (m) {
 			var units = { 'año': 'year', 'años': 'year', 'mes': 'month', 'meses': 'month', 'semana': 'week', 'semanas': 'week', 'día': 'day', 'días': 'day', 'hora': 'hour', 'horas': 'hour', 'minuto': 'minute', 'minutos': 'minute' };
 			var n = /^un/.test(m[1]) ? 1 : parseInt(m[1], 10);
 			return n + ' ' + units[m[2]] + (n === 1 ? '' : 's') + ' ago';
