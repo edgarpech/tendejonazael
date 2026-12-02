@@ -74,6 +74,85 @@
         </a>
     </div>
 
+    <!-- Visitas -->
+    @php
+        $months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+        $monthly = $visits['monthly'];
+        $max = max(1, max($monthly));
+        $yearly = $visits['yearly'];
+        $yearMax = max(1, $yearly ? max($yearly) : 1);
+    @endphp
+    <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-6 mb-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Visitas al sitio</h2>
+            <form method="GET" class="flex items-center gap-2">
+                <label for="year" class="text-sm text-gray-500 dark:text-gray-400">Año</label>
+                <select id="year" name="year" onchange="this.form.submit()" class="text-sm rounded-lg border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white">
+                    @foreach($visits['years'] as $y)
+                        <option value="{{ $y }}" @selected($y == $visits['selected_year'])>{{ $y }}</option>
+                    @endforeach
+                </select>
+            </form>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            @foreach([['Hoy', $visits['today']], ['Este mes', $visits['month']], ['Este año', $visits['year']], ['Total', $visits['total']]] as [$label, $value])
+                <div class="rounded-lg bg-gray-50 dark:bg-gray-700/50 p-4">
+                    <p class="text-xs text-gray-500 dark:text-gray-400">{{ $label }}</p>
+                    <p class="text-2xl font-bold text-gray-900 dark:text-white">{{ number_format($value) }}</p>
+                </div>
+            @endforeach
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+                <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Por mes · {{ $visits['selected_year'] }}</p>
+                <div class="flex items-end gap-1.5 sm:gap-2 h-48" role="img" aria-label="Visitas por mes de {{ $visits['selected_year'] }}">
+                    @foreach($monthly as $m => $count)
+                        <div class="flex-1 flex flex-col items-center justify-end h-full min-w-0" title="{{ $months[$m-1] }}: {{ number_format($count) }} visitas">
+                            <span class="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 mb-1">{{ $count ?: '' }}</span>
+                            <div class="w-full rounded-t bg-brand-500 {{ $count ? '' : 'opacity-20' }}" style="height: {{ $count ? max(3, round($count / $max * 100)) : 2 }}%"></div>
+                        </div>
+                    @endforeach
+                </div>
+                <div class="flex gap-1.5 sm:gap-2 mt-2">
+                    @foreach($months as $label)
+                        <span class="flex-1 text-center text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{{ $label }}</span>
+                    @endforeach
+                </div>
+            </div>
+
+            <div>
+                <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-3">Por año</p>
+                @forelse($yearly as $y => $count)
+                    <div class="mb-3">
+                        <div class="flex justify-between text-sm text-gray-700 dark:text-gray-300 mb-1">
+                            <span>{{ $y }}</span><span class="font-semibold">{{ number_format($count) }}</span>
+                        </div>
+                        <div class="h-2 rounded bg-gray-100 dark:bg-gray-700">
+                            <div class="h-2 rounded bg-brand-500" style="width: {{ max(2, round($count / $yearMax * 100)) }}%"></div>
+                        </div>
+                    </div>
+                @empty
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Aún no hay visitas registradas.</p>
+                @endforelse
+
+                @if($topArticles->count())
+                    <p class="text-sm font-medium text-gray-700 dark:text-gray-300 mt-6 mb-2">Artículos más vistos</p>
+                    <ul class="space-y-1.5">
+                        @foreach($topArticles as $a)
+                            <li class="flex justify-between gap-3 text-sm">
+                                <span class="truncate text-gray-700 dark:text-gray-300">{{ $a->title }}</span>
+                                <span class="font-semibold text-gray-900 dark:text-white flex-shrink-0">{{ number_format($a->views_total) }}</span>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        </div>
+        <p class="mt-4 text-xs text-gray-400">Solo visitas reales: no cuenta bots, usuarios con sesión iniciada ni prefetch.</p>
+    </div>
+
     <!-- Recent Products -->
     @if($recent_products->count() > 0)
     <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl overflow-hidden">

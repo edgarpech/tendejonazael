@@ -17,13 +17,15 @@ use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ReviewController;
 
 // Public routes
-Route::get('/', [HomeController::class, 'index'])->name('home');
-Route::get('/productos', [HomeController::class, 'products'])->name('products');
-Route::get('/aviso-de-privacidad', [HomeController::class, 'privacy'])->name('privacy');
-Route::get('/sobre-nosotros', [HomeController::class, 'about'])->name('about');
-Route::get('/preguntas-frecuentes', [HomeController::class, 'faq'])->name('faq');
-Route::get('/blog', [HomeController::class, 'blog'])->name('blog');
-Route::get('/blog/{slug}', [HomeController::class, 'blogShow'])->name('blog.show');
+Route::middleware(\App\Http\Middleware\TrackPageView::class)->group(function () {
+    Route::get('/', [HomeController::class, 'index'])->name('home');
+    Route::get('/productos', [HomeController::class, 'products'])->name('products');
+    Route::get('/aviso-de-privacidad', [HomeController::class, 'privacy'])->name('privacy');
+    Route::get('/sobre-nosotros', [HomeController::class, 'about'])->name('about');
+    Route::get('/preguntas-frecuentes', [HomeController::class, 'faq'])->name('faq');
+    Route::get('/blog', [HomeController::class, 'blog'])->name('blog');
+    Route::get('/blog/{slug}', [HomeController::class, 'blogShow'])->name('blog.show');
+});
 Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
 
 // Authentication routes

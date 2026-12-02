@@ -68,6 +68,13 @@ $(function() {
                 }
             },
             {
+                data: 'views_total', title: 'Visitas', className: 'dt-center', width: '80px', responsivePriority: 7,
+                render: function(v, type) {
+                    var n = parseInt(v, 10) || 0;
+                    return type === 'display' ? n.toLocaleString('es-MX') : n;
+                }
+            },
+            {
                 data: 'id_article', title: 'Acciones', className: 'dt-center', width: '120px', orderable: false, searchable: false, responsivePriority: 3,
                 render: function(id) {
                     var slug = articlesData.find(function(a) { return a.id_article === id; });

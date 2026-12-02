@@ -15,7 +15,14 @@ class ArticleController extends Controller
 
     public function index(Request $request)
     {
-        $articles = Article::orderByDesc('created_at')->get();
+        $articles = Article::query()
+            ->select('articles.*')
+            ->selectSub(
+                \App\Models\PageView::query()->selectRaw('COALESCE(SUM(views), 0)')->whereColumn('article_id', 'articles.id_article'),
+                'views_total'
+            )
+            ->orderByDesc('created_at')
+            ->get();
 
         if ($request->ajax()) {
             return response()->json($articles);
