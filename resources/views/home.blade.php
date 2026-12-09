@@ -394,7 +394,7 @@
 		"@@id": "{{ url('/') }}/#website",
 		"url": "{{ url('/') }}/",
 		"name": "Tendejón Azael",
-		"alternateName": ["Tendejon Azael", "tendejonazael.com.mx"],
+		"alternateName": "Tendejon Azael",
 		"description": "Tienda de abarrotes en Chabihau, Yucatán",
 		"inLanguage": "es-MX",
 		"publisher": { "@@id": "{{ url('/') }}" }
