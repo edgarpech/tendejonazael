@@ -3,8 +3,8 @@
  * Agente del punto de venta -> sitio web.
  *
  * Corre en la PC del punto de venta (tarea programada cada pocos minutos). Copia la base de Eleventa
- * SOLO cuando cambió, la lee con un motor Firebird propio (nunca abre la base real), compara con lo
- * último que mandó y envía únicamente los cambios (altas, bajas, precios, existencias) por HTTPS.
+ * SOLO cuando cambio, la lee con un motor Firebird propio (nunca abre la base real), compara con lo
+ * ultimo que mando y envia unicamente los cambios (altas, bajas, precios, existencias) por HTTPS.
  *
  * Uso:  php.exe agente.php [ruta\config.json]
  */
@@ -30,7 +30,7 @@ $cfg += [
 	'db_dsn' => null,          // por defecto motor embebido sobre la copia
 	'cacert' => null,
 	'recheck_minutes' => 60,   // copia y compara aunque el archivo no parezca haber cambiado
-	'full_resync_hours' => 24, // reenvía todo una vez al día para autocorregirse
+	'full_resync_hours' => 24, // reenvia todo una vez al dia para autocorregirse
 	'batch_size' => 400,
 ];
 
@@ -57,7 +57,7 @@ function fail(string $msg, int $code = 1): never
 // Una sola instancia a la vez.
 $lock = fopen($base . '\\agente.lock', 'c');
 if (! $lock || ! flock($lock, LOCK_EX | LOCK_NB)) {
-	echo "Ya hay otra ejecución en curso.\n";
+	echo "Ya hay otra ejecucion en curso.\n";
 	exit(0);
 }
 
@@ -86,15 +86,15 @@ function post(array $body): array
 	return [$code, is_string($raw) ? json_decode($raw, true) : null, $err];
 }
 
-/** Envía y exige respuesta ok; si no, aborta sin guardar estado (el siguiente intento reenvía). */
+/** Envia y exige respuesta ok; si no, aborta sin guardar estado (el siguiente intento reenvia). */
 function send(array $body): array
 {
 	[$code, $json, $err] = post($body + ['agent' => gethostname() . ' v' . AGENT_VERSION]);
 	if ($err !== null) {
-		fail("sin conexión con el sitio: {$err}");
+		fail("sin conexion con el sitio: {$err}");
 	}
 	if ($code !== 200 || empty($json['ok'])) {
-		fail("el sitio respondió {$code}: " . substr(json_encode($json, JSON_UNESCAPED_UNICODE), 0, 300));
+		fail("el sitio respondio {$code}: " . substr(json_encode($json, JSON_UNESCAPED_UNICODE), 0, 300));
 	}
 
 	return $json;
@@ -114,14 +114,14 @@ $needFull = empty($state['hashes']) || ($now - ($state['last_full'] ?? 0)) > $cf
 $changed = ($state['mtime'] ?? null) !== $mtime || ($state['size'] ?? null) !== $size;
 $stale = ($now - ($state['last_check'] ?? 0)) > $cfg['recheck_minutes'] * 60;
 
-// Sin cambios en el archivo: solo avisa que el agente está vivo.
+// Sin cambios en el archivo: solo avisa que el agente esta vivo.
 if (! $needFull && ! $changed && ! $stale) {
 	send(['mode' => 'heartbeat']);
 	logLine('sin cambios (latido enviado)');
 	exit(0);
 }
 
-// ── 1. Copia y lectura ────────────────────────────────────────────────────
+// -- 1. Copia y lectura ----------------------------------------------------
 $copy = $cfg['work_dir'] . '\\copia.fdb';
 $rows = null;
 for ($try = 1; $try <= 3 && $rows === null; $try++) {
@@ -150,7 +150,7 @@ function utf8(?string $s): string
 	return $s === null ? '' : mb_convert_encoding(trim($s), 'UTF-8', 'Windows-1252');
 }
 
-/** Misma normalización que el comando eleventa:sync del sitio. */
+/** Misma normalizacion que el comando eleventa:sync del sitio. */
 function readEleventa(PDO $pdo): array
 {
 	$q = fn (string $sql) => $pdo->query($sql)->fetchAll(PDO::FETCH_OBJ);
@@ -191,15 +191,15 @@ function h($v): string
 	return md5(json_encode($v, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION));
 }
 
-// ── 2. Comparación con lo último enviado ─────────────────────────────────
+// -- 2. Comparacion con lo ultimo enviado ---------------------------------
 ['departments' => $departments, 'providers' => $providers, 'products' => $products] = $rows;
 
 if (! $departments || ! $products) {
-	fail('lectura vacía (sin departamentos o sin productos); no se envía nada');
+	fail('lectura vacia (sin departamentos o sin productos); no se envia nada');
 }
 $prev = $state['hashes'] ?? [];
 if (count($prev) > 100 && count($products) < count($prev) * 0.5) {
-	fail('lectura sospechosa: ' . count($products) . ' productos contra ' . count($prev) . ' enviados antes; no se envía nada');
+	fail('lectura sospechosa: ' . count($products) . ' productos contra ' . count($prev) . ' enviados antes; no se envia nada');
 }
 
 $hashes = [];
@@ -212,7 +212,7 @@ foreach ($products as $p) {
 	}
 }
 
-// Códigos que ya no existen en Eleventa (borrados o cuyo código cambió).
+// Codigos que ya no existen en Eleventa (borrados o cuyo codigo cambio).
 $removed = [];
 foreach ($prev as $id => [$hash, $code]) {
 	if (! isset($hashes[$id]) || $hashes[$id][1] !== $code) {
@@ -225,7 +225,7 @@ $deptHash = h($departments);
 $provHash = h($providers);
 $sendLists = $needFull || ($state['dept_hash'] ?? '') !== $deptHash || ($state['prov_hash'] ?? '') !== $provHash;
 
-// ── 3. Envío por lotes ────────────────────────────────────────────────────
+// -- 3. Envio por lotes ----------------------------------------------------
 $batches = array_chunk($changedProducts, (int) $cfg['batch_size']) ?: [[]];
 $sentProducts = 0;
 foreach ($batches as $i => $batch) {
@@ -246,13 +246,13 @@ foreach ($batches as $i => $batch) {
 	$sentProducts += count($batch);
 }
 
-// Reenvío completo: limpia del sitio lo que ya no existe en Eleventa.
+// Reenvio completo: limpia del sitio lo que ya no existe en Eleventa.
 if ($needFull) {
 	$sweep = send(['mode' => 'sweep', 'codes' => array_column($products, 'codigo')]);
 	logLine('barrido: ' . ($sweep['stats']['removed'] ?? 0) . ' dados de baja');
 }
 
-// ── 4. Todo salió bien: se guarda el estado ───────────────────────────────
+// -- 4. Todo salio bien: se guarda el estado -------------------------------
 $new = [
 	'mtime' => $mtime, 'size' => $size, 'last_check' => $now,
 	'last_full' => $needFull ? $now : ($state['last_full'] ?? $now),
@@ -262,4 +262,4 @@ $tmp = $cfg['state_file'] . '.tmp';
 file_put_contents($tmp, json_encode($new));
 rename($tmp, $cfg['state_file']);
 
-logLine(sprintf('%s: %d filas leídas, %d productos enviados, %d bajas%s', $needFull ? 'RESINCRONIZACIÓN COMPLETA' : 'cambios', count($products), $sentProducts, count($removed), $sendLists ? ', listas de categorías/marcas' : ''));
+logLine(sprintf('%s: %d filas leidas, %d productos enviados, %d bajas%s', $needFull ? 'RESINCRONIZACION COMPLETA' : 'cambios', count($products), $sentProducts, count($removed), $sendLists ? ', listas de categorias/marcas' : ''));
