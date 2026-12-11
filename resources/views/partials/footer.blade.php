@@ -33,3 +33,24 @@
 </footer>
 
 <x-cookie-banner />
+
+{{-- Eventos anónimos (clics en WhatsApp/mapa/teléfono, búsquedas, producto visto). Solo cuentas, sin datos personales. --}}
+<script>
+	window.track = function (t, v) {
+		try {
+			if (!v) return;
+			navigator.sendBeacon('{{ route('track') }}', new Blob([JSON.stringify({ t: t, v: String(v) })], { type: 'application/json' }));
+		} catch (e) {}
+	};
+	document.addEventListener('click', function (e) {
+		var a = e.target.closest && e.target.closest('a[href]');
+		if (!a) return;
+		var h = a.getAttribute('href') || '';
+		if (h.indexOf('wa.me/?text') !== -1) return;   // compartir artículo, no es contacto
+		if (h.indexOf('wa.me') !== -1) track('event', h.indexOf('disponible') !== -1 ? 'whatsapp_producto' : 'whatsapp');
+		else if (h.indexOf('tel:') === 0) track('event', 'telefono');
+		else if (h.indexOf('google.com/maps') !== -1) track('event', 'mapa');
+		else if (h.indexOf('facebook.com') !== -1) track('event', 'facebook');
+		else if (h.indexOf('instagram.com') !== -1) track('event', 'instagram');
+	}, { passive: true });
+</script>

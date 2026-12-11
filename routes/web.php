@@ -26,6 +26,7 @@ Route::middleware(\App\Http\Middleware\TrackPageView::class)->group(function () 
     Route::get('/blog', [HomeController::class, 'blog'])->name('blog');
     Route::get('/blog/{slug}', [HomeController::class, 'blogShow'])->name('blog.show');
 });
+Route::post('/t', \App\Http\Controllers\TrackController::class)->middleware('throttle:120,1')->name('track');
 Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
 
 // Authentication routes

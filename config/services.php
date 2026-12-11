@@ -25,6 +25,11 @@ return [
         'model' => env('MINIMAX_MODEL', 'MiniMax-M3'),
     ],
 
+    // API para automatizaciones (n8n): token Bearer. Genera uno con: php -r "echo bin2hex(random_bytes(32));"
+    'n8n' => [
+        'token' => env('N8N_API_TOKEN'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

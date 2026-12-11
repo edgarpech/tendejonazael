@@ -9,6 +9,7 @@ use App\Models\Brand;
 use App\Models\User;
 use App\Models\Article;
 use App\Models\PageView;
+use App\Support\VisitReport;
 
 /**
  * Controlador del panel de administración.
@@ -59,17 +60,15 @@ class DashboardController extends Controller
             'yearly' => $yearly,
         ];
 
-        $topArticles = Article::query()
-            ->select('articles.id_article', 'articles.title', 'articles.slug')
-            ->selectSub(
-                PageView::query()->selectRaw('COALESCE(SUM(views), 0)')->whereColumn('article_id', 'articles.id_article'),
-                'views_total'
-            )
-            ->orderByDesc('views_total')
-            ->take(5)
-            ->get()
-            ->filter(fn ($a) => $a->views_total > 0);
+        // Estadísticas del periodo elegido (7, 30 o 90 días) con comparación contra el periodo anterior.
+        $range = (int) $request->query('range', 30);
+        $range = in_array($range, [7, 30, 90], true) ? $range : 30;
+        $reportBuilder = new VisitReport($range);
+        $report = $reportBuilder->toArray() + [
+            'daily_prev' => $reportBuilder->daily(previous: true),
+            'hours' => $reportBuilder->hours(),
+        ];
 
-        return view('dashboard', compact('stats', 'recent_products', 'visits', 'topArticles'));
+        return view('dashboard', compact('stats', 'recent_products', 'visits', 'report', 'range'));
     }
 }

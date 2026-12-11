@@ -202,7 +202,7 @@
 									</template>
 								</div>
 								<div class="p-1.5 md:p-3 flex flex-col flex-1 cursor-pointer"
-									 @click="detailProduct = product"
+									 @click="detailProduct = product; window.track && track('product', product.name)"
 									 title="Ver detalles del producto">
 									<div class="hidden md:flex items-center justify-between mb-1 gap-1">
 										<span class="inline-block px-2 py-0.5 bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-200 text-xs font-semibold rounded-full truncate max-w-[60%]"
@@ -453,7 +453,13 @@
 
 			init() {
 				var self = this;
-				this.$watch('search', function() { self.page = 1; });
+				var searchTimer;
+				this.$watch('search', function(value) {
+					self.page = 1;
+					// Registra qué buscan (solo si dejan de escribir 1.5 s) para saber qué productos faltan.
+					clearTimeout(searchTimer);
+					searchTimer = setTimeout(function() { if (window.track && value && value.trim().length >= 2) track('search', value); }, 1500);
+				});
 				this.$watch('categoryId', function() { self.page = 1; });
 				this.$watch('sort', function() { self.page = 1; });
 			}

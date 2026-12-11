@@ -4,6 +4,8 @@ namespace App\Http\Middleware;
 
 use App\Models\Article;
 use App\Models\PageView;
+use App\Models\VisitStat;
+use App\Support\Visitor;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,8 +19,6 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class TrackPageView
 {
-	private const BOT_PATTERN = '/bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime|curl|wget|python|java\/|go-http|monitor|scrapy|httpclient/i';
-
 	public function handle(Request $request, Closure $next): Response
 	{
 		$response = $next($request);
@@ -47,9 +47,7 @@ class TrackPageView
 			return false;
 		}
 
-		$ua = (string) $request->userAgent();
-
-		return $ua !== '' && ! preg_match(self::BOT_PATTERN, $ua);
+		return ! Visitor::isBot($request);
 	}
 
 	private function record(Request $request): void
@@ -58,15 +56,39 @@ class TrackPageView
 
 		if ($route === 'blog.show') {
 			$article = Article::where('slug', $request->route('slug'))->first(['id_article']);
-			if ($article) {
-				PageView::hit('article:' . $article->id_article, $article->id_article);
+			if (! $article) {
+				return;
 			}
-
+			PageView::hit('article:' . $article->id_article, $article->id_article);
+		} elseif (in_array($route, ['home', 'products', 'blog', 'about', 'faq', 'privacy'], true)) {
+			PageView::hit($route);
+		} else {
 			return;
 		}
 
-		if (in_array($route, ['home', 'products', 'blog', 'about', 'faq', 'privacy'], true)) {
-			PageView::hit($route);
+		$this->recordDetails($request);
+	}
+
+	/**
+	 * Detalles anónimos de la visita: dispositivo, hora, origen, país y visitante único del día.
+	 */
+	private function recordDetails(Request $request): void
+	{
+		VisitStat::hit('device', Visitor::device($request));
+		VisitStat::hit('hour', now()->format('H'));
+
+		if ($source = Visitor::source($request)) {
+			VisitStat::hit('source', $source);
+		}
+
+		// Cloudflare (si se usa) manda el país; si no, simplemente no se registra.
+		$country = strtoupper((string) $request->header('CF-IPCountry', ''));
+		if (preg_match('/^[A-Z]{2}$/', $country) && $country !== 'XX') {
+			VisitStat::hit('country', $country);
+		}
+
+		if (Visitor::isFirstVisitToday($request)) {
+			VisitStat::hit('visitors', 'unicos');
 		}
 	}
 }
