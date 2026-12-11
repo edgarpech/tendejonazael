@@ -30,6 +30,11 @@ return [
         'token' => env('N8N_API_TOKEN'),
     ],
 
+    // Token de la PC del punto de venta que manda existencias y cambios de Eleventa (solo esa ruta).
+    'eleventa' => [
+        'token' => env('ELEVENTA_SYNC_TOKEN'),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

@@ -65,6 +65,7 @@ class HomeController extends Controller
                 'category_id' => $p->category_id ?? 0,
                 'price' => (float) $p->price,
                 'weight' => $p->weight,
+                'stock_status' => $p->stockStatus(),
             ];
         })->values();
 
@@ -102,6 +103,7 @@ class HomeController extends Controller
                 'brand' => $p->brand ? $p->brand->name : '',
                 'price' => (float) $p->price,
                 'weight' => $p->weight ?? '',
+                'stock_status' => $p->stockStatus(),
                 'created_at' => $p->created_at->toISOString(),
             ];
         });

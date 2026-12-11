@@ -9,6 +9,7 @@ use App\Models\Brand;
 use App\Models\User;
 use App\Models\Article;
 use App\Models\PageView;
+use App\Models\EleventaSyncRun;
 use App\Support\VisitReport;
 
 /**
@@ -60,6 +61,18 @@ class DashboardController extends Controller
             'yearly' => $yearly,
         ];
 
+        // Punto de venta: última vez que llegó algo y resumen de existencias.
+        $low = (float) config('inventory.low_stock_threshold');
+        $tracked = Product::where('is_active', 1)->where('tracks_stock', 1)->whereNotNull('stock');
+        $inventory = [
+            'last' => EleventaSyncRun::lastOk(),
+            'stale_minutes' => (int) config('inventory.sync_stale_minutes'),
+            'tracked' => (clone $tracked)->count(),
+            'out' => (clone $tracked)->where('stock', '<=', 0)->count(),
+            'low' => (clone $tracked)->where('stock', '>', 0)
+                ->whereRaw('stock <= GREATEST(COALESCE(stock_min, 0), ?)', [$low])->count(),
+        ];
+
         // Estadísticas del periodo elegido (7, 30 o 90 días) con comparación contra el periodo anterior.
         $range = (int) $request->query('range', 30);
         $range = in_array($range, [7, 30, 90], true) ? $range : 30;
@@ -69,6 +82,6 @@ class DashboardController extends Controller
             'hours' => $reportBuilder->hours(),
         ];
 
-        return view('dashboard', compact('stats', 'recent_products', 'visits', 'report', 'range'));
+        return view('dashboard', compact('stats', 'recent_products', 'visits', 'report', 'range', 'inventory'));
     }
 }

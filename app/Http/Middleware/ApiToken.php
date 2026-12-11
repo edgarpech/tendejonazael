@@ -7,14 +7,16 @@ use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
- * Protege la API para automatizaciones (n8n) con un token Bearer.
- * Si N8N_API_TOKEN no está configurado, la API queda cerrada (503).
+ * Protege la API con un token Bearer. Cada integración tiene su propio token (guard):
+ *   api.token:n8n      -> N8N_API_TOKEN       (automatizaciones n8n)
+ *   api.token:eleventa -> ELEVENTA_SYNC_TOKEN (PC del punto de venta)
+ * Si el token del guard no está configurado, la ruta queda cerrada (503).
  */
 class ApiToken
 {
-	public function handle(Request $request, Closure $next): Response
+	public function handle(Request $request, Closure $next, string $guard = 'n8n'): Response
 	{
-		$expected = (string) config('services.n8n.token');
+		$expected = (string) config("services.{$guard}.token");
 
 		if ($expected === '') {
 			return response()->json(['message' => 'API no configurada.'], 503);

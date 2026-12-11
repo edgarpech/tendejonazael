@@ -124,6 +124,7 @@
 <script src="{{ asset('vendor/cropperjs/cropper.min.js') }}"></script>
 <script>
 var productsData = @json($products);
+var lowStock = {{ (float) config('inventory.low_stock_threshold') }};
 var categoriesData = @json($categories);
 var brandsData = @json($brands);
 var canEdit = @json(auth()->user()->can('products.edit'));
@@ -172,6 +173,19 @@ $(function() {
             {
                 data: 'price', title: 'Precio', className: 'dt-right', responsivePriority: 2,
                 render: function(v) { return '$' + parseFloat(v || 0).toFixed(2); }
+            },
+            {
+                data: 'stock', title: 'Existencia', className: 'dt-right', responsivePriority: 4,
+                render: function(v, type, row) {
+                    var tracked = row.tracks_stock && v !== null && v !== undefined;
+                    if (type !== 'display') return tracked ? parseFloat(v) : -1;
+                    if (!tracked) return '<span class="text-gray-400" title="No maneja inventario o aún no llega del punto de venta">—</span>';
+                    var n = parseFloat(v);
+                    var cls = n <= 0 ? 'bg-red-100 text-red-700 dark:bg-red-800/40 dark:text-red-300'
+                        : (n <= Math.max(parseFloat(row.stock_min || 0), lowStock) ? 'bg-amber-100 text-amber-700 dark:bg-amber-800/40 dark:text-amber-300'
+                        : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-800/40 dark:text-emerald-300');
+                    return '<span class="px-2 py-1 text-xs rounded-full font-medium ' + cls + '" title="Mínimo en Eleventa: ' + (row.stock_min !== null ? parseFloat(row.stock_min) : '—') + '">' + (Math.round(n * 1000) / 1000) + '</span>';
+                }
             },
             {
                 data: 'is_active', title: 'Activo', className: 'dt-center', width: '80px', responsivePriority: 5,

@@ -9,6 +9,33 @@
         <p class="mt-2 text-gray-600 dark:text-gray-400">Bienvenido de vuelta, {{ auth()->user()->name }}</p>
     </div>
 
+    <!-- Punto de venta -->
+    @php
+        $lastSync = $inventory['last'];
+        $minutes = $lastSync ? (int) $lastSync->received_at->diffInMinutes(now()) : null;
+        $fresh = $minutes !== null && $minutes <= $inventory['stale_minutes'];
+    @endphp
+    <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <span class="inline-block w-3 h-3 rounded-full {{ $fresh ? 'bg-emerald-500' : ($lastSync ? 'bg-amber-500' : 'bg-gray-400') }}"></span>
+            <div>
+                <p class="text-sm font-semibold text-gray-900 dark:text-white">Punto de venta</p>
+                <p class="text-xs text-gray-500 dark:text-gray-400">
+                    @if($lastSync)
+                        {{ $fresh ? 'Conectado' : 'Sin noticias' }} · última sincronización {{ $lastSync->received_at->locale('es')->diffForHumans() }}
+                    @else
+                        Aún no se recibe nada del punto de venta.
+                    @endif
+                </p>
+            </div>
+        </div>
+        <div class="flex gap-6 text-center">
+            <div><p class="text-xl font-bold text-gray-900 dark:text-white">{{ number_format($inventory['tracked']) }}</p><p class="text-xs text-gray-500 dark:text-gray-400">con inventario</p></div>
+            <div><p class="text-xl font-bold text-amber-600 dark:text-amber-400">{{ number_format($inventory['low']) }}</p><p class="text-xs text-gray-500 dark:text-gray-400">pocas piezas</p></div>
+            <div><p class="text-xl font-bold text-red-600 dark:text-red-400">{{ number_format($inventory['out']) }}</p><p class="text-xs text-gray-500 dark:text-gray-400">agotados</p></div>
+        </div>
+    </div>
+
     <!-- Stats Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
         <a href="{{ route('admin.products.index') }}" class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-6 hover:shadow-xl transition-shadow">

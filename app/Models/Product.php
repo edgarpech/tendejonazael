@@ -57,6 +57,10 @@ class Product extends Model
         'description',
         'cost_price',
         'price',
+        'stock',
+        'stock_min',
+        'tracks_stock',
+        'stock_synced_at',
         'weight',
         'color',
         'main_image_url',
@@ -70,6 +74,10 @@ class Product extends Model
     protected $casts = [
         'cost_price' => 'decimal:2',
         'price' => 'decimal:2',
+        'stock' => 'decimal:3',
+        'stock_min' => 'decimal:3',
+        'tracks_stock' => 'integer',
+        'stock_synced_at' => 'datetime',
         'images' => 'array',
         'meta' => 'array',
         'is_active' => 'integer',
@@ -123,6 +131,27 @@ class Product extends Model
     public function scopeActive($query)
     {
         return $query->where('is_active', 1);
+    }
+
+    /**
+     * Estado de existencia para el visitante: 'disponible', 'pocas' o 'agotado'.
+     * null si el producto no maneja inventario o aún no llega su existencia.
+     * Nunca se expone la cantidad exacta en la web pública.
+     */
+    public function stockStatus(): ?string
+    {
+        if (! $this->tracks_stock || $this->stock === null) {
+            return null;
+        }
+
+        $stock = (float) $this->stock;
+        if ($stock <= 0) {
+            return 'agotado';
+        }
+
+        $low = max((float) $this->stock_min, (float) config('inventory.low_stock_threshold', 1));
+
+        return $stock <= $low ? 'pocas' : 'disponible';
     }
 
     /**

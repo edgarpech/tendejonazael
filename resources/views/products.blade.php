@@ -216,6 +216,11 @@
 										:title="product.name" x-text="product.name"></h3>
 									<p class="clamp-2 desc-md text-gray-600 dark:text-gray-400 text-xs mb-1"
 									   :title="product.description" x-text="product.description"></p>
+									<template x-if="product.stock_status">
+										<span class="self-start mb-1 px-1.5 md:px-2 py-0.5 rounded-full text-[9px] md:text-[11px] font-semibold leading-tight"
+											  :class="{ 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300': product.stock_status === 'disponible', 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300': product.stock_status === 'pocas', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300': product.stock_status === 'agotado' }"
+											  x-text="{ disponible: 'Disponible', pocas: 'Pocas piezas', agotado: 'Agotado' }[product.stock_status]"></span>
+									</template>
 									<div class="mt-auto pt-1 md:pt-2 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between gap-1">
 										<span class="text-xs md:text-lg font-bold text-brand-700 dark:text-brand-400" x-text="'$' + parseFloat(product.price || 0).toFixed(2) + ' MXN'"></span>
 										<i class="fas fa-info-circle text-[10px] md:text-xs text-gray-400 dark:text-gray-500" aria-hidden="true"></i>
@@ -322,7 +327,14 @@
 							<p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed whitespace-pre-line" x-text="detailProduct.description"></p>
 						</template>
 						<div class="pt-3 border-t border-gray-200 dark:border-gray-700 flex flex-col gap-3">
-							<span class="text-2xl font-bold text-brand-700 dark:text-brand-400" x-text="'$' + parseFloat(detailProduct.price || 0).toFixed(2) + ' MXN'"></span>
+							<div class="flex items-center justify-between gap-3">
+								<span class="text-2xl font-bold text-brand-700 dark:text-brand-400" x-text="'$' + parseFloat(detailProduct.price || 0).toFixed(2) + ' MXN'"></span>
+								<template x-if="detailProduct.stock_status">
+									<span class="px-3 py-1 rounded-full text-xs font-semibold"
+										  :class="{ 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300': detailProduct.stock_status === 'disponible', 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300': detailProduct.stock_status === 'pocas', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300': detailProduct.stock_status === 'agotado' }"
+										  x-text="{ disponible: 'Disponible', pocas: 'Pocas piezas', agotado: 'Agotado' }[detailProduct.stock_status]"></span>
+								</template>
+							</div>
 							<a :href="'https://wa.me/5219911161668?text=' + encodeURIComponent('Hola! Quisiera saber si está disponible: ' + detailProduct.name + (detailProduct.weight ? ' (' + detailProduct.weight + ')' : '') + '. ¿Tienen en existencia?')"
 							   target="_blank" rel="noopener"
 							   @click.stop

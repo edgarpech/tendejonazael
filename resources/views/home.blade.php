@@ -165,8 +165,13 @@
 							<template x-if="product.weight">
 								<p class="hidden md:block text-gray-500 dark:text-gray-500 text-xs mb-2" x-text="product.weight"></p>
 							</template>
-							<div class="mt-auto pt-1 md:pt-2 border-t border-gray-200 dark:border-gray-700">
+							<div class="mt-auto pt-1 md:pt-2 border-t border-gray-200 dark:border-gray-700 flex items-center justify-between gap-1 flex-wrap">
 								<span class="text-sm md:text-lg font-bold text-brand-700 dark:text-brand-400" x-text="'$' + parseFloat(product.price || 0).toFixed(2) + ' MXN'"></span>
+								<template x-if="product.stock_status">
+									<span class="px-1.5 md:px-2 py-0.5 rounded-full text-[9px] md:text-[11px] font-semibold leading-tight"
+										  :class="{ 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300': product.stock_status === 'disponible', 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300': product.stock_status === 'pocas', 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300': product.stock_status === 'agotado' }"
+										  x-text="{ disponible: 'Disponible', pocas: 'Pocas piezas', agotado: 'Agotado' }[product.stock_status]"></span>
+								</template>
 							</div>
 						</div>
 					</div>
