@@ -55,11 +55,16 @@
 		#scan { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 18px); transform:translateX(-50%); width:min(92%, 400px); display:flex; align-items:center; justify-content:center; gap:10px; padding:17px; border:0; border-radius:999px; background:#0877b2; color:#fff; font:700 17px 'Inter var', system-ui, sans-serif; box-shadow:0 8px 24px rgba(8,119,178,.45); cursor:pointer; }
 		#scan:active { transform:translateX(-50%) scale(.97); }
 
-		#scanner { position:fixed; inset:0; background:#000; z-index:10; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:18px; padding:16px; }
-		.view { position:relative; width:100%; max-width:560px; aspect-ratio:3/4; max-height:70vh; overflow:hidden; border-radius:22px; }
+		#scanner { position:fixed; inset:0; background:#000; z-index:10; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:14px; padding:16px; }
+		.view { position:relative; width:100%; max-width:560px; height:58vh; overflow:hidden; border-radius:22px; }
 		.view video { width:100%; height:100%; object-fit:cover; }
-		.view::after { content:''; position:absolute; left:10%; right:10%; top:36%; height:28%; border:3px solid #5bbaee; border-radius:16px; box-shadow:0 0 0 100vmax rgba(0,0,0,.45); }
-		#scanMsg { color:#fff; text-align:center; margin:0; }
+		#frame { position:absolute; left:8%; right:8%; top:36%; height:28%; border:4px solid #fff; border-radius:16px; box-shadow:0 0 0 100vmax rgba(0,0,0,.45); transition:border-color .15s; }
+		#frame.bad { border-color:#ef4444; }
+		#frame.ok { border-color:#22c55e; background:rgba(34,197,94,.22); }
+		#scanMsg { color:#fff; text-align:center; margin:0; min-height:2.8em; font-weight:600; }
+		.tools { display:flex; gap:8px; }
+		.tools button { min-width:56px; padding:11px 14px; border:0; border-radius:999px; background:#1f2937; color:#fff; font:700 15px 'Inter var', system-ui, sans-serif; cursor:pointer; }
+		.tools button[aria-pressed="true"] { background:#fff; color:#11233a; }
 		#close { padding:14px 40px; border:0; border-radius:999px; background:#fff; color:#11233a; font:700 16px 'Inter var', system-ui, sans-serif; cursor:pointer; }
 		[hidden] { display:none !important; }
 	</style>
@@ -97,8 +102,17 @@
 	<button id="scan" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8v8M12 8v8M16 8v8"/></svg> Escanear código</button>
 
 	<div id="scanner" hidden>
-		<div class="view"><video id="video" muted playsinline></video></div>
-		<p id="scanMsg"></p>
+		<div class="view" id="view">
+			<video id="video" muted playsinline></video>
+			<div id="frame"></div>
+		</div>
+		<p id="scanMsg" role="status"></p>
+		<div class="tools">
+			<button type="button" data-zoom="1">1×</button>
+			<button type="button" data-zoom="2">2×</button>
+			<button type="button" data-zoom="3">3×</button>
+			<button type="button" id="torch" aria-pressed="false" hidden>Linterna</button>
+		</div>
 		<button id="close" type="button">Cerrar</button>
 	</div>
 
@@ -110,6 +124,7 @@
 		var SCOPE = @json(url('precios'));
 		var KEY = 'precios';
 		var LIMIT = 50;
+		var SHARP = 0.22; // por debajo de esto las orillas de las rayas se consideran borrosas
 
 		var $ = function (id) { return document.getElementById(id); };
 		var money = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
@@ -130,7 +145,7 @@
 		function status() {
 			var el = $('status');
 			if (!data) {
-				el.className = offline ? 'off' : '';
+				el.className = 'off';
 				el.textContent = offline ? 'Sin conexión y todavía no hay precios guardados en este teléfono.'
 					: $('login').hidden ? 'Descargando precios…' : 'Todavía no hay precios en este teléfono.';
 				return;
@@ -214,38 +229,175 @@
 		}
 
 		// ─── Escáner ─────────────────────────────────────────────
-		var controls = null, session = 0;
+		// Los códigos pequeños se ven borrosos al acercar demasiado el teléfono: con zoom se leen desde
+		// más lejos, donde la cámara sí enfoca. Solo se analiza lo que está dentro del recuadro.
+		var FORMATS = ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf'];
+		var video = $('video'), crop = document.createElement('canvas'), big = document.createElement('canvas');
+		var stream = null, session = 0, digital = 1, audio = null, zxing = null, detector = null;
+
+		if (window.BarcodeDetector) {
+			BarcodeDetector.getSupportedFormats().then(function (list) {
+				var formats = FORMATS.filter(function (f) { return list.indexOf(f) !== -1; });
+				if (formats.indexOf('ean_13') !== -1) detector = new BarcodeDetector({ formats: formats });
+			}).catch(function () {});
+		}
+
+		function hint(text, state) {
+			$('scanMsg').textContent = text;
+			$('frame').className = state || '';
+		}
+
+		// Copia a un lienzo la parte del video que se ve dentro del recuadro.
+		function grab() {
+			var view = $('view'), frame = $('frame');
+			var scale = Math.max(view.clientWidth / video.videoWidth, view.clientHeight / video.videoHeight) * digital;
+			var w = Math.round(frame.offsetWidth / scale), h = Math.round(frame.offsetHeight / scale);
+			var x = video.videoWidth / 2 + (frame.offsetLeft - view.clientWidth / 2) / scale;
+			var y = video.videoHeight / 2 + (frame.offsetTop - view.clientHeight / 2) / scale;
+			crop.width = w;
+			crop.height = h;
+			crop.getContext('2d', { willReadFrequently: true }).drawImage(video, x, y, w, h, 0, 0, w, h);
+		}
+
+		// Hay rayas pero sus orillas son suaves = código desenfocado.
+		function isBlurry() {
+			var w = crop.width, pixels = crop.getContext('2d').getImageData(0, 0, w, crop.height).data;
+			var blurry = 0;
+			[0.35, 0.5, 0.65].forEach(function (at) {
+				var row = Math.floor(crop.height * at) * w * 4, light = [], steps = [], i;
+				for (i = 0; i < w; i++) light.push(pixels[row + i * 4 + 1]);
+				var min = Math.min.apply(null, light), max = Math.max.apply(null, light), contrast = max - min;
+				if (contrast < 50) return;
+				var dark = light[0] < (min + max) / 2, changes = 0;
+				for (i = 1; i < w; i++) {
+					steps.push(Math.abs(light[i] - light[i - 1]));
+					if (dark ? light[i] > min + contrast * 0.6 : light[i] < min + contrast * 0.4) { dark = !dark; changes++; }
+				}
+				if (changes < 16) return;
+				steps.sort(function (a, b) { return b - a; });
+				var edge = steps.slice(0, changes).reduce(function (a, b) { return a + b; }, 0) / changes;
+				if (edge / contrast < SHARP) blurry++;
+			});
+			return blurry >= 2;
+		}
+
+		function decode() {
+			// Ampliar los recortes pequeños ayuda a leer las rayas delgadas.
+			var k = Math.max(1, Math.min(3, 900 / crop.width));
+			big.width = Math.round(crop.width * k);
+			big.height = Math.round(crop.height * k);
+			big.getContext('2d').drawImage(crop, 0, 0, big.width, big.height);
+
+			function withZxing() {
+				try {
+					zxing = zxing || new ZXingBrowser.BrowserMultiFormatReader(new Map([[3, true]])); // 3 = TRY_HARDER
+					return zxing.decodeFromCanvas(big).getText();
+				} catch (e) {
+					return null;
+				}
+			}
+			if (!detector) return Promise.resolve(withZxing());
+			return detector.detect(big).then(function (found) { return found.length ? found[0].rawValue : null; }, withZxing);
+		}
+
+		function beep() {
+			if (!audio) return;
+			var tone = audio.createOscillator();
+			tone.frequency.value = 1200;
+			tone.connect(audio.destination);
+			tone.start();
+			tone.stop(audio.currentTime + 0.12);
+		}
+
+		function loop(current, since, blurred) {
+			if (current !== session) return;
+			if (!video.videoWidth) return setTimeout(loop, 100, current, since, 0);
+			grab();
+			var soft = isBlurry();
+			decode().then(function (code) {
+				if (current !== session) return;
+				if (code) {
+					hint('✓ ' + code, 'ok');
+					beep();
+					if (navigator.vibrate) navigator.vibrate(80);
+					setTimeout(function () {
+						if (current !== session) return;
+						closeScanner();
+						$('q').value = code;
+						search();
+					}, 450);
+					return;
+				}
+				blurred = soft ? blurred + 1 : 0;
+				if (blurred >= 3) hint('Se ve borroso: aleja un poco el teléfono', 'bad');
+				else if (Date.now() - since > 5000) hint('No se lee: aléjalo, evita reflejos o cambia el zoom', 'bad');
+				else hint('Centra el código en el recuadro');
+				setTimeout(loop, 100, current, since, blurred);
+			});
+		}
+
+		function setZoom(zoom) {
+			var track = stream && stream.getVideoTracks()[0];
+			var range = track && track.getCapabilities && track.getCapabilities().zoom;
+			var real = range ? Math.min(range.max, Math.max(range.min, zoom)) : 1;
+			// Lo que no alcance el zoom de la cámara se completa ampliando la imagen.
+			function show(applied) {
+				digital = Math.max(1, zoom / applied);
+				video.style.transform = 'scale(' + digital + ')';
+			}
+			if (range) track.applyConstraints({ advanced: [{ zoom: real }] }).then(function () { show(real); }, function () { show(1); });
+			else show(1);
+			document.querySelectorAll('[data-zoom]').forEach(function (b) { b.setAttribute('aria-pressed', Number(b.dataset.zoom) === zoom); });
+			localStorage.setItem(KEY + '-zoom', zoom);
+		}
 
 		function closeScanner() {
 			session++;
-			if (controls) controls.stop();
-			controls = null;
+			if (stream) stream.getTracks().forEach(function (t) { t.stop(); });
+			stream = null;
+			video.srcObject = null;
 			$('scanner').hidden = true;
 		}
 
 		function openScanner() {
 			var current = ++session;
 			$('scanner').hidden = false;
-			$('scanMsg').textContent = 'Apunta al código de barras…';
+			$('torch').hidden = true;
+			$('torch').setAttribute('aria-pressed', 'false');
+			hint('Abriendo la cámara…');
 			if (!window.ZXingBrowser || !navigator.mediaDevices) {
-				$('scanMsg').textContent = 'Este navegador no permite usar la cámara.';
+				hint('Este navegador no permite usar la cámara.', 'bad');
 				return;
 			}
-			new ZXingBrowser.BrowserMultiFormatReader()
-				.decodeFromConstraints({ video: { facingMode: { ideal: 'environment' } }, audio: false }, $('video'), function (result) {
-					if (!result || current !== session) return;
-					$('q').value = result.getText();
-					if (navigator.vibrate) navigator.vibrate(80);
-					closeScanner();
-					search();
-				})
-				.then(function (c) {
-					if (current !== session) c.stop(); else controls = c;
+			// El sonido solo se permite si se prepara al tocar el botón.
+			var Audio = window.AudioContext || window.webkitAudioContext;
+			if (Audio) { audio = audio || new Audio(); audio.resume(); }
+
+			navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false })
+				.then(function (media) {
+					if (current !== session) return media.getTracks().forEach(function (t) { t.stop(); });
+					stream = media;
+					video.srcObject = media;
+					var track = media.getVideoTracks()[0];
+					var can = track.getCapabilities ? track.getCapabilities() : {};
+					if (can.focusMode && can.focusMode.indexOf('continuous') !== -1) track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(function () {});
+					$('torch').hidden = !can.torch;
+					setZoom(Number(localStorage.getItem(KEY + '-zoom')) || 2);
+					return video.play().then(function () { loop(current, Date.now(), 0); });
 				})
 				.catch(function () {
-					$('scanMsg').textContent = 'No se pudo abrir la cámara. Revisa el permiso en los ajustes.';
+					if (current === session) hint('No se pudo abrir la cámara. Revisa el permiso en los ajustes.', 'bad');
 				});
 		}
+
+		document.querySelectorAll('[data-zoom]').forEach(function (b) {
+			b.addEventListener('click', function () { setZoom(Number(b.dataset.zoom)); });
+		});
+		$('torch').addEventListener('click', function () {
+			var on = this.getAttribute('aria-pressed') !== 'true';
+			if (stream) stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: on }] }).catch(function () {});
+			this.setAttribute('aria-pressed', on);
+		});
 
 		// ─── Arranque ────────────────────────────────────────────
 		$('q').addEventListener('input', search);
