@@ -1,11 +1,13 @@
 // Guarda la pantalla de consulta de precios en el teléfono para que abra sin internet.
 // Los precios NO pasan por aquí: la página los guarda por su cuenta.
-const CACHE = 'precios-v1';
+const CACHE = 'precios-v2';
 const FILES = [
 	'precios',
 	'precios.webmanifest',
 	'vendor/zxing/zxing-browser.min.js',
 	'images/brand/icon-192.png',
+	'images/brand/isotipo.svg',
+	'vendor/fonts/inter/inter-latin.woff2',
 	'apple-touch-icon.png',
 ].map((path) => new URL(path, self.location).href);
 
