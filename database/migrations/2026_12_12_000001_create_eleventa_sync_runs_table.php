@@ -6,18 +6,13 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-	/**
-	 * Existencias que manda el punto de venta (Eleventa) y bitácora de sincronizaciones.
-	 * Columnas nuevas nulas/por defecto: el código anterior sigue funcionando sin cambios.
-	 */
+	/** Bitácora de lo que manda la PC del punto de venta. */
 	public function up(): void
 	{
-		Schema::table('products', function (Blueprint $table) {
-			$table->decimal('stock', 12, 3)->nullable()->after('price');
-			$table->decimal('stock_min', 12, 3)->nullable()->after('stock');
-			$table->smallInteger('tracks_stock')->default(0)->after('stock_min');
-			$table->timestamp('stock_synced_at')->nullable()->after('tracks_stock');
-		});
+		// En instalaciones anteriores ya la creó la migración "add_stock_to_products".
+		if (Schema::hasTable('eleventa_sync_runs')) {
+			return;
+		}
 
 		Schema::create('eleventa_sync_runs', function (Blueprint $table) {
 			$table->id();
@@ -40,8 +35,5 @@ return new class extends Migration
 	public function down(): void
 	{
 		Schema::dropIfExists('eleventa_sync_runs');
-		Schema::table('products', function (Blueprint $table) {
-			$table->dropColumn(['stock', 'stock_min', 'tracks_stock', 'stock_synced_at']);
-		});
 	}
 };

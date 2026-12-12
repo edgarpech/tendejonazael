@@ -27,7 +27,7 @@ class UsersSeeder extends Seeder
         // Create admin user
         User::create([
             'name' => 'Administrador',
-            'email' => 'admin@tendejonazael.com',
+            'email' => 'admin@tendejonazael.com.mx',
             'password' => Hash::make('admin123'),
             'role_id' => $adminRole->id_role,
             'is_active' => 1,
@@ -37,7 +37,7 @@ class UsersSeeder extends Seeder
         // Create worker user
         User::create([
             'name' => 'Trabajador Demo',
-            'email' => 'trabajador@tendejonazael.com',
+            'email' => 'worker@tendejonazael.com.mx',
             'password' => Hash::make('trabajador123'),
             'role_id' => $workerRole->id_role,
             'is_active' => 1,
@@ -46,7 +46,7 @@ class UsersSeeder extends Seeder
 
         echo "✓ Users seeded successfully!\n";
         echo "\nCredenciales de acceso:\n";
-        echo "Admin: admin@tendejonazael.com / admin123\n";
-        echo "Trabajador: trabajador@tendejonazael.com / trabajador123\n";
+        echo "Admin: admin@tendejonazael.com.mx / admin123\n";
+        echo "Trabajador: worker@tendejonazael.com.mx / trabajador123\n";
     }
 }
