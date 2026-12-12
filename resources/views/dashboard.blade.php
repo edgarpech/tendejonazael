@@ -13,7 +13,7 @@
     @php
         $lastSync = $inventory['last'];
         $minutes = $lastSync ? (int) $lastSync->received_at->diffInMinutes(now()) : null;
-        $fresh = $minutes !== null && $minutes <= $inventory['stale_minutes'];
+        $fresh = $minutes !== null && abs($minutes) <= $inventory['stale_minutes'];
     @endphp
     <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-3">

@@ -21,6 +21,7 @@ class EleventaSyncRun extends Model
 	/** Última vez que llegó algo bueno del punto de venta (incluye los latidos sin cambios). */
 	public static function lastOk(): ?self
 	{
-		return static::where('ok', true)->latest('received_at')->first();
+		// Por id (orden de llegada) y no por fecha: un cambio de zona horaria deja registros viejos "en el futuro".
+		return static::where('ok', true)->latest('id')->first();
 	}
 }
