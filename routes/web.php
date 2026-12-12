@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PriceCheckController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\CategoryController;
@@ -28,6 +29,13 @@ Route::middleware(\App\Http\Middleware\TrackPageView::class)->group(function () 
 });
 Route::post('/t', \App\Http\Controllers\TrackController::class)->middleware('throttle:120,1')->name('track');
 Route::get('/sitemap.xml', [HomeController::class, 'sitemap'])->name('sitemap');
+
+// Consulta de precios para el personal
+Route::get('/precios', [PriceCheckController::class, 'app'])->name('prices');
+Route::middleware('auth')->group(function () {
+    Route::get('/precios/datos', [PriceCheckController::class, 'data'])->name('prices.data');
+    Route::redirect('/precios/entrar', url('/precios'))->name('prices.login');
+});
 
 // Authentication routes
 Route::middleware('guest')->group(function () {

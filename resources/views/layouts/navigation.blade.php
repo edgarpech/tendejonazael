@@ -11,6 +11,10 @@
                        class="{{ request()->routeIs('dashboard') ? 'border-brand-500 text-gray-900 dark:text-white' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300' }} inline-flex items-center whitespace-nowrap px-2 pt-1 border-b-2 text-sm font-medium transition-colors">
                         Dashboard
                     </a>
+                    <a href="{{ route('prices') }}"
+                       class="border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300 inline-flex items-center whitespace-nowrap px-2 pt-1 border-b-2 text-sm font-medium transition-colors">
+                        Precios
+                    </a>
                     <a href="{{ route('admin.products.index') }}"
                        class="{{ request()->routeIs('admin.products.*') ? 'border-brand-500 text-gray-900 dark:text-white' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:border-gray-300' }} inline-flex items-center whitespace-nowrap px-2 pt-1 border-b-2 text-sm font-medium transition-colors">
                         Productos
@@ -115,6 +119,10 @@
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition {{ request()->routeIs('dashboard') ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
                     Dashboard
+                </a>
+                <a href="{{ route('prices') }}" class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    Consultar precios
                 </a>
                 <a href="{{ route('admin.products.index') }}" class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-medium transition {{ request()->routeIs('admin.products.*') ? 'text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-900/20' : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700' }}">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
