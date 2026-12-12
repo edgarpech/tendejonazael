@@ -8,11 +8,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
- * Modelo de Permiso.
- *
- * Define un permiso del sistema que puede asignarse a roles.
- * Cada permiso tiene un módulo y una acción asociada.
- *
  * @property int $id_permission
  * @property string $name
  * @property string $display_name
@@ -46,11 +41,6 @@ class Permission extends Model
         'deleted_at' => 'datetime',
     ];
 
-    /**
-     * Obtiene los roles que tienen este permiso.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Role>
-     */
     public function roles(): BelongsToMany
     {
         return $this->belongsToMany(Role::class, 'role_permission', 'permission_id', 'role_id')

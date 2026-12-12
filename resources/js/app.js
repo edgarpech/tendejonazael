@@ -11,7 +11,6 @@ window.copyText = async (text) => {
         try {
             return await navigator.clipboard.writeText(text);
         } catch {
-            // Permiso denegado: se intenta con el método clásico
         }
     }
 

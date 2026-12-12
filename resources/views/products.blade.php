@@ -10,7 +10,6 @@
 	<meta name="robots" content="index, follow">
 	<link rel="canonical" href="{{ url('/productos') }}">
 
-	<!-- Meta para redes sociales (Open Graph) -->
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/productos') }}">
 	<meta property="og:title" content="Productos y precios | Abarrotes en Chabihau, Yucatán">
@@ -19,7 +18,6 @@
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="es_MX">
 
-	<!-- Meta Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Productos y precios | Abarrotes en Chabihau, Yucatán">
 	<meta name="twitter:description" content="Catálogo completo de productos. Abarrotes, bebidas, snacks y más en Chabihau.">
@@ -51,16 +49,13 @@
 <body x-data="productCatalog()" class="antialiased bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
 	@include('partials.site-header')
 
-	<!-- Contenido principal -->
 	<main class="pt-20 md:pt-24 pb-8 md:pb-12">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-			<!-- Título de la página -->
 			<div class="mb-2 md:mb-8">
 				<h1 class="text-lg md:text-4xl font-bold text-gray-900 dark:text-white mb-0 md:mb-2">Catálogo de Productos</h1>
 				<p class="text-xs md:text-base text-gray-600 dark:text-gray-400">Explora todo nuestro catálogo de productos</p>
 			</div>
 
-			<!-- Texto editorial introductorio -->
 			<div class="hidden md:block bg-white dark:bg-gray-800 rounded-2xl shadow-md p-6 mb-8">
 				<p class="text-gray-700 dark:text-gray-300 leading-relaxed text-xs md:text-sm">
 					En <strong>Tendejón Azael</strong> encontrarás todo lo que necesitas para tus vacaciones en Chabihau y la costa norte de Yucatán. Nuestro catálogo incluye más de 1000 productos: desde los <strong>abarrotes básicos</strong> para armar tu despensa, hasta <strong>bebidas frías, snacks, hielo y agua purificada</strong> — esenciales para disfrutar un día de playa. También contamos con productos de <strong>limpieza, higiene personal, lácteos y dulces</strong> de las marcas que más te gustan. Usa los filtros para encontrar exactamente lo que buscas, o simplemente explora las categorías para descubrir nuestra variedad. Todos los precios que ves aquí son los mismos que manejamos en la tienda física, actualizados regularmente para tu comodidad.
@@ -68,14 +63,12 @@
 			</div>
 
 			<div class="flex flex-col lg:flex-row gap-8">
-				<!-- Barra lateral de filtros (escritorio) -->
 				<aside class="hidden lg:block w-64 flex-shrink-0">
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 sticky top-24">
 						<h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
 							<i class="fas fa-filter text-brand-700 dark:text-brand-400"></i> Filtros
 						</h3>
 						
-						<!-- Búsqueda -->
 						<div class="mb-6">
 							<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
 								<i class="fas fa-search mr-1"></i> Buscar
@@ -84,7 +77,6 @@
 								   class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-200 rounded-lg focus:ring-2 focus:ring-brand-500 focus:border-transparent">
 						</div>
 
-						<!-- Categorías -->
 						<div class="mb-6">
 							<h4 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">
 								<i class="fas fa-tags mr-1"></i> Categorías
@@ -114,7 +106,6 @@
 							</div>
 						</div>
 
-						<!-- Ordenar -->
 						<div class="mb-6">
 							<label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-2">
 								<i class="fas fa-sort mr-1"></i> Ordenar por
@@ -134,9 +125,7 @@
 
 				</aside>
 
-				<!-- Filtros móvil (siempre visibles, compactos) -->
 				<div class="lg:hidden space-y-1 mb-1">
-					<!-- Búsqueda + Ordenar -->
 					<div style="display:flex;gap:4px;align-items:center">
 						<div style="position:relative;flex:1">
 							<i class="fas fa-search text-gray-400" style="position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:9px;pointer-events:none"></i>
@@ -151,7 +140,6 @@
 							<option value="price_desc">Mayor $</option>
 						</select>
 					</div>
-					<!-- Categorías scroll horizontal -->
 					<div class="flex gap-1 overflow-x-auto -mx-4 px-4 pt-0.5 pb-2">
 						<button x-show="search !== '' || categoryId !== 0 || sort !== 'name'"
 								@click="search = ''; categoryId = 0; sort = 'name'; page = 1;"
@@ -173,9 +161,7 @@
 					</div>
 				</div>
 
-				<!-- Grid de productos -->
 				<div class="flex-1">
-					<!-- Contador de resultados -->
 					<div class="mb-1 lg:mb-4 text-[9px] lg:text-sm text-gray-500 dark:text-gray-400">
 						<span x-text="filtered().length"></span> producto(s) encontrado(s)
 					</div>
@@ -230,7 +216,6 @@
 						</template>
 					</div>
 
-					<!-- Sin resultados -->
 					<div x-show="filtered().length === 0" x-cloak class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-12 text-center">
 						<i class="fas fa-search text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
 						<h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">No se encontraron productos</h3>
@@ -240,7 +225,6 @@
 						</button>
 					</div>
 
-					<!-- Paginación -->
 					<div x-show="totalPages() > 1" class="mt-12 flex flex-wrap justify-center items-center gap-1.5">
 						<button @click="page = Math.max(1, page - 1)" :disabled="page === 1"
 								class="px-3 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 disabled:opacity-40 disabled:cursor-not-allowed transition text-sm">
@@ -275,7 +259,6 @@
 			</div>
 		</div>
 
-	<!-- Modal para ver imagen del producto en grande -->
 	<div x-show="viewerImage" x-cloak
 		 x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
 		 x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
@@ -289,7 +272,6 @@
 			 class="max-w-full max-h-[85vh] rounded-xl shadow-2xl object-contain cursor-default">
 	</div>
 
-	<!-- Modal de detalles del producto -->
 	<div x-show="detailProduct" x-cloak
 		 x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
 		 x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
@@ -350,7 +332,6 @@
 	</div>
 	</main>
 
-	<!-- Pie de página -->
 	@include('partials.footer')
 
 	{{--
@@ -429,18 +410,15 @@
 				return Math.max(1, Math.ceil(this.filtered().length / this.perPage));
 			},
 
-			// Genera los items del paginador con elipsis inteligentes
 			pageItems() {
 				var total = this.totalPages();
 				var cur = this.page;
-				var delta = 2; // páginas a cada lado de la actual
+				var delta = 2;
 				var items = [];
 				var pages = new Set();
 
-				// Siempre incluir primera y última
 				pages.add(1);
 				pages.add(total);
-				// Ventana alrededor de la página actual
 				for (var i = Math.max(2, cur - delta); i <= Math.min(total - 1, cur + delta); i++) {
 					pages.add(i);
 				}
@@ -479,9 +457,6 @@
 	}
 	</script>
 
-
-
-	<!-- Datos estructurados para SEO (JSON-LD) -->
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",
@@ -524,7 +499,6 @@
 	}
 	</script>
 
-	{{-- ItemList con productos reales para que los rastreadores entiendan el catálogo. --}}
 	<script type="application/ld+json">
 	{!! json_encode([
 		'@context' => 'https://schema.org',

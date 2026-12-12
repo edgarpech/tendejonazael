@@ -69,9 +69,6 @@ class TrackPageView
 		$this->recordDetails($request);
 	}
 
-	/**
-	 * Detalles anónimos de la visita: dispositivo, hora, origen, país y visitante único del día.
-	 */
 	private function recordDetails(Request $request): void
 	{
 		VisitStat::hit('device', Visitor::device($request));
@@ -81,7 +78,6 @@ class TrackPageView
 			VisitStat::hit('source', $source);
 		}
 
-		// Cloudflare (si se usa) manda el país; si no, simplemente no se registra.
 		$country = strtoupper((string) $request->header('CF-IPCountry', ''));
 		if (preg_match('/^[A-Z]{2}$/', $country) && $country !== 'XX') {
 			VisitStat::hit('country', $country);

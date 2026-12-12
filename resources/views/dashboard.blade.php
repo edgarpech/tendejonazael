@@ -9,7 +9,6 @@
         <p class="mt-2 text-gray-600 dark:text-gray-400">Bienvenido de vuelta, {{ auth()->user()->name }}</p>
     </div>
 
-    <!-- Punto de venta -->
     @php
         $lastSync = $inventory['last'];
         $minutes = $lastSync ? (int) $lastSync->received_at->diffInMinutes(now()) : null;
@@ -36,7 +35,6 @@
         </div>
     </div>
 
-    <!-- Stats Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
         <a href="{{ route('admin.products.index') }}" class="bg-white dark:bg-gray-800 shadow-lg rounded-xl p-6 hover:shadow-xl transition-shadow">
             <div class="flex items-center">
@@ -103,7 +101,6 @@
 
     @include('dashboard.visits')
 
-    <!-- Recent Products -->
     @if($recent_products->count() > 0)
     <div class="bg-white dark:bg-gray-800 shadow-lg rounded-xl overflow-hidden">
         <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">

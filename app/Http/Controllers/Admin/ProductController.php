@@ -11,21 +11,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-/**
- * Controlador de administración de productos.
- *
- * CRUD completo de productos con soporte para carga y optimización de imágenes.
- */
 class ProductController extends Controller
 {
     use OptimizesImages;
 
-    /**
-     * Lista todos los productos con su categoría y marca.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\View\View|\Illuminate\Http\JsonResponse
-     */
     public function index(Request $request)
     {
         $products = Product::with(['category', 'brand'])
@@ -42,12 +31,6 @@ class ProductController extends Controller
         return view('admin.products.index', compact('products', 'categories', 'brands'));
     }
 
-    /**
-     * Crea un nuevo producto. Genera SKU aleatorio si no se proporciona.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -83,13 +66,6 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Producto creado exitosamente');
     }
 
-    /**
-     * Actualiza un producto existente. Reemplaza la imagen si se sube una nueva.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @param \App\Models\Product $product
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
-     */
     public function update(Request $request, Product $product)
     {
         $validated = $request->validate([
@@ -124,12 +100,6 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Producto actualizado exitosamente');
     }
 
-    /**
-     * Elimina un producto y su imagen asociada (soft delete).
-     *
-     * @param \App\Models\Product $product
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
-     */
     public function destroy(Product $product)
     {
         if ($product->main_image_url) {
@@ -145,23 +115,11 @@ class ProductController extends Controller
         return redirect()->route('admin.products.index')->with('success', 'Producto eliminado exitosamente');
     }
 
-    /**
-     * Vista rápida para escanear un código de barras o ingresar SKU
-     * y subir/actualizar la imagen del producto en pocos pasos.
-     *
-     * @return \Illuminate\View\View
-     */
     public function quickPhoto()
     {
         return view('admin.products.quick-photo');
     }
 
-    /**
-     * Busca un producto por SKU exacto. Devuelve datos básicos en JSON.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function findBySku(Request $request)
     {
         $request->validate(['sku' => 'required|string|max:100']);
@@ -190,13 +148,6 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Actualiza únicamente la imagen principal de un producto. Optimiza a WebP.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @param \App\Models\Product $product
-     * @return \Illuminate\Http\JsonResponse
-     */
     public function updateImage(Request $request, Product $product)
     {
         $request->validate([
@@ -220,12 +171,6 @@ class ProductController extends Controller
         ]);
     }
 
-    /**
-     * Elimina solo la imagen principal de un producto.
-     *
-     * @param \App\Models\Product $product
-     * @return \Illuminate\Http\JsonResponse|\Illuminate\Http\RedirectResponse
-     */
     public function destroyImage(Product $product)
     {
         if ($product->main_image_url) {

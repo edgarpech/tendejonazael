@@ -23,7 +23,6 @@ use Illuminate\Support\Str;
  */
 class EleventaImporter
 {
-	/** Departamentos que no se publican ("Productos Comunes"). */
 	private const SKIP_DEPT_IDS = [2, 5];
 	private const SKIP_DEPT_NAMES = ['Eliminado', 'Sin Departamento'];
 
@@ -58,8 +57,6 @@ class EleventaImporter
 	 * - departments / providers: lista COMPLETA (lo que falte en Eleventa se elimina del sitio).
 	 * - products: filas nuevas o modificadas. Las eliminadas/no publicables dan de baja el producto.
 	 * - removed: códigos (SKU) de productos que ya no existen en Eleventa.
-	 *
-	 * @return array{categories:int,brands:int,synced:int,created:int,updated:int,skipped:int,removed:int}
 	 */
 	public function apply(array $payload): array
 	{
@@ -98,12 +95,6 @@ class EleventaImporter
 		return $stats;
 	}
 
-	/**
-	 * Da de baja los productos de Eleventa que NO están en la lista completa de códigos.
-	 * Se usa tras reenviar todo el catálogo para limpiar lo que ya no existe.
-	 *
-	 * @param  string[]  $allCodes  Códigos (SKU) de todos los productos que existen en Eleventa.
-	 */
 	public function sweep(array $allCodes): int
 	{
 		$allCodes = array_values(array_unique(array_filter(array_map('strval', $allCodes))));
@@ -123,8 +114,6 @@ class EleventaImporter
 
 		return $this->softDelete($orphans, fn ($q) => $q->whereNotIn('sku', $allCodes));
 	}
-
-	// ─── Categorías ────────────────────────────────────────────────────────
 
 	private function isPublishableDepartment(array $d): bool
 	{
@@ -205,8 +194,6 @@ class EleventaImporter
 		$this->line("  {$count} categories removed.");
 	}
 
-	// ─── Marcas (proveedores) ──────────────────────────────────────────────
-
 	private function syncBrands(array $providers): int
 	{
 		$existing = DB::table('brands')->whereNotNull('eleventa_id')->pluck('slug', 'eleventa_id')->toArray();
@@ -264,11 +251,6 @@ class EleventaImporter
 		$this->line("  {$count} brands removed.");
 	}
 
-	// ─── Productos ─────────────────────────────────────────────────────────
-
-	/**
-	 * @return array{0:int,1:int,2:int,3:string[],4:int} creados, actualizados, omitidos, SKUs que deben darse de baja y procesados
-	 */
 	private function syncProducts(array $products): array
 	{
 		$categoryMap = DB::table('categories')->whereNotNull('eleventa_id')->pluck('id_category', 'eleventa_id');
@@ -295,7 +277,6 @@ class EleventaImporter
 			$deptId = (int) ($p['dept'] ?? 0);
 			$categoryId = $categoryMap[$deptId] ?? null;
 
-			// Eliminado en Eleventa, sin departamento, departamento no publicable o sin categoría en el sitio.
 			if (! empty($p['eliminado']) || $deptId === 0 || in_array($deptId, self::SKIP_DEPT_IDS, true) || $categoryId === null) {
 				$skipped++;
 				$ineligible[] = $codigo;
@@ -353,11 +334,6 @@ class EleventaImporter
 		return [count($insert), count($update), $skipped, $ineligible, $synced];
 	}
 
-	/**
-	 * Da de baja (soft delete) productos de Eleventa por SKU.
-	 *
-	 * @param  string[]  $skus
-	 */
 	private function softDeleteBySkus(array $skus): int
 	{
 		$total = 0;
@@ -378,10 +354,6 @@ class EleventaImporter
 		return $total;
 	}
 
-	/**
-	 * @param  \Illuminate\Support\Collection  $rows  Productos a dar de baja (sku, main_image_url).
-	 * @param  callable  $scope  Aplica el mismo filtro de SKU al query de actualización.
-	 */
 	private function softDelete($rows, callable $scope): int
 	{
 		$count = $rows->count();
@@ -402,8 +374,6 @@ class EleventaImporter
 
 		return $count;
 	}
-
-	// ─── Utilidades ────────────────────────────────────────────────────────
 
 	private function slug(string $name, array &$used): string
 	{

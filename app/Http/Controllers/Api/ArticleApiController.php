@@ -10,12 +10,8 @@ use Illuminate\Support\Str;
 
 class ArticleApiController extends Controller
 {
-	/** Categorías válidas (las mismas del formulario del panel). */
 	public const CATEGORIES = ['guias', 'recomendaciones', 'chabihau', 'comunidad', 'gastronomia', 'turismo', 'cultura', 'naturaleza', 'consejos', 'historia', 'general'];
 
-	/**
-	 * Lista artículos (para que la automatización no repita temas).
-	 */
 	public function index(Request $request): JsonResponse
 	{
 		$status = $request->query('status', 'all');
@@ -41,11 +37,6 @@ class ArticleApiController extends Controller
 		return response()->json(['categories' => self::CATEGORIES, 'data' => $items]);
 	}
 
-	/**
-	 * Crea un artículo siempre como BORRADOR (no publicado). Una persona lo revisa y publica desde el panel.
-	 * El contenido HTML se limpia con el mismo purificador del panel; la traducción al inglés
-	 * la genera después `content:translate`.
-	 */
 	public function store(Request $request): JsonResponse
 	{
 		$data = $request->validate([

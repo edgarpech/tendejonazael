@@ -1,11 +1,9 @@
-/* DataTables dark mode — table body/headers */
 .dark table.dataTable { border-color: #31445a; }
 .dark table.dataTable thead th { border-bottom-color: #475c70; }
 .dark table.dataTable tbody td { background: #11233a; border-bottom-color: #31445a; }
 .dark table.dataTable tbody tr:hover td { background: #1c3048; }
 .dark table.dataTable tbody tr.even td { background: #0d1321; }
 
-/* Dark mode expanded child rows */
 .dark table.dataTable > tbody > tr.child { background: #11233a; }
 .dark table.dataTable > tbody > tr.child td { background: #11233a; }
 .dark table.dataTable > tbody > tr.child ul.dtr-details li { color: #b8c9d8; border-bottom-color: #31445a; }
@@ -13,10 +11,8 @@
 
 /* Dark dtr-control arrow — only override via vendor responsive CSS (html.dark selectors) */
 
-/* Hide search label — use placeholder instead */
 .dt-container .dt-search label { display: none; }
 
-/* DataTables controls sizing */
 .dt-container { font-size: 0.8rem; }
 .dt-container .dt-search input { padding: 7px 14px; border-radius: 0.5rem; font-size: 0.875rem; min-width: 200px; }
 .dt-container .dt-length select { padding: 4px 6px; border-radius: 0.375rem; font-size: 0.8rem; }
@@ -26,10 +22,8 @@
 .dt-container .dt-info { font-size: 0.75rem; color: #62798f; }
 .dt-container .dt-layout-row { align-items: center; gap: 0.5rem; }
 
-/* Product/brand thumbnail in table */
 .dt-thumb { width: 36px; height: 36px; border-radius: 0.5rem; object-fit: cover; image-rendering: auto; }
 
-/* Responsive expanded child rows */
 table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control { vertical-align: middle; }
 table.dataTable.dtr-inline.collapsed > tbody > tr > td.dtr-control::before { top: 50%; }
 table.dataTable > tbody > tr.child ul.dtr-details { width: 100%; }
@@ -38,7 +32,6 @@ table.dataTable > tbody > tr.child ul.dtr-details li .dtr-title { font-weight: 6
 table.dataTable > tbody > tr.child ul.dtr-details li .dtr-data { flex: 1; }
 table.dataTable > tbody > tr.child ul.dtr-details li .dtr-data img { display: inline-block; vertical-align: middle; max-width: 60px; height: auto; border-radius: 0.375rem; }
 
-/* Compact badges inside expanded child rows */
 table.dataTable > tbody > tr.child ul.dtr-details li .dtr-data span.rounded-full {
     display: inline-block;
     padding: 1px 6px;
@@ -46,7 +39,6 @@ table.dataTable > tbody > tr.child ul.dtr-details li .dtr-data span.rounded-full
     line-height: 1.2;
 }
 
-/* Mobile */
 @media (max-width: 767px) {
     table.dataTable tbody td, table.dataTable thead th { padding: 5px 6px; font-size: 0.75rem; }
     .dt-container .dt-search input { font-size: 0.8rem; padding: 6px 10px; width: 100%; min-width: unset; }
@@ -56,10 +48,8 @@ table.dataTable > tbody > tr.child ul.dtr-details li .dtr-data span.rounded-full
     .dt-container .dt-info { font-size: 0.7rem; }
     table.dataTable > tbody > tr.child ul.dtr-details li { font-size: 0.75rem; }
 
-    /* Top row: search full width */
     .dt-container .dt-layout-row:first-child { flex-wrap: wrap; }
     .dt-container .dt-layout-row:first-child .dt-search { width: 100%; }
 
-    /* Bottom row wraps */
     .dt-container .dt-layout-row:last-child { flex-wrap: wrap; gap: 0.5rem; }
 }

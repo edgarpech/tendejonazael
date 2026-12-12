@@ -8,13 +8,6 @@ use Illuminate\Support\Facades\DB;
 use PDO;
 use Throwable;
 
-/**
- * Comando de sincronización con Eleventa POS.
- *
- * Lee la base Firebird del punto de venta (una copia de pdvdata.fdb) y aplica categorías, marcas,
- * productos y existencias con EleventaImporter, la misma lógica que usa la API que recibe los
- * cambios desde la PC del punto de venta. Soporta modo dry-run para previsualizar cambios.
- */
 class EleventaSync extends Command
 {
     protected $signature = 'eleventa:sync
@@ -24,11 +17,6 @@ class EleventaSync extends Command
 
     private PDO $firebird;
 
-    /**
-     * Ejecuta la sincronización completa: conecta a Firebird, importa y limpia lo que ya no existe.
-     *
-     * @return int Código de salida (SUCCESS o FAILURE).
-     */
     public function handle(): int
     {
         $dryRun = (bool) $this->option('dry-run');
@@ -84,9 +72,6 @@ class EleventaSync extends Command
         return self::SUCCESS;
     }
 
-    /**
-     * Lee departamentos, proveedores, productos y existencias de Firebird en el formato del importador.
-     */
     private function readEleventa(): array
     {
         $q = fn (string $sql) => $this->firebird->query($sql)->fetchAll(PDO::FETCH_OBJ);
@@ -127,9 +112,6 @@ class EleventaSync extends Command
         return compact('departments', 'providers', 'products');
     }
 
-    /**
-     * Convierte una cadena de Windows-1252 a UTF-8.
-     */
     private function utf8(?string $str): string
     {
         return $str === null ? '' : mb_convert_encoding(trim($str), 'UTF-8', 'Windows-1252');

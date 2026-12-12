@@ -18,7 +18,6 @@
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="es_MX">
 
-	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Sobre Nosotros | Tendejón Azael">
 	<meta name="twitter:description" content="Conoce la historia de Tendejón Azael, tienda de abarrotes en Chabihau desde 2005.">
@@ -32,7 +31,6 @@
 	</script>
 	<style>
 	</style>
-	<!-- Datos estructurados LocalBusiness -->
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",
@@ -70,13 +68,11 @@
 	<main class="pt-24 pb-12">
 		<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-			<!-- Encabezado -->
 			<div class="text-center mb-12">
 				<h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Sobre Nosotros</h1>
 				<p class="text-lg text-gray-600 dark:text-gray-400">Más que una tienda, somos parte de la comunidad de Chabihau</p>
 			</div>
 
-			<!-- Historia -->
 			<section class="mb-12">
 				<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8 md:p-10">
 					<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-3">
@@ -96,7 +92,6 @@
 				</div>
 			</section>
 
-			<!-- Misión y valores -->
 			<section class="mb-12">
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 					<div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-8">
@@ -118,7 +113,6 @@
 				</div>
 			</section>
 
-			<!-- Por qué elegirnos -->
 			<section class="mb-12">
 				<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">¿Por qué elegirnos?</h2>
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -153,7 +147,6 @@
 				</div>
 			</section>
 
-			<!-- Comunidad -->
 			<section class="mb-12">
 				<div class="bg-gradient-to-r from-brand-600 to-accent-700 rounded-2xl shadow-lg p-8 md:p-10 text-white">
 					<h2 class="text-2xl font-bold mb-4 flex items-center gap-3">

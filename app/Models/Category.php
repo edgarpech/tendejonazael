@@ -10,11 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
- * Modelo de Categoría.
- *
- * Agrupa los productos del catálogo por tipo.
- * Soporta soft deletes y generación automática de slug.
- *
  * @property int $id_category
  * @property string $name
  * @property string $slug
@@ -30,7 +25,6 @@ class Category extends Model
 {
     use HasFactory, SoftDeletes, HasEnglishVersion;
 
-    /** Campos con versión en inglés (columna {campo}_en). */
     protected array $translatable = ['name'];
 
     protected $primaryKey = 'id_category';
@@ -52,32 +46,16 @@ class Category extends Model
         'deleted_at' => 'datetime',
     ];
 
-    /**
-     * Obtiene los productos de esta categoría.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Product>
-     */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'category_id', 'id_category');
     }
 
-    /**
-     * Obtiene solo los productos activos de esta categoría.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Product>
-     */
     public function activeProducts(): HasMany
     {
         return $this->products()->where('is_active', 1);
     }
 
-    /**
-     * Mutador: al asignar el nombre, genera el slug automáticamente si no existe.
-     *
-     * @param string $value
-     * @return void
-     */
     public function setNameAttribute($value): void
     {
         $this->attributes['name'] = $value;
@@ -86,23 +64,11 @@ class Category extends Model
         }
     }
 
-    /**
-     * Scope: filtra solo categorías activas.
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
     public function scopeActive($query)
     {
         return $query->where('is_active', 1);
     }
 
-    /**
-     * Scope: ordena por sort_order y luego por nombre.
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
     public function scopeOrdered($query)
     {
         return $query->orderBy('sort_order')->orderBy('name');

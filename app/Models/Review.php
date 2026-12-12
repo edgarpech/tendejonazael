@@ -9,7 +9,6 @@ class Review extends Model
 {
     use HasEnglishVersion;
 
-    /** Campos con versión en inglés (columna {campo}_en). */
     protected array $translatable = ['comment'];
 
     protected $primaryKey = 'id_review';

@@ -19,7 +19,6 @@
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="{{ $en ? 'en_US' : 'es_MX' }}">
 
-	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Chabihau, playa y puerto: guías y consejos | Tendejón Azael">
 	<meta name="twitter:description" content="Artículos sobre Chabihau: guías de viaje, recomendaciones y recetas.">
@@ -40,7 +39,6 @@
 
 	<main class="pt-24 pb-12">
 		<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-			<!-- Encabezado del blog -->
 			<div class="mb-10 text-center">
 				<h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">Blog de Tendejón Azael</h1>
 				<p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Guías de viaje, recomendaciones, recetas y todo lo que necesitas saber sobre Chabihau y la costa norte de Yucatán.</p>
@@ -52,7 +50,6 @@
 					<p class="text-gray-500 dark:text-gray-400">Próximamente publicaremos artículos. ¡Vuelve pronto!</p>
 				</div>
 			@else
-				<!-- Artículos destacados -->
 				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
 					@foreach($articles as $article)
 						<article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col">
@@ -82,10 +79,8 @@
 					@endforeach
 				</div>
 
-
 			@endif
 
-			{{-- Sección afiliados: Hoteles cerca de Chabihau (Awin / Booking.com) --}}
 			<div class="mt-16 mb-4">
 				<div class="rounded-2xl overflow-hidden border border-brand-100 dark:border-brand-900 bg-gradient-to-br from-brand-50 to-brand-50 dark:from-gray-800 dark:to-gray-900 shadow-lg">
 					<div class="flex flex-col md:flex-row items-center gap-6 p-6 md:p-8">
@@ -119,7 +114,6 @@
 
 	@include('partials.footer')
 
-	{{-- JSON-LD: Blog + ItemList con artículos para SEO --}}
 	<script type="application/ld+json">
 	{!! json_encode([
 		'@context' => 'https://schema.org',

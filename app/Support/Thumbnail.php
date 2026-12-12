@@ -5,15 +5,8 @@ namespace App\Support;
 use Illuminate\Support\Facades\Storage;
 use Throwable;
 
-/**
- * Miniaturas WebP de las imágenes del disco 'public'.
- *
- * La miniatura de "products/abc.webp" se guarda en "products/thumbs/abc.webp".
- * El original no se modifica.
- */
 class Thumbnail
 {
-    /** Tamaño máximo [ancho, alto] por carpeta: suficiente para pantallas de alta densidad. */
     private const SIZES = [
         'products' => [480, 480],
         'brands' => [240, 140],
@@ -26,7 +19,6 @@ class Thumbnail
         return dirname($path) . '/thumbs/' . pathinfo($path, PATHINFO_FILENAME) . '.webp';
     }
 
-    /** URL de la miniatura; si no existe, la de la imagen original. */
     public static function url(?string $path): ?string
     {
         if (! $path) {

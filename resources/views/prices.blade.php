@@ -247,7 +247,6 @@
 			$('frame').className = state || '';
 		}
 
-		// Copia a un lienzo la parte del video que se ve dentro del recuadro.
 		function grab() {
 			var view = $('view'), frame = $('frame');
 			var scale = Math.max(view.clientWidth / video.videoWidth, view.clientHeight / video.videoHeight) * digital;
@@ -399,7 +398,6 @@
 			this.setAttribute('aria-pressed', on);
 		});
 
-		// ─── Arranque ────────────────────────────────────────────
 		$('q').addEventListener('input', search);
 		$('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { search(); this.select(); } });
 		$('q').addEventListener('focus', function () { this.select(); });

@@ -34,7 +34,6 @@
 
 <x-cookie-banner />
 
-{{-- Eventos anónimos (clics en WhatsApp/mapa/teléfono, búsquedas, producto visto). Solo cuentas, sin datos personales. --}}
 <script>
 	window.track = function (t, v) {
 		try {
@@ -46,7 +45,7 @@
 		var a = e.target.closest && e.target.closest('a[href]');
 		if (!a) return;
 		var h = a.getAttribute('href') || '';
-		if (h.indexOf('wa.me/?text') !== -1) return;   // compartir artículo, no es contacto
+		if (h.indexOf('wa.me/?text') !== -1) return;
 		if (h.indexOf('wa.me') !== -1) track('event', h.indexOf('disponible') !== -1 ? 'whatsapp_producto' : 'whatsapp');
 		else if (h.indexOf('tel:') === 0) track('event', 'telefono');
 		else if (h.indexOf('google.com/maps') !== -1) track('event', 'mapa');

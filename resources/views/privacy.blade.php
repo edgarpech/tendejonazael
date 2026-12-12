@@ -19,7 +19,6 @@
     <meta property="og:site_name" content="Tendejón Azael">
     <meta property="og:locale" content="es_MX">
 
-    <!-- Meta Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Aviso de Privacidad | Tendejón Azael">
     <meta name="twitter:description" content="Aviso de privacidad y política de cookies de Tendejón Azael, Chabihau.">
@@ -40,7 +39,6 @@
 
     @include('partials.site-header')
 
-    <!-- Content -->
     <main class="pt-24 pb-12">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <h1 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">Aviso de Privacidad</h1>
@@ -48,7 +46,6 @@
 
             <div class="space-y-8 text-sm md:text-base leading-relaxed">
 
-                <!-- Responsable -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">1. Responsable de los datos</h2>
                     <p class="text-gray-700 dark:text-gray-300">
@@ -56,7 +53,6 @@
                     </p>
                 </section>
 
-                <!-- Datos que se recopilan -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">2. Datos que recopilamos</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">
@@ -68,7 +64,6 @@
                     </ul>
                 </section>
 
-                <!-- Finalidad -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">3. Finalidad del tratamiento</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Los datos recopilados se utilizan para:</p>
@@ -78,7 +73,6 @@
                     </ul>
                 </section>
 
-                <!-- Cookies -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">4. Política de Cookies</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Este sitio utiliza los siguientes tipos de cookies:</p>
@@ -112,7 +106,6 @@
                     </p>
                 </section>
 
-                <!-- Terceros -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">5. Servicios de terceros</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">Este sitio utiliza los siguientes servicios de terceros que pueden recopilar información:</p>
@@ -122,7 +115,6 @@
                     </ul>
                 </section>
 
-                <!-- Derechos ARCO -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">6. Derechos ARCO</h2>
                     <p class="text-gray-700 dark:text-gray-300 mb-3">
@@ -139,7 +131,6 @@
                     </p>
                 </section>
 
-                <!-- Cambios -->
                 <section>
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">7. Cambios al aviso de privacidad</h2>
                     <p class="text-gray-700 dark:text-gray-300">
@@ -147,7 +138,6 @@
                     </p>
                 </section>
 
-                <!-- Consentimiento -->
                 <section class="bg-brand-50 dark:bg-brand-900/20 rounded-xl p-6 md:p-8 border border-brand-200 dark:border-brand-800">
                     <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-2">8. Consentimiento</h2>
                     <p class="text-gray-700 dark:text-gray-300">
@@ -160,7 +150,6 @@
     </main>
 
     @include('partials.footer')
-
 
 </body>
 </html>

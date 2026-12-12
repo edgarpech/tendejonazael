@@ -15,7 +15,7 @@ return new class extends Migration
 		Schema::create('visit_stats', function (Blueprint $table) {
 			$table->id();
 			$table->date('visited_on');
-			$table->string('dimension', 30);   // source, device, hour, country, visitors, search, event, product
+			$table->string('dimension', 30);
 			$table->string('value', 120);
 			$table->unsignedBigInteger('total')->default(0);
 

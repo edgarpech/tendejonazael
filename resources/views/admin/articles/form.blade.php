@@ -26,7 +26,6 @@
         @endif
 
         <div class="space-y-6">
-            {{-- Título y Categoría --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div class="md:col-span-2">
@@ -64,7 +63,6 @@
                 </div>
             </div>
 
-            {{-- Extracto --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Extracto * <span class="font-normal text-gray-400">(máx. 300 caracteres)</span></label>
                 <textarea name="excerpt" id="fExcerpt" class="fi" rows="2" maxlength="300" placeholder="Breve descripción del artículo para el listado y SEO" required>{{ old('excerpt', $article->excerpt ?? '') }}</textarea>
@@ -74,7 +72,6 @@
                 @enderror
             </div>
 
-            {{-- Imagen destacada --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Imagen destacada</label>
                 @if(isset($article) && $article->image)
@@ -93,7 +90,6 @@
                 @enderror
             </div>
 
-            {{-- Contenido con TinyMCE --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Contenido *</label>
                 <textarea name="content" id="editor">{{ old('content', $article->content ?? '') }}</textarea>
@@ -102,7 +98,6 @@
                 @enderror
             </div>
 
-            {{-- Versión en inglés (opcional) --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 space-y-4">
                 <div>
                     <h2 class="text-base font-semibold text-gray-900 dark:text-white">Versión en inglés <span class="font-normal text-gray-400">(opcional)</span></h2>
@@ -131,7 +126,6 @@
                 </div>
             </div>
 
-            {{-- Publicación y acciones --}}
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div class="flex items-center gap-6">
@@ -183,13 +177,11 @@
 <script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js" referrerpolicy="origin"></script>
 <script>
 $(function() {
-    // Excerpt counter
     var $excerpt = $('#fExcerpt');
     function updateCount() { $('#excerptCount').text($excerpt.val().length); }
     $excerpt.on('input', updateCount);
     updateCount();
 
-    // Delete image
     $('#btnDeleteImage').on('click', function() {
         confirmAction('¿Eliminar la imagen destacada?').then(function(r) {
             if (r.isConfirmed) {
@@ -206,7 +198,6 @@ $(function() {
         });
     });
 
-    // TinyMCE
     function initTinyMCE() {
         var isDark = document.documentElement.classList.contains('dark');
         tinymce.init({
@@ -246,7 +237,6 @@ $(function() {
 
     initTinyMCE();
 
-    // Re-init TinyMCE when dark mode toggles
     var observer = new MutationObserver(function(mutations) {
         mutations.forEach(function(m) {
             if (m.attributeName === 'class') {
@@ -258,7 +248,6 @@ $(function() {
     });
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
-    // Ensure TinyMCE content is saved before form submit
     $('#articleForm').on('submit', function() {
         tinymce.triggerSave();
     });

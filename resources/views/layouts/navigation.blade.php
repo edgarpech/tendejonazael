@@ -55,7 +55,6 @@
             </div>
 
             <div class="flex items-center space-x-3 flex-shrink-0">
-                <!-- Dark mode toggle -->
                 <button @click="toggleDark()" class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors" title="Cambiar tema">
                     <svg x-show="!darkMode" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -65,7 +64,6 @@
                     </svg>
                 </button>
 
-                <!-- User dropdown -->
                 <div class="relative hidden lg:block">
                     <button @click="userMenu = !userMenu" class="flex items-center space-x-2 text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
                         <div class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-xs font-bold">
@@ -89,7 +87,6 @@
                     </div>
                 </div>
 
-                <!-- Mobile hamburger -->
                 <button @click="open = !open" class="lg:hidden p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
                     <div class="hamburger" :class="open && 'open'">
                         <span></span>
@@ -101,7 +98,6 @@
         </div>
     </div>
 
-    <!-- Mobile menu overlay -->
     <div x-show="open" x-cloak
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
          x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
@@ -109,7 +105,6 @@
          class="lg:hidden fixed inset-0 bg-black/50 z-40">
     </div>
 
-    <!-- Mobile menu slide-in -->
     <div x-show="open" x-cloak
          x-transition:enter="transition ease-out duration-200" x-transition:enter-start="transform translate-x-full" x-transition:enter-end="transform translate-x-0"
          x-transition:leave="transition ease-in duration-150" x-transition:leave-start="transform translate-x-0" x-transition:leave-end="transform translate-x-full"

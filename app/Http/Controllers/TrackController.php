@@ -7,10 +7,6 @@ use App\Support\Visitor;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
-/**
- * Recibe eventos anónimos del navegador (búsquedas, clics en WhatsApp, producto visto...).
- * Solo cuenta visitas reales: ignora bots y al equipo con sesión iniciada.
- */
 class TrackController extends Controller
 {
 	private const EVENTS = ['whatsapp', 'whatsapp_producto', 'mapa', 'telefono', 'facebook', 'instagram'];

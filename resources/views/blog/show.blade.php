@@ -24,7 +24,6 @@
 	<meta property="og:locale" content="{{ $en ? 'en_US' : 'es_MX' }}">
 	<meta property="article:published_time" content="{{ $article->published_at->toIso8601String() }}">
 
-	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="{{ $article->tr('title') }}">
 	<meta name="twitter:description" content="{{ \Illuminate\Support\Str::limit($article->tr('excerpt'), 155) }}">
@@ -42,7 +41,6 @@
 	</script>
 	<style>
 	</style>
-	<!-- Datos estructurados Article -->
 	<script type="application/ld+json">
 	{!! json_encode([
 		'@context' => 'https://schema.org',
@@ -69,7 +67,6 @@
 
 	<main class="pt-24 pb-12">
 		<article class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-			<!-- Breadcrumb -->
 			<nav class="mb-6 text-sm text-gray-500 dark:text-gray-400">
 				<a href="/" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Inicio</a>
 				<span class="mx-2">/</span>
@@ -78,7 +75,6 @@
 				<span class="text-gray-700 dark:text-gray-300">{{ $article->tr('title') }}</span>
 			</nav>
 
-			<!-- Encabezado del artículo -->
 			<header class="mb-8">
 				<div class="flex items-center gap-3 mb-4">
 					<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-100 dark:bg-accent-900 text-accent-700 dark:text-accent-200 capitalize">{{ $article->category }}</span>
@@ -91,7 +87,6 @@
 				<img src="{{ asset($article->image) }}" alt="{{ $article->tr('title') }}" class="w-full rounded-2xl mb-8 shadow-lg" loading="lazy">
 			@endif
 
-			<!-- Contenido del artículo -->
 			<div class="prose prose-lg dark:prose-invert max-w-none
 				prose-headings:text-gray-900 dark:prose-headings:text-white
 				prose-p:text-gray-700 dark:prose-p:text-gray-300
@@ -103,7 +98,6 @@
 				{!! $article->tr('content') !!}
 			</div>
 
-			<!-- Compartir -->
 			<div class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-700">
 				<p class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Comparte este artículo:</p>
 				<div class="flex items-center gap-3" x-data="{ copied: false }">
@@ -123,7 +117,6 @@
 
 		</article>
 
-		<!-- Artículos relacionados -->
 		@if($related->isNotEmpty())
 			<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mt-16">
 				<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Artículos relacionados</h2>
@@ -155,7 +148,6 @@
 
 	@include('partials.footer')
 
-	{{-- JSON-LD: BreadcrumbList del artículo --}}
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",

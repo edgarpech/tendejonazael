@@ -22,7 +22,6 @@ return new class extends Migration
             $table->text('description_en')->nullable();
             $table->decimal('cost_price', 10, 2)->nullable();
             $table->decimal('price', 10, 2)->nullable();
-            // Existencias que manda el punto de venta (Eleventa)
             $table->decimal('stock', 12, 3)->nullable();
             $table->decimal('stock_min', 12, 3)->nullable();
             $table->smallInteger('tracks_stock')->default(0);

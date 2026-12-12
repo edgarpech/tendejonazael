@@ -5,16 +5,10 @@ namespace App\Models;
 use App\Models\Concerns\HasEnglishVersion;
 use Illuminate\Database\Eloquent\Model;
 
-/**
- * Modelo de artículos del blog.
- *
- * Representa los artículos informativos publicados en el sitio.
- */
 class Article extends Model
 {
 	use HasEnglishVersion;
 
-	/** Campos con versión en inglés (columna {campo}_en). */
 	protected array $translatable = ['title', 'excerpt', 'content'];
 
 	protected $primaryKey = 'id_article';
@@ -38,17 +32,11 @@ class Article extends Model
 		'published_at' => 'datetime',
 	];
 
-	/**
-	 * Scope para artículos publicados.
-	 */
 	public function scopePublished($query)
 	{
 		return $query->where('is_published', true)->whereNotNull('published_at')->where('published_at', '<=', now());
 	}
 
-	/**
-	 * Indica si el artículo ya se ve en el blog (mismas reglas que scopePublished).
-	 */
 	public function isVisible(): bool
 	{
 		return $this->is_published && $this->published_at !== null && $this->published_at->lte(now());

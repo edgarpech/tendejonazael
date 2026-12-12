@@ -7,10 +7,6 @@ use App\Models\PageView;
 use App\Models\VisitStat;
 use Carbon\CarbonImmutable;
 
-/**
- * Arma los datos de estadísticas de visitas para el dashboard y para la API (n8n).
- * Un periodo son los últimos $days días, contando hoy; se compara con el periodo anterior de igual tamaño.
- */
 class VisitReport
 {
 	public const PAGE_LABELS = [
@@ -44,7 +40,6 @@ class VisitReport
 		$this->prevFrom = $this->prevTo->subDays($days - 1);
 	}
 
-	/** Totales y comparación con el periodo anterior. */
 	public function summary(): array
 	{
 		$visits = PageView::totalBetween($this->d($this->from), $this->d($this->to));
@@ -76,7 +71,6 @@ class VisitReport
 		];
 	}
 
-	/** Visitas por día del periodo: ['2026-12-01' => 12, ...] (días sin visitas = 0). */
 	public function daily(bool $previous = false): array
 	{
 		[$from, $to] = $previous ? [$this->prevFrom, $this->prevTo] : [$this->from, $this->to];
@@ -96,7 +90,6 @@ class VisitReport
 		return $out;
 	}
 
-	/** Páginas más vistas del periodo, con etiqueta legible y enlace cuando es un artículo. */
 	public function topPages(int $limit = 8): array
 	{
 		$rows = PageView::query()
@@ -117,7 +110,6 @@ class VisitReport
 		])->all();
 	}
 
-	/** Artículos más vistos del periodo. */
 	public function topArticles(int $limit = 5): array
 	{
 		$articles = array_filter($this->topPages(60), fn ($p) => $p['is_article']);
@@ -125,7 +117,6 @@ class VisitReport
 		return array_slice(array_values($articles), 0, $limit);
 	}
 
-	/** ['buscador' => 40, 'directo' => 20, ...] ordenado de mayor a menor. */
 	public function breakdown(string $dimension, int $limit = 8): array
 	{
 		return VisitStat::query()
@@ -140,7 +131,6 @@ class VisitReport
 			->all();
 	}
 
-	/** Visitas por hora del día (24 posiciones, 0-23). */
 	public function hours(): array
 	{
 		$rows = $this->breakdown('hour', 24);
@@ -152,7 +142,6 @@ class VisitReport
 		return $out;
 	}
 
-	/** Clics (WhatsApp, mapa...) con etiqueta legible. */
 	public function events(): array
 	{
 		$rows = $this->breakdown('event', 10);
@@ -166,13 +155,11 @@ class VisitReport
 		return $out;
 	}
 
-	/** Desde cuándo hay datos de origen/dispositivo (se empezaron a guardar después de las visitas). */
 	public function detailsSince(): ?string
 	{
 		return VisitStat::min('visited_on') ? substr((string) VisitStat::min('visited_on'), 0, 10) : null;
 	}
 
-	/** Todo junto, para la API. */
 	public function toArray(): array
 	{
 		return [

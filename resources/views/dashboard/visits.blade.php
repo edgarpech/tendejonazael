@@ -1,4 +1,3 @@
-{{-- Estadísticas de visitas. Gráficas en SVG generadas en el servidor (sin librerías, rápido y sin CSP). --}}
 @php
 	$s = $report['summary'];
 	$daily = $report['daily'];
@@ -9,7 +8,6 @@
 	$yearly = $visits['yearly'];
 	$yearMax = max(1, $yearly ? max($yearly) : 1);
 
-	// --- Línea de visitas por día ---
 	$W = 800; $H = 220; $padL = 34; $padR = 10; $padT = 12; $padB = 24;
 	$vals = array_values($daily);
 	$prevVals = array_values($dailyPrev);
@@ -42,7 +40,6 @@
 @endphp
 
 <div class="mb-8 space-y-6">
-	{{-- Encabezado y filtro de periodo --}}
 	<div class="flex flex-wrap items-center justify-between gap-3">
 		<div>
 			<h2 class="text-xl font-bold text-gray-900 dark:text-white">Visitas al sitio</h2>
@@ -55,7 +52,6 @@
 		</div>
 	</div>
 
-	{{-- Tarjetas --}}
 	<div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
 		<div class="bg-white dark:bg-gray-800 shadow rounded-xl p-4">
 			<p class="text-xs text-gray-500 dark:text-gray-400">Visitas (páginas vistas)</p>
@@ -84,7 +80,6 @@
 		</div>
 	</div>
 
-	{{-- Línea por día --}}
 	<div class="bg-white dark:bg-gray-800 shadow rounded-xl p-5">
 		<div class="flex flex-wrap items-center justify-between gap-2 mb-2">
 			<h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Visitas por día</h3>
@@ -122,7 +117,6 @@
 		</svg>
 	</div>
 
-	{{-- Origen, dispositivo, horas --}}
 	<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 		<div class="bg-white dark:bg-gray-800 shadow rounded-xl p-5">
 			<h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">¿De dónde llegan?</h3>
@@ -195,7 +189,6 @@
 		</div>
 	</div>
 
-	{{-- Páginas, búsquedas, acciones --}}
 	<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 		<div class="bg-white dark:bg-gray-800 shadow rounded-xl p-5">
 			<h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-3">Páginas más vistas</h3>
@@ -252,7 +245,6 @@
 		</div>
 	</div>
 
-	{{-- Histórico: por mes y por año --}}
 	<div class="bg-white dark:bg-gray-800 shadow rounded-xl p-5">
 		<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
 			<h3 class="text-sm font-semibold text-gray-700 dark:text-gray-300">Histórico por mes · {{ $visits['selected_year'] }}</h3>

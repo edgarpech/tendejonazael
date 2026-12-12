@@ -10,11 +10,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 /**
- * Modelo de Marca.
- *
- * Representa una marca de productos en el catálogo.
- * Soporta soft deletes y generación automática de slug.
- *
  * @property int $id_brand
  * @property string $name
  * @property string $slug
@@ -56,32 +51,16 @@ class Brand extends Model
         'deleted_at' => 'datetime',
     ];
 
-    /**
-     * Obtiene los productos de esta marca.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Product>
-     */
     public function products(): HasMany
     {
         return $this->hasMany(Product::class, 'brand_id', 'id_brand');
     }
 
-    /**
-     * Obtiene solo los productos activos de esta marca.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Product>
-     */
     public function activeProducts(): HasMany
     {
         return $this->products()->where('is_active', 1);
     }
 
-    /**
-     * Mutador: al asignar el nombre, genera el slug automáticamente si no existe.
-     *
-     * @param string $value
-     * @return void
-     */
     public function setNameAttribute($value): void
     {
         $this->attributes['name'] = $value;
@@ -90,23 +69,11 @@ class Brand extends Model
         }
     }
 
-    /**
-     * Scope: filtra solo marcas activas.
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
     public function scopeActive($query)
     {
         return $query->where('is_active', 1);
     }
 
-    /**
-     * Scope: ordena por sort_order y luego por nombre.
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
     public function scopeOrdered($query)
     {
         return $query->orderBy('sort_order')->orderBy('name');

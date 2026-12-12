@@ -1,4 +1,3 @@
-/* Mobile admin adjustments */
 @media (max-width: 767px) {
     .admin-title { font-size: 1.25rem; }
     .admin-subtitle { font-size: 0.7rem; }

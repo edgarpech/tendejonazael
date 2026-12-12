@@ -1,5 +1,3 @@
-// Guarda la pantalla de consulta de precios en el teléfono para que abra sin internet.
-// Los precios NO pasan por aquí: la página los guarda por su cuenta.
 const CACHE = 'precios-v3';
 const FILES = [
 	'precios',
@@ -23,7 +21,6 @@ self.addEventListener('activate', (event) => {
 	);
 });
 
-// Responde al instante con la copia guardada y la renueva por detrás cuando hay red.
 self.addEventListener('fetch', (event) => {
 	const url = event.request.url.split('?')[0];
 	if (event.request.method !== 'GET' || !FILES.includes(url)) return;

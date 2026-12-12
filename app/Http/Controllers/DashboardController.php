@@ -12,18 +12,8 @@ use App\Models\PageView;
 use App\Models\EleventaSyncRun;
 use App\Support\VisitReport;
 
-/**
- * Controlador del panel de administración.
- *
- * Muestra estadísticas generales y productos recientes.
- */
 class DashboardController extends Controller
 {
-    /**
-     * Muestra el dashboard con estadísticas de productos, categorías, marcas y usuarios.
-     *
-     * @return \Illuminate\View\View
-     */
     public function index(Request $request)
     {
         $stats = [
@@ -41,7 +31,6 @@ class DashboardController extends Controller
             ->take(5)
             ->get();
 
-        // Visitas: año elegido para la gráfica mensual (por defecto el actual).
         $yearly = PageView::yearlyTotals();
         $year = (int) $request->query('year', now()->year);
         $years = array_unique(array_merge(array_keys($yearly), [now()->year]));
@@ -61,7 +50,6 @@ class DashboardController extends Controller
             'yearly' => $yearly,
         ];
 
-        // Punto de venta: última vez que llegó algo y resumen de existencias.
         $low = (float) config('inventory.low_stock_threshold');
         $tracked = Product::where('is_active', 1)->where('tracks_stock', 1)->whereNotNull('stock');
         $inventory = [
@@ -73,7 +61,6 @@ class DashboardController extends Controller
                 ->whereRaw('stock <= GREATEST(COALESCE(stock_min, 0), ?)', [$low])->count(),
         ];
 
-        // Estadísticas del periodo elegido (7, 30 o 90 días) con comparación contra el periodo anterior.
         $range = (int) $request->query('range', 30);
         $range = in_array($range, [7, 30, 90], true) ? $range : 30;
         $reportBuilder = new VisitReport($range);

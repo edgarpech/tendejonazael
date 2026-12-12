@@ -33,7 +33,6 @@
     </div>
 </div>
 
-<!-- Modal -->
 <div id="formModal" class="fixed inset-0 z-50 hidden">
     <div class="fixed inset-0 bg-black/50" onclick="closeModal()"></div>
     <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">

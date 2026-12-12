@@ -1,4 +1,3 @@
-{{-- Aviso de cookies. Al rechazar se desactiva Google Analytics y se borran sus cookies. --}}
 <div x-data="{
 		show: !localStorage.getItem('cookieConsent'),
 		accept() {

@@ -1,8 +1,6 @@
-/* SweetAlert2 toast compact */
 .swal-toast-sm { font-size: 0.8rem !important; }
 .swal-toast-sm .swal2-title { font-size: 0.8rem !important; }
 
-/* SweetAlert2 compact */
 .swal2-popup { font-size: 0.875rem !important; padding: 1.25rem !important; }
 .swal2-title { font-size: 1.1rem !important; }
 .swal2-html-container { font-size: 0.85rem !important; }
@@ -15,7 +13,6 @@
     .swal2-actions button { font-size: 0.75rem !important; padding: 0.35rem 1rem !important; }
 }
 
-/* SweetAlert2 dark mode */
 html.dark .swal2-popup {
     background: #1c3048;
     color: #d8e3ec;
@@ -43,7 +40,6 @@ html.dark .swal2-close {
 html.dark .swal2-close:hover {
     color: #eaf1f7;
 }
-/* Dark toast */
 html.dark .swal2-popup.swal2-toast {
     background: #1c3048;
 }

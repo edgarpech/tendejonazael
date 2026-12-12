@@ -10,13 +10,6 @@ use App\Services\ContentTranslator;
 use Illuminate\Console\Command;
 use Throwable;
 
-/**
- * Llena las columnas "*_en" (inglés) del contenido que viene de la base de datos.
- *
- * Solo traduce lo que no tiene inglés todavía, así que se puede correr las veces que se quiera
- * (está programado cada 15 minutos). Si el español de un registro cambia, su inglés se borra
- * y la siguiente corrida lo vuelve a traducir.
- */
 class TranslateContent extends Command
 {
 	protected $signature = 'content:translate
@@ -26,7 +19,6 @@ class TranslateContent extends Command
 
 	protected $description = 'Traduce al inglés productos, categorías, reseñas y artículos que aún no tengan versión en inglés';
 
-	/** Texto máximo por llamada a la API (caracteres) y registros por llamada. */
 	private const BATCH_CHARS = 8000;
 	private const BATCH_ITEMS = 60;
 

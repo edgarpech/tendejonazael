@@ -5,13 +5,6 @@ namespace App\Services;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
-/**
- * Traduce español -> inglés el contenido de la tienda (productos, reseñas, artículos) con MiniMax
- * (API compatible con OpenAI, config/services.php -> minimax).
- *
- * Se usa solo desde `php artisan content:translate`; el sitio público nunca llama a la API:
- * lee las columnas "*_en" ya guardadas.
- */
 class ContentTranslator
 {
 	private const SYSTEM = <<<'TXT'
@@ -42,10 +35,6 @@ TXT;
 		return 'MiniMax / ' . $this->model;
 	}
 
-	/**
-	 * @param  array<string,string>  $items  id => texto en español
-	 * @return array<string,string>          id => texto en inglés (solo los que la API devolvió bien)
-	 */
 	public function translate(array $items): array
 	{
 		if ($items === []) {

@@ -11,11 +11,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
- * Modelo de Usuario.
- *
- * Representa un usuario autenticable del sistema con rol, permisos,
- * control de intentos de login y bloqueo por fuerza bruta.
- *
  * @property int $id_user
  * @property string $name
  * @property string $email
@@ -73,73 +68,36 @@ class User extends Authenticatable
         'deleted_at' => 'datetime',
     ];
 
-    /**
-     * Envía el correo con el enlace para restablecer la contraseña.
-     *
-     * @param string $token
-     * @return void
-     */
     public function sendPasswordResetNotification($token): void
     {
         $this->notify(new ResetPasswordNotification($token));
     }
 
-    /**
-     * Obtiene el rol asignado al usuario.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Role, User>
-     */
     public function role(): BelongsTo
     {
         return $this->belongsTo(Role::class, 'role_id', 'id_role');
     }
 
-    /**
-     * Obtiene los registros de seguridad del usuario.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany<SecurityLog>
-     */
     public function securityLogs(): HasMany
     {
         return $this->hasMany(SecurityLog::class, 'user_id', 'id_user');
     }
 
-    /**
-     * Verifica si el usuario tiene un permiso específico a través de su rol.
-     *
-     * @param string $permission Nombre del permiso.
-     * @return bool
-     */
     public function hasPermission(string $permission): bool
     {
         return $this->role && $this->role->hasPermission($permission);
     }
 
-    /**
-     * Verifica si el usuario tiene rol de administrador.
-     *
-     * @return bool
-     */
     public function isAdmin(): bool
     {
         return $this->role && $this->role->isAdmin();
     }
 
-    /**
-     * Verifica si el usuario está bloqueado temporalmente por intentos fallidos.
-     *
-     * @return bool
-     */
     public function isBlocked(): bool
     {
         return $this->blocked_until && $this->blocked_until->isFuture();
     }
 
-    /**
-     * Reinicia el contador de intentos de login y elimina el bloqueo.
-     *
-     * @return void
-     */
     public function resetLoginAttempts(): void
     {
         $this->update([
@@ -148,12 +106,6 @@ class User extends Authenticatable
         ]);
     }
 
-    /**
-     * Incrementa el contador de intentos fallidos de login.
-     * Si alcanza 5 intentos, bloquea al usuario por 15 minutos.
-     *
-     * @return void
-     */
     public function incrementLoginAttempts(): void
     {
         $this->increment('login_attempts');
@@ -165,11 +117,6 @@ class User extends Authenticatable
         }
     }
 
-    /**
-     * Registra un inicio de sesión exitoso: actualiza fecha, IP y resetea intentos.
-     *
-     * @return void
-     */
     public function logLogin(): void
     {
         $this->update([

@@ -1,5 +1,3 @@
-// Generates a Font Awesome subset CSS containing only the icons used in resources/views.
-// Usage: node scripts/subset-fontawesome.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +8,6 @@ const srcCss = path.join(root, 'public/vendor/font-awesome/css/all.min.css');
 const outCss = path.join(root, 'public/vendor/font-awesome/css/subset.min.css');
 const viewsDir = path.join(root, 'resources/views');
 
-// Recursively collect .blade.php files
 function walk(dir, files = []) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
@@ -20,7 +17,6 @@ function walk(dir, files = []) {
     return files;
 }
 
-// Extract every "fa-xxx" token used in views (after a fas/far/fab/fa class)
 const iconRegex = /\bfa-([a-z0-9-]+)\b/g;
 const skipTokens = new Set(['fw', 'lg', 'xs', 'sm', 'spin', 'pulse', 'border', 'pull-left', 'pull-right', 'rotate-90', 'rotate-180', 'rotate-270', 'flip-horizontal', 'flip-vertical', '2x', '3x', '4x', '5x', '6x', '7x', '8x', '9x', '10x', 'solid-900', 'regular-400', 'brands-400', 'v4compatibility']);
 const used = new Set();
@@ -42,7 +38,6 @@ const css = fs.readFileSync(srcCss, 'utf8');
 // attach to the next rule, showing the wrong icon.
 const iconRule = /(?:\.fa-[a-z0-9-]+:before,)*\.fa-[a-z0-9-]+:before\{content:"(?:\\.|[^"\\])*"\}/gi;
 
-// Find the cut point: keep everything before the first icon rule, then only matching ones.
 const cutIndex = css.search(new RegExp(iconRule.source, 'i'));
 if (cutIndex === -1) {
     console.error('Could not detect icon block start.');
@@ -103,7 +98,6 @@ console.log(`Kept ${kept} icon rules, dropped ${dropped}.`);
 console.log(`Original: ${before} bytes -> Subset: ${after} bytes (${Math.round((1 - after / before) * 100)}% smaller).`);
 console.log(`Wrote: ${outCss}`);
 
-// Sanity check: verify each used icon is present
 const missing = [];
 for (const name of used) {
     if (!new RegExp(`\\.fa-${name}:before\\{`).test(output) && !new RegExp(`\\.fa-${name}\\b`).test(output)) {

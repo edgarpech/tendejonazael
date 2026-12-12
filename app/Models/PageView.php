@@ -5,9 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-/**
- * Contador diario de visitas por página (ver migración page_views).
- */
 class PageView extends Model
 {
 	public $timestamps = false;
@@ -16,9 +13,6 @@ class PageView extends Model
 
 	protected $casts = ['visited_on' => 'date'];
 
-	/**
-	 * Suma una visita a la página en el día de hoy.
-	 */
 	public static function hit(string $page, ?int $articleId = null): void
 	{
 		$key = ['visited_on' => now()->toDateString(), 'page' => $page];
@@ -50,9 +44,6 @@ class PageView extends Model
 		return $out;
 	}
 
-	/**
-	 * Visitas por año: [año => total].
-	 */
 	public static function yearlyTotals(): array
 	{
 		return static::query()

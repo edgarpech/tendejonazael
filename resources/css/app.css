@@ -24,7 +24,6 @@
     --color-brand-900: #0e4563;
     --color-brand-950: #092c42;
 
-    /* Aqua: único color de apoyo, vecino del azul del logo (etiquetas, degradados, detalles) */
     --color-accent-50: #effcfb;
     --color-accent-100: #d0f7f4;
     --color-accent-200: #a3ede8;
@@ -37,7 +36,6 @@
     --color-accent-900: #10484e;
     --color-accent-950: #072b30;
 
-    /* Neutros: grises con matiz azul marino, para que luzcan con el azul del logo en claro y oscuro */
     --color-gray-50: #f5f9fc;
     --color-gray-100: #eaf1f7;
     --color-gray-200: #d8e3ec;
@@ -52,7 +50,6 @@
 }
 
 @variant dark (&:where(.dark, .dark *));
-/* Pantallas bajas (celular en horizontal) */
 @custom-variant short (@media (max-height: 500px));
 
 @layer base {
@@ -83,7 +80,6 @@
         text-align: center;
     }
 
-    /* Scrollbar: un solo diseno para todo el sitio */
     :root {
         --scroll-track: var(--color-gray-100);
         --scroll-thumb: var(--color-brand-400);
@@ -103,7 +99,6 @@
         * { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
     }
 
-    /* Cursor pointer for interactive elements */
     button, [type="button"], [type="submit"], [type="reset"], select, summary,
     .dt-paging-button, .btn-primary, .btn-save, .btn-add,
     [onclick], [x-on\:click], [\@click] {
@@ -119,7 +114,6 @@
         @apply bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6;
     }
 
-    /* Toldo de tienda: franjas con borde ondulado */
     .toldo {
         --franja: 2.5rem;
         height: 2.25rem;
@@ -140,7 +134,6 @@
         .toldo { --franja: 4rem; height: 3.5rem; }
     }
 
-    /* Animated hamburger icon */
     .hamburger {
         width: 20px;
         height: 14px;
@@ -175,7 +168,6 @@
         transform: rotate(-135deg);
     }
 
-    /* Animated globe icon */
     .icon-globe {
         transition: transform .3s ease;
     }
@@ -184,7 +176,6 @@
         animation: globe-spin .6s ease;
     }
 
-    /* Animated theme toggle icon */
     .icon-theme {
         transition: transform .3s ease;
     }

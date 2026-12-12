@@ -103,7 +103,6 @@ class EleventaSyncController extends Controller
 		}
 	}
 
-	/** Guarda la corrida y conserva solo las últimas 1000. */
 	private function record(array $row): void
 	{
 		try {

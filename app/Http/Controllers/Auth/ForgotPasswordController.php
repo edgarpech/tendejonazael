@@ -8,19 +8,8 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\RateLimiter;
 use Throwable;
 
-/**
- * Controlador de recuperación de contraseña.
- *
- * Envía por correo un enlace temporal para restablecerla. La contraseña
- * actual no cambia hasta que la persona usa ese enlace.
- */
 class ForgotPasswordController extends Controller
 {
-    /**
-     * Muestra el formulario de recuperación de contraseña.
-     *
-     * @return \Illuminate\View\View
-     */
     public function showForm()
     {
         return view('auth.forgot-password');
@@ -29,9 +18,6 @@ class ForgotPasswordController extends Controller
     /**
      * Envía el enlace de restablecimiento.
      * Responde con mensaje genérico para no revelar si el email existe.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
      */
     public function sendResetLink(Request $request)
     {

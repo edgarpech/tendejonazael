@@ -10,16 +10,8 @@ use App\Models\Review;
 use App\Support\Thumbnail;
 use Illuminate\Support\Str;
 
-/**
- * Controlador de páginas públicas.
- *
- * Maneja la página principal, catálogo de productos, privacidad y sitemap.
- */
 class HomeController extends Controller
 {
-    /**
-     * Slug de la guía para visitantes. Se enlaza solo cuando está publicada.
-     */
     private const GUIDE_SLUG = 'playa-y-puerto-de-chabihau-guia';
 
     private function publishedGuide(): ?Article
@@ -27,11 +19,6 @@ class HomeController extends Controller
         return Article::published()->where('slug', self::GUIDE_SLUG)->first();
     }
 
-    /**
-     * Muestra la página de inicio con productos, categorías y marcas.
-     *
-     * @return \Illuminate\View\View
-     */
     public function index()
     {
         $categories = Category::where('is_active', 1)
@@ -79,11 +66,6 @@ class HomeController extends Controller
         return view('home', compact('featuredProducts', 'categories', 'brands', 'homeBrands', 'productsJson', 'reviews', 'guide'));
     }
 
-    /**
-     * Muestra el catálogo completo de productos con filtros por categoría.
-     *
-     * @return \Illuminate\View\View
-     */
     public function products()
     {
         $products = Product::where('is_active', 1)
@@ -113,41 +95,21 @@ class HomeController extends Controller
         return view('products', compact('products', 'productsJson', 'categories'));
     }
 
-    /**
-     * Muestra la página de aviso de privacidad.
-     *
-     * @return \Illuminate\View\View
-     */
     public function privacy()
     {
         return view('privacy');
     }
 
-    /**
-     * Muestra la página "Sobre Nosotros".
-     *
-     * @return \Illuminate\View\View
-     */
     public function about()
     {
         return view('about');
     }
 
-    /**
-     * Muestra la página de preguntas frecuentes.
-     *
-     * @return \Illuminate\View\View
-     */
     public function faq()
     {
         return view('faq', ['guide' => $this->publishedGuide()]);
     }
 
-    /**
-     * Muestra el listado de artículos del blog.
-     *
-     * @return \Illuminate\View\View
-     */
     public function blog()
     {
         $articles = Article::published()->orderByDesc('published_at')->get();
@@ -155,12 +117,6 @@ class HomeController extends Controller
         return response()->view('blog.index', compact('articles'))->header('Vary', 'Cookie');
     }
 
-    /**
-     * Muestra un artículo individual del blog.
-     *
-     * @param string $slug
-     * @return \Illuminate\View\View
-     */
     public function blogShow(string $slug)
     {
         $article = Article::published()->where('slug', $slug)->first();
@@ -184,16 +140,10 @@ class HomeController extends Controller
         return response()->view('blog.show', compact('article', 'related'))->header('Vary', 'Cookie');
     }
 
-    /**
-     * Genera el sitemap XML del sitio.
-     *
-     * @return \Illuminate\Http\Response
-     */
     public function sitemap()
     {
         $articles = Article::published()->get();
 
-        // Fecha real del último cambio en el catálogo (para <lastmod>).
         $productsUpdatedAt = Product::where('is_active', 1)->latest('updated_at')->first()?->updated_at;
 
         return response()

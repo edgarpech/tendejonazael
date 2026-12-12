@@ -22,17 +22,11 @@ trait HasEnglishVersion
 		});
 	}
 
-	/**
-	 * Indica si la persona eligió inglés (cookie "lang", la escribe el selector de idioma del sitio).
-	 */
 	public static function wantsEnglish(): bool
 	{
 		return request()->cookie('lang') === 'en';
 	}
 
-	/**
-	 * Devuelve el campo en el idioma elegido; si no hay versión en inglés, el español.
-	 */
 	public function tr(string $field): string
 	{
 		$english = self::wantsEnglish() ? $this->getAttribute($field . '_en') : null;

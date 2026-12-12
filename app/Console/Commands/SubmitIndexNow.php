@@ -6,10 +6,6 @@ use App\Models\Article;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Http;
 
-/**
- * Avisa a los buscadores compatibles con IndexNow (Bing, Yandex, entre otros)
- * que las páginas públicas cambiaron. Google no usa este protocolo.
- */
 class SubmitIndexNow extends Command
 {
     /**

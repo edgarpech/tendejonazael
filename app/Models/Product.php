@@ -11,11 +11,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Str;
 
 /**
- * Modelo de Producto.
- *
- * Representa un artículo del catálogo con precio, categoría, marca e imagen.
- * Soporta soft deletes, generación automática de slug y contador de vistas.
- *
  * @property int $id_product
  * @property int|null $category_id
  * @property int|null $brand_id
@@ -43,7 +38,6 @@ class Product extends Model
 
     protected string $thumbnailField = 'main_image_url';
 
-    /** Campos con versión en inglés (columna {campo}_en). */
     protected array $translatable = ['name', 'description'];
 
     protected $primaryKey = 'id_product';
@@ -88,32 +82,16 @@ class Product extends Model
         'deleted_at' => 'datetime',
     ];
 
-    /**
-     * Obtiene la categoría a la que pertenece este producto.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Category, Product>
-     */
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class, 'category_id', 'id_category');
     }
 
-    /**
-     * Obtiene la marca a la que pertenece este producto.
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Brand, Product>
-     */
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class, 'brand_id', 'id_brand');
     }
 
-    /**
-     * Mutador: al asignar el nombre, genera el slug automáticamente si no existe.
-     *
-     * @param string $value
-     * @return void
-     */
     public function setNameAttribute($value): void
     {
         $this->attributes['name'] = $value;
@@ -122,22 +100,11 @@ class Product extends Model
         }
     }
 
-    /**
-     * Scope: filtra solo productos activos.
-     *
-     * @param \Illuminate\Database\Eloquent\Builder $query
-     * @return \Illuminate\Database\Eloquent\Builder
-     */
     public function scopeActive($query)
     {
         return $query->where('is_active', 1);
     }
 
-    /**
-     * Estado de existencia para el visitante: 'disponible', 'pocas' o 'agotado'.
-     * null si el producto no maneja inventario o aún no llega su existencia.
-     * Nunca se expone la cantidad exacta en la web pública.
-     */
     public function stockStatus(): ?string
     {
         if (! $this->tracks_stock || $this->stock === null) {
@@ -154,11 +121,6 @@ class Product extends Model
         return $stock <= $low ? 'pocas' : 'disponible';
     }
 
-    /**
-     * Incrementa el contador de vistas del producto en 1.
-     *
-     * @return void
-     */
     public function incrementViews(): void
     {
         $this->increment('views_count');

@@ -8,9 +8,6 @@ use App\Support\Thumbnail;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Storage;
 
-/**
- * Genera las miniaturas de las imágenes ya existentes. No modifica los originales.
- */
 class GenerateThumbnails extends Command
 {
     protected $signature = 'images:thumbnails {--force : Regenerar aunque ya existan}';

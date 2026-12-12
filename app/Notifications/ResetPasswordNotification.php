@@ -5,28 +5,17 @@ namespace App\Notifications;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
-/**
- * Correo con el enlace para restablecer la contraseña.
- */
 class ResetPasswordNotification extends Notification
 {
     public function __construct(public string $token)
     {
     }
 
-    /**
-     * Canales de envío.
-     *
-     * @return array<int, string>
-     */
     public function via(object $notifiable): array
     {
         return ['mail'];
     }
 
-    /**
-     * Construye el correo.
-     */
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)

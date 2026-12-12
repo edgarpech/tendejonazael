@@ -15,7 +15,7 @@ return new class extends Migration
 		Schema::create('page_views', function (Blueprint $table) {
 			$table->id();
 			$table->date('visited_on');
-			$table->string('page', 120);              // 'home', 'products', 'blog', 'article:12'...
+			$table->string('page', 120);
 			$table->unsignedBigInteger('article_id')->nullable();
 			$table->unsignedBigInteger('views')->default(0);
 

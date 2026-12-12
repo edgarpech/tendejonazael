@@ -65,7 +65,7 @@ class Visitor
 			(bool) preg_match('/tiktok/', $raw) => 'tiktok',
 			(bool) preg_match('/(^|\.)t\.co$|twitter|x\.com/', $raw) => 'x',
 			(bool) preg_match('/youtube|youtu\.be/', $raw) => 'youtube',
-			(bool) preg_match('/^[a-z0-9_-]{1,30}$/', $raw) => $raw,   // utm_source simple (ej. "newsletter")
+			(bool) preg_match('/^[a-z0-9_-]{1,30}$/', $raw) => $raw,
 			default => 'otros sitios',
 		};
 	}

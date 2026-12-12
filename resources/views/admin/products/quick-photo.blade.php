@@ -12,7 +12,6 @@
         <a href="{{ route('admin.products.index') }}" class="text-sm text-brand-600 dark:text-brand-400 hover:underline whitespace-nowrap">← Productos</a>
     </div>
 
-    {{-- Buscador / Escáner --}}
     <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 mb-4">
         <div class="flex flex-col sm:flex-row gap-2">
             <div class="relative flex-1">
@@ -45,7 +44,6 @@
         </p>
     </div>
 
-    {{-- Producto encontrado --}}
     <div id="productCard" class="hidden bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 mb-4 relative">
         <button type="button" id="btnCloseCard"
                 class="absolute top-2 right-2 w-8 h-8 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition cursor-pointer"
@@ -86,7 +84,6 @@
         <input type="file" id="cameraInput" accept="image/*" capture="environment" class="hidden">
         <input type="file" id="fileInput" accept="image/*" class="hidden">
 
-        {{-- Cropper --}}
         <div id="cropperWrap" class="mt-4 hidden">
             <div id="cropperBox" class="relative bg-gray-100 dark:bg-gray-900 rounded-lg overflow-hidden mx-auto" style="width:100%;max-width:480px;height:60vh;max-height:480px;">
                 <img id="cropImage" src="" alt="" style="display:block;max-width:100%;">
@@ -105,14 +102,12 @@
         </div>
     </div>
 
-    {{-- Estado vacío --}}
     <div id="emptyState" class="bg-white/50 dark:bg-gray-800/50 border-2 border-dashed border-gray-300 dark:border-gray-700 rounded-xl p-6 text-center text-sm text-gray-500 dark:text-gray-400">
         <svg class="w-10 h-10 mx-auto mb-2 text-gray-300 dark:text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4h2v16H4V4zm3 0h1v16H7V4zm2 0h2v16H9V4zm3 0h1v16h-1V4zm2 0h2v16h-2V4zm3 0h1v16h-1V4zm2 0h2v16h-2V4z"/></svg>
         Escanea o ingresa un SKU para comenzar.
     </div>
 </div>
 
-{{-- Modal Escáner --}}
 <div id="scannerModal" class="fixed inset-0 z-[80] hidden">
     <div class="fixed inset-0 bg-black/80"></div>
     <div class="fixed inset-0 flex items-center justify-center p-4 pointer-events-none">
@@ -125,7 +120,6 @@
             </div>
             <div class="relative bg-black" style="aspect-ratio: 4 / 3;">
                 <video id="scannerVideo" class="w-full h-full object-cover" muted playsinline autoplay></video>
-                {{-- Overlay guide --}}
                 <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
                     <div class="border-2 border-brand-400/80 rounded-lg" style="width:75%;height:35%;box-shadow:0 0 0 9999px rgba(0,0,0,0.35);"></div>
                 </div>
@@ -317,7 +311,6 @@
                         $('#btnDeleteImage').removeClass('hidden');
                     }
                     destroyCropper();
-                    // Listo para el siguiente producto
                     $skuInput.val('').focus();
                     $btnClear.hide();
                 },
@@ -329,7 +322,6 @@
         }, 'image/jpeg', 0.9);
     }
 
-    // ------- Escáner ZXing -------
     function openScanner() {
         if (!window.ZXingBrowser) {
             showToast('Escáner no disponible', 'error');
@@ -352,7 +344,6 @@
             video: { facingMode: { ideal: 'environment' } },
             audio: false,
         }).then(function(stream) {
-            // Detener el stream de prueba; el lector abrirá el suyo
             stream.getTracks().forEach(function(t) { t.stop(); });
             return ZXingBrowser.BrowserMultiFormatReader.listVideoInputDevices();
         }).then(function(devices) {
@@ -453,12 +444,10 @@
     function closeScanner() {
         stopDecoding();
         $('#scannerModal').addClass('hidden');
-        // Permitir volver a escanear el mismo código en una próxima sesión
         lastScannedCode = '';
         lastScannedAt = 0;
     }
 
-    // Cleanup
     window.addEventListener('beforeunload', function() { stopDecoding(); });
 })();
 </script>

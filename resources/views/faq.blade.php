@@ -18,7 +18,6 @@
 	<meta property="og:image" content="{{ asset('images/brand/og-image.jpg') }}">
 	<meta property="og:locale" content="es_MX">
 
-	<!-- Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Preguntas Frecuentes | Tendejón Azael">
 	<meta name="twitter:description" content="Respuestas a tus dudas sobre horarios, productos, ubicación y más.">
@@ -32,7 +31,6 @@
 	</script>
 	<style>
 	</style>
-	<!-- Datos estructurados FAQPage -->
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",
@@ -97,19 +95,16 @@
 	<main class="pt-24 pb-12">
 		<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
-			<!-- Encabezado -->
 			<div class="text-center mb-12">
 				<h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Preguntas Frecuentes</h1>
 				<p class="text-lg text-gray-600 dark:text-gray-400">Resolvemos tus dudas más comunes sobre nuestra tienda y servicios</p>
 			</div>
 
-			<!-- Sección: Información General -->
 			<section class="mb-10">
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
 					<i class="fas fa-info-circle text-brand-600 dark:text-brand-400"></i> Información General
 				</h2>
 				<div class="space-y-3">
-					<!-- FAQ 1 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 1 ? null : 1" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Cuál es el horario de Tendejón Azael?</span>
@@ -119,7 +114,6 @@
 							<p class="text-gray-700 dark:text-gray-300">Estamos abiertos <strong>todos los días del año</strong>, de <strong>7:00 de la mañana a 9:00 de la noche</strong> (21:00 hrs). En <strong>temporada vacacional</strong> (Semana Santa, verano) extendemos nuestro horario <strong>hasta las 10:00 u 11:00 de la noche</strong>. Sabemos que en la playa los horarios son diferentes, por eso nos adaptamos para que siempre tengas donde comprar lo que necesitas.</p>
 						</div>
 					</div>
-					<!-- FAQ 2 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 2 ? null : 2" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Dónde se encuentra la tienda?</span>
@@ -129,7 +123,6 @@
 							<p class="text-gray-700 dark:text-gray-300">Nos ubicamos en la <strong>Calle 21 entre 14 y 16</strong> en Chabihau, municipio de Yobaín, Yucatán. Estamos en la calle principal, a dos calles del centro rumbo a Santa Clara y a pocos minutos caminando de la playa. Si vienes por la carretera desde Yobaín, la tienda es fácil de encontrar, a mano derecha a dos cuadras — cualquier vecino te puede indicar dónde estamos.</p>
 						</div>
 					</div>
-					<!-- FAQ 3 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 3 ? null : 3" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Desde cuándo existe Tendejón Azael?</span>
@@ -142,13 +135,11 @@
 				</div>
 			</section>
 
-			<!-- Sección: Productos y Servicios -->
 			<section class="mb-10">
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
 					<i class="fas fa-shopping-basket text-brand-600 dark:text-brand-400"></i> Productos y Servicios
 				</h2>
 				<div class="space-y-3">
-					<!-- FAQ 4 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 4 ? null : 4" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Qué tipo de productos venden?</span>
@@ -158,7 +149,6 @@
 							<p class="text-gray-700 dark:text-gray-300">Ofrecemos un catálogo amplio que incluye: <strong>abarrotes</strong> (aceite, arroz, frijol, enlatados, pasta, café, galletas), <strong>bebidas</strong> frías y calientes (refrescos, agua, jugos), <strong>snacks y frituras</strong>, <strong>dulces</strong>, <strong>bolsitas de hielo de 1 kg</strong>, <strong>agua purificada</strong>, <strong>lácteos</strong>, <strong>productos de limpieza</strong>, <strong>artículos de higiene personal</strong> y productos frescos según disponibilidad. Puedes consultar nuestro <a href="{{ route('products') }}" class="text-brand-600 dark:text-brand-400 hover:underline">catálogo completo en línea</a>.</p>
 						</div>
 					</div>
-					<!-- FAQ 5 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 5 ? null : 5" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Tienen hielo disponible?</span>
@@ -168,7 +158,6 @@
 							<p class="text-gray-700 dark:text-gray-300">¡Sí! Sabemos que en la playa el hielo es <strong>esencial</strong>. Siempre tenemos <strong>bolsitas de hielo de 1 kg</strong> disponibles, perfectas para tu hielera. Durante la temporada alta (Semana Santa, verano y fin de año) nos aseguramos de tener inventario suficiente para que nunca te quedes sin hielo.</p>
 						</div>
 					</div>
-					<!-- FAQ 6 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 6 ? null : 6" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Los precios del sitio web son los mismos que en tienda?</span>
@@ -181,13 +170,11 @@
 				</div>
 			</section>
 
-			<!-- Sección: Pagos y Entregas -->
 			<section class="mb-10">
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
 					<i class="fas fa-credit-card text-brand-600 dark:text-brand-400"></i> Pagos y Entregas
 				</h2>
 				<div class="space-y-3">
-					<!-- FAQ 7 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 7 ? null : 7" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Aceptan pagos con tarjeta?</span>
@@ -197,7 +184,6 @@
 							<p class="text-gray-700 dark:text-gray-300">Aceptamos <strong>efectivo</strong> y <strong>tarjeta de débito y crédito</strong>. Los pagos con tarjeta tienen un <strong>5% de comisión</strong>. Sabemos que no siempre es fácil encontrar un cajero automático en Chabihau, así que ofrecemos la opción de pago con tarjeta para tu comodidad.</p>
 						</div>
 					</div>
-					<!-- FAQ 8 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 8 ? null : 8" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Hacen entregas a domicilio?</span>
@@ -207,7 +193,6 @@
 							<p class="text-gray-700 dark:text-gray-300"><strong>No realizamos entregas a domicilio.</strong> Te invitamos a visitarnos directamente en la tienda, en la <strong>Calle 21 entre 14 y 16</strong> en Chabihau. Estamos abiertos todos los días de 7:00 AM a 9:00 PM (horario extendido en temporada vacacional).</p>
 						</div>
 					</div>
-					<!-- FAQ 9 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 9 ? null : 9" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Puedo hacer pedidos por anticipado para mis vacaciones?</span>
@@ -220,13 +205,11 @@
 				</div>
 			</section>
 
-			<!-- Sección: Sobre Chabihau -->
 			<section class="mb-10">
 				<h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
 					<i class="fas fa-umbrella-beach text-brand-600 dark:text-brand-400"></i> Sobre Chabihau
 				</h2>
 				<div class="space-y-3">
-					<!-- FAQ 10 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 10 ? null : 10" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Cómo llego a Chabihau?</span>
@@ -239,7 +222,6 @@
 							@endif
 						</div>
 					</div>
-					<!-- FAQ 11 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 11 ? null : 11" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Qué actividades hay en Chabihau?</span>
@@ -249,7 +231,6 @@
 							<p class="text-gray-700 dark:text-gray-300">Chabihau es un destino ideal para quienes buscan <strong>tranquilidad y naturaleza</strong>. Puedes pasear en <strong>lancha o kayak</strong> por los manglares, <strong>pescar</strong> desde el puente, ver <strong>flamencos</strong> en la ciénaga (sobre todo entre septiembre y octubre y en Semana Santa) y pasar el día en las palapas <strong>Sol, Mar y Arena</strong>. El mar cambia según la temporada: en invierno suele haber oleaje fuerte y sargazo, y en las vacaciones de marzo y abril suele estar en mejor momento. También puedes visitar pueblos cercanos como Santa Clara, San Crisanto, Telchac Puerto y Dzilam de Bravo.</p>
 						</div>
 					</div>
-					<!-- FAQ 12 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 12 ? null : 12" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Hay cajeros automáticos o bancos en Chabihau?</span>
@@ -259,7 +240,6 @@
 							<p class="text-gray-700 dark:text-gray-300">En Chabihau <strong>no hay cajeros automáticos ni sucursales bancarias</strong>. El cajero más cercano se encuentra en Yobaín (Bienestar, a 15 minutos) o en Motul (BBVA, Banamex, a 30 minutos). Por eso, te recomendamos traer efectivo suficiente o utilizar nuestros métodos de pago electrónico. En Tendejón Azael aceptamos tarjeta (con 5% de comisión) para tu comodidad.</p>
 						</div>
 					</div>
-					<!-- FAQ 13 -->
 					<div class="bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
 						<button @click="openFaq = openFaq === 13 ? null : 13" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 cursor-pointer">
 							<span class="font-semibold text-gray-900 dark:text-white">¿Hay gasolinera en Chabihau?</span>
@@ -272,7 +252,6 @@
 				</div>
 			</section>
 
-			<!-- CTA de contacto -->
 			<div class="bg-gradient-to-r from-brand-600 to-accent-700 rounded-2xl shadow-lg p-8 text-center text-white">
 				<h2 class="text-xl font-bold mb-3">¿Tienes otra pregunta?</h2>
 				<p class="text-brand-50 mb-5">Escríbenos por WhatsApp y con gusto te ayudamos.</p>

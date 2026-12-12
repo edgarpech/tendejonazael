@@ -13,7 +13,6 @@
 	<meta name="verification" content="88524012de42e26989a1473f5d7a4ebb">
 	<link rel="canonical" href="{{ url('/') }}">
 
-	<!-- Meta para redes sociales (Open Graph) -->
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="{{ url('/') }}">
 	<meta property="og:title" content="Tendejón Azael | Tienda de Abarrotes en Chabihau, Yucatán">
@@ -22,13 +21,11 @@
 	<meta property="og:locale" content="es_MX">
 	<meta property="og:site_name" content="Tendejón Azael">
 
-	<!-- Meta Twitter Card -->
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:title" content="Tendejón Azael | Tienda de Abarrotes en Chabihau, Yucatán">
 	<meta name="twitter:description" content="Tu tienda de abarrotes de confianza en Chabihau. Más de 1000 productos para tus vacaciones y Semana Santa.">
 	<meta name="twitter:image" content="{{ asset('images/brand/og-image.jpg') }}">
 
-	<!-- Geolocalización -->
 	<meta name="geo.region" content="MX-YUC">
 	<meta name="geo.placename" content="Chabihau, Yobaín, Yucatán">
 	<meta name="geo.position" content="21.3566374;-89.115341">
@@ -58,7 +55,6 @@
 
 	@include('partials.site-header')
 
-	<!-- Sección principal / Hero -->
 	<main>
 	<section id="hero" class="flex flex-col min-h-screen min-h-svh pt-16 bg-brand-600 dark:bg-brand-950 text-white transition-colors duration-300">
 		<div class="toldo shrink-0" aria-hidden="true"></div>
@@ -113,12 +109,10 @@
 		</div>
 	</section>
 
-	<!-- Catálogo de Productos -->
 	<section id="catalogo" class="py-10 md:py-20 bg-gray-100 dark:bg-gray-800 transition-colors duration-300">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<h2 class="text-2xl md:text-4xl font-bold text-center mb-6 md:mb-12 text-gray-900 dark:text-white">Nuestros Productos</h2>
 
-			<!-- Buscador y Filtros -->
 			<div class="bg-white dark:bg-gray-900 rounded-xl md:rounded-2xl shadow-lg p-3 md:p-6 mb-4 md:mb-8">
 				<div class="flex flex-col gap-3 md:gap-4">
 					<input type="text" x-model="search" placeholder="Buscar productos..." 
@@ -141,7 +135,6 @@
 				</div>
 			</div>
 
-			<!-- Grid de Productos -->
 			<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 md:gap-4">
 				<template x-for="product in displayProducts" :key="product.id">
 					<div x-transition
@@ -186,13 +179,11 @@
 		</div>
 	</section>
 
-	<!-- Sección Marcas -->
 	@if($homeBrands->count() > 0)
 	<section id="marcas" class="py-10 md:py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<h2 class="text-2xl md:text-4xl font-bold text-center mb-6 md:mb-12 text-gray-900 dark:text-white">Marcas que manejamos</h2>
 			@if($homeBrands->count() === 1)
-			{{-- Si solo hay una marca, centrarla --}}
 			<div class="flex justify-center">
 				<div class="bg-gray-50 dark:bg-gray-800 rounded-xl shadow-md p-6 flex items-center justify-center min-w-[160px] h-[100px]">
 					@if($homeBrands->first()->logo_url)
@@ -249,7 +240,6 @@
 	</section>
 	@endif
 
-	<!-- Reseñas de clientes e invitación a dejar una en Google -->
 	<section class="py-10 md:py-20 bg-white dark:bg-gray-900 transition-colors duration-300">
 		<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 			<h2 class="text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4 text-gray-900 dark:text-white">Lo que dicen nuestros clientes</h2>
@@ -294,7 +284,6 @@
 		</div>
 	</section>
 
-	<!-- Contacto -->
 	<section id="contacto" class="py-10 md:py-20 bg-gray-100 dark:bg-gray-800 transition-colors duration-300">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<h2 class="text-2xl md:text-4xl font-bold text-center mb-6 md:mb-12 text-gray-900 dark:text-white">Contacto</h2>
@@ -361,10 +350,8 @@
 
 	</main>
 
-	<!-- Pie de página -->
 	@include('partials.footer')
 
-	<!-- Lógica Alpine.js: maneja los filtros del catálogo -->
 	<script>
 	function homeApp() {
 		return {
@@ -389,9 +376,6 @@
 	}
 	</script>
 
-
-	<!-- Datos estructurados para SEO (JSON-LD) -->
-	<!-- Schema WebSite: le indica a Google el nombre del sitio para el breadcrumb -->
 	<script type="application/ld+json">
 	{
 		"@@context": "https://schema.org",
@@ -457,8 +441,6 @@
 		]
 	}
 	</script>
-
-
 
 </body>
 </html>

@@ -1,4 +1,3 @@
-/* Toggle switch */
 .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; cursor: pointer; }
 .toggle-switch input { opacity: 0; width: 0; height: 0; }
 .toggle-switch .slider { position: absolute; inset: 0; background: #cbd5e1; border-radius: 9999px; transition: .2s; }
@@ -6,7 +5,6 @@
 .toggle-switch input:checked + .slider { background: #0877b2; }
 .toggle-switch input:checked + .slider:before { transform: translateX(20px); }
 
-/* Form inputs */
 .fi { display: block; width: 100%; padding: 0.5rem 0.75rem; border: 1px solid #b8c9d8; border-radius: 0.5rem; font-size: 0.875rem; background: #fff; color: #11233a; transition: border-color 0.15s, box-shadow 0.15s; }
 .fi:focus { outline: none; border-color: #0877b2; box-shadow: 0 0 0 3px rgba(10,133,196,.15); }
 .dark .fi { background: #1c3048; color: #d8e3ec; border-color: #475c70; }
@@ -35,7 +33,6 @@ textarea.fi { resize: vertical; }
     caret-color: #d8e3ec;
 }
 
-/* Custom styled select */
 select.fi {
     appearance: none;
     -webkit-appearance: none;

@@ -31,12 +31,10 @@
 
     <link href="{{ asset('vendor/fonts/inter/inter.css') }}" rel="stylesheet">
 
-    {{-- jQuery --}}
     <script src="{{ asset('vendor/jquery/jquery-3.7.1.min.js') }}"></script>
     <script src="{{ asset('vendor/datatables/js/dataTables.min.js') }}"></script>
     <script src="{{ asset('vendor/datatables/js/dataTables.responsive.min.js') }}"></script>
 
-    {{-- SweetAlert2 --}}
     <script src="{{ asset('vendor/sweetalert2/sweetalert2.all.min.js') }}"></script>
 
     @stack('styles')
@@ -63,12 +61,10 @@
             emptyTable: "No hay datos", paginate: { first: "«", last: "»", next: "›", previous: "‹" }
         };
 
-        // Add placeholder to DataTables search inputs + move length to bottom on mobile
         $(document).on('init.dt', function(e, settings) {
             var $container = $(settings.nTableWrapper);
             $container.find('.dt-search input').attr('placeholder', 'Buscar...');
 
-            // On mobile: move length selector to bottom row
             if (window.innerWidth < 768) {
                 var $length = $container.find('.dt-length');
                 var $bottomRow = $container.find('.dt-layout-row').last();

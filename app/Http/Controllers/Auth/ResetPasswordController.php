@@ -11,18 +11,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 
-/**
- * Define la nueva contraseña a partir del enlace enviado por correo.
- */
 class ResetPasswordController extends Controller
 {
-    /**
-     * Muestra el formulario para escribir la nueva contraseña.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @param string $token
-     * @return \Illuminate\View\View
-     */
     public function showForm(Request $request, string $token)
     {
         return view('auth.reset-password', [
@@ -31,12 +21,6 @@ class ResetPasswordController extends Controller
         ]);
     }
 
-    /**
-     * Valida el enlace y guarda la nueva contraseña.
-     *
-     * @param \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\RedirectResponse
-     */
     public function reset(Request $request)
     {
         $request->validate([
@@ -59,7 +43,6 @@ class ResetPasswordController extends Controller
 
             $user->resetLoginAttempts();
 
-            // Cierra las sesiones abiertas de esta cuenta.
             if (config('session.driver') === 'database') {
                 DB::table(config('session.table'))->where('user_id', $user->getAuthIdentifier())->delete();
             }

@@ -1,4 +1,3 @@
-{{-- Encabezado único del sitio público. Se usa igual en todas las páginas para que el menú nunca cambie. --}}
 @php
 	$onHome = request()->routeIs('home');
 	$active = match (true) {
@@ -21,7 +20,6 @@
 	 @scroll.window.passive="onScroll()"
 	 @keydown.escape.window="mobileMenu = false">
 
-	<!-- Encabezado y navegación principal -->
 	<header :class="scrolled ? 'bg-white dark:bg-gray-800 shadow-lg' : 'bg-white/95 dark:bg-gray-800/95'" class="fixed w-full top-0 z-[60] transition-all duration-300">
 		<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 			<nav class="flex justify-between items-center h-16" aria-label="Principal">
@@ -29,7 +27,6 @@
 					<x-brand-logo layout="texto" />
 				</a>
 
-				<!-- Menú escritorio -->
 				<ul class="hidden lg:flex items-center gap-6 xl:gap-8">
 					@foreach($navItems as $item)
 						<li>
@@ -41,7 +38,6 @@
 						</li>
 					@endforeach
 
-					<!-- Modo oscuro -->
 					<li>
 						<button @click="toggleDark()"
 								class="p-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition cursor-pointer"
@@ -63,7 +59,6 @@
 						</button>
 					</li>
 
-					<!-- Idioma ES/EN -->
 					<li>
 						<button @click="toggleLang()"
 								class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition cursor-pointer"
@@ -79,7 +74,6 @@
 					</li>
 				</ul>
 
-				<!-- Controles móvil -->
 				<div class="flex lg:hidden items-center gap-1">
 					<button @click="toggleLang()"
 							class="w-9 h-9 flex items-center justify-center transition cursor-pointer"
@@ -124,7 +118,6 @@
 		</div>
 	</header>
 
-	<!-- Fondo oscuro al abrir menú móvil -->
 	<div x-show="mobileMenu"
 		 x-cloak
 		 x-transition:enter="transition ease-out duration-200"
@@ -137,7 +130,6 @@
 		 class="lg:hidden fixed inset-0 bg-black/50 z-40">
 	</div>
 
-	<!-- Menú móvil (panel lateral derecho) -->
 	<div x-show="mobileMenu"
 		 x-cloak
 		 x-transition:enter="transition ease-out duration-200"
@@ -166,7 +158,6 @@
 		</div>
 	</div>
 
-	<!-- Botón volver arriba: anillo que muestra cuánto se ha recorrido de la página -->
 	<button type="button"
 			@click="window.scrollTo({ top: 0, behavior: 'smooth' })"
 			x-show="showTop"
@@ -217,7 +208,6 @@ function siteHeader(initialActive, onHome) {
 				this.ticking = false;
 			});
 		},
-		// En el inicio, resalta la sección que se está viendo.
 		watchSections() {
 			var keys = { hero: 'inicio', catalogo: 'productos', marcas: 'marcas', contacto: 'contacto' };
 			var observer = new IntersectionObserver((entries) => {

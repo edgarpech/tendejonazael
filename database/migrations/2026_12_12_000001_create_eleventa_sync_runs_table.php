@@ -6,7 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-	/** Bitácora de lo que manda la PC del punto de venta. */
 	public function up(): void
 	{
 		// En instalaciones anteriores ya la creó la migración "add_stock_to_products".
@@ -16,7 +15,7 @@ return new class extends Migration
 
 		Schema::create('eleventa_sync_runs', function (Blueprint $table) {
 			$table->id();
-			$table->string('mode', 12);               // heartbeat, delta, sweep
+			$table->string('mode', 12);
 			$table->timestamp('received_at')->useCurrent();
 			$table->string('agent', 80)->nullable();
 			$table->string('ip', 45)->nullable();
