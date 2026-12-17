@@ -3,5 +3,6 @@ Disallow: /admin/
 Disallow: /dashboard
 Disallow: /login
 Disallow: /profile
+Disallow: /t$
 
 Sitemap: https://tendejonazael.com.mx/sitemap.xml
